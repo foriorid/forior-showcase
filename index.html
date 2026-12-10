@@ -4461,7 +4461,7 @@
       document.getElementById("projectForm").scrollIntoView({ behavior: 'smooth' });
       const emptyItems = brokenItemsFor(item.id);
       if (emptyItems.length) {
-        showToast(`Foto kosong: ${emptyItems.map(i => i.label).join(", ")}. Hapus foto bertanda merah, upload ulang, lalu simpan.`, "error");
+        showToast(`${emptyItems.length} foto kosong ditandai merah. Hapus & upload ulang.`, "error");
       }
     }
 
@@ -4554,7 +4554,7 @@
         return `
         <div class="relative group aspect-square rounded-lg overflow-hidden ${isEmpty ? 'border-2 border-rose-500' : 'border border-appleBorder'} bg-neutral-100">
           <img src="${item.preview}" alt="Preview" class="w-full h-full object-cover">
-          ${isEmpty ? '<div class="absolute inset-0 flex items-center justify-center bg-rose-50 text-rose-600 text-[10px] font-semibold text-center leading-tight p-1">Kosong<br>hapus &amp; upload ulang</div>' : ''}
+          ${isEmpty ? '<div class="absolute inset-0 flex items-end justify-center bg-rose-50 text-rose-600 text-[10px] font-semibold text-center leading-tight pb-2">Kosong</div>' : ''}
           <button 
             type="button" 
             onclick="removeFormGalleryPhoto('${item.id}')" 
