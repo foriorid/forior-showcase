@@ -2307,7 +2307,10 @@
           ctx.drawImage(img, 0, 0, width, height);
 
           canvas.toBlob((blob) => {
-            if (blob && blob.size < processFile.size) {
+            // Lepaskan memori canvas: Safari iOS gagal diam-diam (blob kosong) setelah beberapa foto besar.
+            canvas.width = 0;
+            canvas.height = 0;
+            if (blob && blob.size > 1024 && blob.size < processFile.size) {
               const compressedFile = new File([blob], processFile.name.replace(/\.[^/.]+$/, ".jpg"), {
                 type: 'image/jpeg',
                 lastModified: Date.now()
@@ -2341,7 +2344,12 @@
     async function uploadToFirebaseStorage(fileOrBlob, folderPath = "projects") {
       if (!storageInstance) throw new Error("Storage belum terhubung.");
       
-      const safeFile = await compressImageIfNeeded(fileOrBlob);
+      let safeFile = await compressImageIfNeeded(fileOrBlob);
+      if (!safeFile || !safeFile.size) safeFile = fileOrBlob;
+      if (!safeFile || !safeFile.size) {
+        const nm = (fileOrBlob && fileOrBlob.name) ? ` "${fileOrBlob.name}"` : "";
+        throw new Error(`File foto${nm} kosong/tidak terbaca. Pilih ulang foto tersebut lalu simpan lagi.`);
+      }
 
       const fileExt = safeFile.name ? safeFile.name.split('.').pop() : 'jpg';
       const fileName = `${Date.now()}_${Math.random().toString(36).substring(2, 9)}.${fileExt}`;
@@ -2351,6 +2359,10 @@
         contentType: safeFile.type || 'image/jpeg',
         cacheControl: 'public, max-age=31536000, immutable'
       });
+      if (!snapshot.totalBytes) {
+        try { await snapshot.ref.delete(); } catch (_) {}
+        throw new Error("Upload foto gagal (file tersimpan kosong). Silakan coba simpan lagi.");
+      }
       return await snapshot.ref.getDownloadURL();
     }
 
@@ -2887,6 +2899,7 @@
     }
     // Lebar ideal untuk foto layar penuh (lightbox), dibulatkan ke ukuran yang diizinkan.
     function fullImgWidth() {
+      if (window.innerWidth < 768) return 828;
       const need = Math.min(window.innerWidth, 1920) * Math.min(window.devicePixelRatio || 1, 2);
       return [828, 1080, 1600, 1920].find(w => w >= need) || 1920;
     }
@@ -4217,6 +4230,7 @@
     function renderAdminList() {
       const container = document.getElementById("adminProjectList");
       if (!container) return;
+      if (!sessionStorage.getItem("forior_admin_logged")) { container.innerHTML = ""; return; }
 
       const listProjects = Array.isArray(projects) ? projects : [];
       const filtered = adminFilterType === "all" 
@@ -4713,6 +4727,7 @@
 
       sessionStorage.setItem("forior_admin_logged", email);
       attachRealtimeListener();
+      renderAdminList();
       checkAuthStatus();
       toggleLoginModal(false);
       toggleAdminPanel(true);
