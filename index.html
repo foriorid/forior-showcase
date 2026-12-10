@@ -298,11 +298,13 @@
   <section id="heroSection" class="relative w-full h-[88vh] min-h-[560px] max-h-[920px] flex items-end pb-14 md:pb-24 pt-24 overflow-hidden">
     <img
       src="/hero.jpg"
+      srcset="/_vercel/image?url=%2Fhero.jpg&w=640&q=75 640w, /_vercel/image?url=%2Fhero.jpg&w=828&q=75 828w, /_vercel/image?url=%2Fhero.jpg&w=1080&q=75 1080w, /_vercel/image?url=%2Fhero.jpg&w=1600&q=75 1600w, /_vercel/image?url=%2Fhero.jpg&w=1920&q=75 1920w"
+      sizes="100vw"
       alt="Fotografi arsitektur & properti profesional oleh FORIOR"
       fetchpriority="high"
       decoding="async"
       class="absolute inset-0 w-full h-full object-cover object-center transform scale-105 transition-transform duration-1000 ease-out"
-      onerror="this.src='https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2000&auto=format&fit=crop'"
+      onerror="if(this.hasAttribute('srcset')){this.removeAttribute('srcset');this.src='/hero.jpg';}else{this.onerror=null;this.src='https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2000&auto=format&fit=crop';}"
     />
 
     <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/25"></div>
@@ -2346,7 +2348,8 @@
       const fileRef = storageInstance.ref().child(`${folderPath}/${fileName}`);
       
       const snapshot = await fileRef.put(safeFile, {
-        contentType: safeFile.type || 'image/jpeg'
+        contentType: safeFile.type || 'image/jpeg',
+        cacheControl: 'public, max-age=31536000, immutable'
       });
       return await snapshot.ref.getDownloadURL();
     }
@@ -2543,12 +2546,15 @@
             
             <div class="relative w-full aspect-[16/9] rounded-[22px] overflow-hidden bg-neutral-900">
               <img 
-                src="${coverImg}" 
+                src="${optImg(coverImg, 828)}" 
+                srcset="${optSrcset(coverImg)}" 
+                sizes="${CARD_SIZES}" 
+                data-orig="${coverImg}" 
                 alt="${brand.name}" 
                 loading="lazy"
                 decoding="async"
                 class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                onerror="this.src='https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=800&auto=format&fit=crop'"
+                onerror="imgFallback(this, 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=800&auto=format&fit=crop')"
               />
               
               <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent pointer-events-none"></div>
@@ -2627,7 +2633,11 @@
 
       const allBrandProjects = getProjectsForBrand(brand);
       if (allBrandProjects.length > 0) {
-        document.getElementById("brandHeroBg").src = allBrandProjects[0].image;
+        const brandHeroEl = document.getElementById("brandHeroBg");
+        brandHeroEl.setAttribute("data-orig", allBrandProjects[0].image);
+        delete brandHeroEl.dataset.triedOrig;
+        brandHeroEl.onerror = function () { imgFallback(this); };
+        brandHeroEl.src = optImg(allBrandProjects[0].image, 828, 60);
       }
 
       let filtered = allBrandProjects;
@@ -2686,12 +2696,15 @@
             
             <div class="project-img-container relative w-full ${aspectClass} rounded-[20px] overflow-hidden bg-neutral-900">
               <img 
-                src="${item.image}" 
+                src="${optImg(item.image, 828)}" 
+                srcset="${optSrcset(item.image)}" 
+                sizes="${CARD_SIZES}" 
+                data-orig="${item.image}" 
                 alt="${item.title}" 
                 loading="lazy"
                 decoding="async"
                 class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                onerror="this.src='https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=800&auto=format&fit=crop'"
+                onerror="imgFallback(this, 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=800&auto=format&fit=crop')"
               />
 
               <div class="absolute top-3.5 right-3.5 flex flex-wrap justify-end gap-1">
@@ -2853,6 +2866,46 @@
     // Setiap kartu diberi kunci (id proyek) + sidik isi. Kartu yang tidak berubah DIPAKAI ULANG
     // (elemen & gambar yang sudah termuat dipertahankan), sehingga "Tampilkan lebih banyak",
     // ganti filter, atau refresh data tidak membuat foto blank lalu dimuat ulang.
+    // ================= OPTIMASI GAMBAR (Vercel Image Optimization) =================
+    // Foto asli di Firebase Storage berukuran 1920px (300–650KB) dan tanpa cache browser.
+    // Lewat /_vercel/image, foto diubah ke AVIF/WebP sesuai lebar layar & di-cache di CDN.
+    const IMG_OPT_ENABLED = /(^|\.)forior\.id$|\.vercel\.app$/.test(location.hostname);
+    const CARD_WIDTHS = [384, 640, 828, 1080];
+    const CARD_SIZES = "(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw";
+    function canOptimizeImg(src) {
+      if (!IMG_OPT_ENABLED || !src || typeof src !== "string") return false;
+      if (/^https:\/\/(firebasestorage\.googleapis\.com|img\.youtube\.com)\//.test(src)) return true;
+      return src.startsWith("/") && !src.startsWith("//") && !src.startsWith("/api/") && !src.startsWith("/_vercel/");
+    }
+    function optImg(src, w, q) {
+      if (!canOptimizeImg(src)) return src;
+      return `/_vercel/image?url=${encodeURIComponent(src)}&w=${w}&q=${q || 75}`;
+    }
+    function optSrcset(src, widths) {
+      if (!canOptimizeImg(src)) return "";
+      return (widths || CARD_WIDTHS).map(w => `${optImg(src, w)} ${w}w`).join(", ");
+    }
+    // Lebar ideal untuk foto layar penuh (lightbox), dibulatkan ke ukuran yang diizinkan.
+    function fullImgWidth() {
+      const need = Math.min(window.innerWidth, 1920) * Math.min(window.devicePixelRatio || 1, 2);
+      return [828, 1080, 1600, 1920].find(w => w >= need) || 1920;
+    }
+    // Jika versi optimasi gagal (mis. kuota), pakai file asli; jika itu juga gagal, pakai cadangan.
+    function imgFallback(el, backup) {
+      const orig = el.getAttribute("data-orig");
+      if (orig && !el.dataset.triedOrig && el.src.indexOf("/_vercel/image") !== -1) {
+        el.dataset.triedOrig = "1";
+        el.removeAttribute("srcset");
+        el.src = orig;
+        return;
+      }
+      if (backup && !el.dataset.triedBackup) {
+        el.dataset.triedBackup = "1";
+        el.removeAttribute("srcset");
+        el.src = backup;
+      }
+    }
+
     function cardSignature(item) {
       return [item.title, item.image, item.location, item.type, item.subtype, item.brand,
         (item.categories || []).join(","), Array.isArray(item.gallery) ? item.gallery.length : 0].join("|");
@@ -2936,12 +2989,15 @@
           
           <div class="project-img-container relative w-full aspect-[4/3] rounded-[20px] overflow-hidden bg-neutral-100">
             <img 
-              src="${item.image}" 
+              src="${optImg(item.image, 828)}" 
+              srcset="${optSrcset(item.image)}" 
+              sizes="${CARD_SIZES}" 
+              data-orig="${item.image}" 
               alt="${item.title}" 
               loading="lazy"
               decoding="async"
               class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-              onerror="this.src='https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=800&auto=format&fit=crop'"
+              onerror="imgFallback(this, 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=800&auto=format&fit=crop')"
             />
 
             <div class="absolute top-3.5 right-3.5 flex flex-wrap justify-end gap-1 max-w-[80%]">
@@ -3032,12 +3088,15 @@
           
           <div class="project-img-container relative w-full aspect-video rounded-[20px] overflow-hidden bg-neutral-900">
             <img 
-              src="${item.image}" 
+              src="${optImg(item.image, 828)}" 
+              srcset="${optSrcset(item.image)}" 
+              sizes="${CARD_SIZES}" 
+              data-orig="${item.image}" 
               alt="${item.title}" 
               loading="lazy"
               decoding="async"
               class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-              onerror="this.src='https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=800&auto=format&fit=crop'"
+              onerror="imgFallback(this, 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=800&auto=format&fit=crop')"
             />
 
             <div class="absolute top-3 right-3 flex flex-wrap justify-end gap-1 max-w-[80%]">
@@ -3166,12 +3225,15 @@
             
             <div class="relative w-full aspect-[9/16] rounded-[20px] overflow-hidden bg-neutral-900">
               <img 
-                src="${item.image}" 
+                src="${optImg(item.image, 828)}" 
+                srcset="${optSrcset(item.image)}" 
+                sizes="${CARD_SIZES}" 
+                data-orig="${item.image}" 
                 alt="${item.title}" 
                 loading="lazy"
                 decoding="async"
                 class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                onerror="this.src='https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=800&auto=format&fit=crop'"
+                onerror="imgFallback(this, 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=800&auto=format&fit=crop')"
               />
               
               <div class="absolute inset-x-0 bottom-0 h-[38%] bg-gradient-to-t from-black/85 via-black/35 to-transparent pointer-events-none"></div>
@@ -3236,12 +3298,15 @@
                 
                 <div class="relative w-full ${aspectClass} rounded-[20px] overflow-hidden bg-neutral-900">
                   <img 
-                    src="${item.image}" 
+                    src="${optImg(item.image, 828)}" 
+                    srcset="${optSrcset(item.image)}" 
+                    sizes="${CARD_SIZES}" 
+                    data-orig="${item.image}" 
                     alt="${item.title}" 
                     loading="lazy"
                     decoding="async"
                     class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                    onerror="this.src='https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=800&auto=format&fit=crop'"
+                    onerror="imgFallback(this, 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=800&auto=format&fit=crop')"
                   />
 
                   <div class="absolute top-3 right-3 w-7 h-7 rounded-full bg-black/60 backdrop-blur-md text-white flex items-center justify-center border border-white/20 shadow-md">
@@ -3292,12 +3357,15 @@
               
               <div class="relative w-full aspect-[9/16] rounded-[20px] overflow-hidden bg-neutral-900">
                 <img 
-                  src="${item.image}" 
+                  src="${optImg(item.image, 828)}" 
+                  srcset="${optSrcset(item.image)}" 
+                  sizes="${CARD_SIZES}" 
+                  data-orig="${item.image}" 
                   alt="${item.title}" 
                   loading="lazy"
                   decoding="async"
                   class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                  onerror="this.src='https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=800&auto=format&fit=crop'"
+                  onerror="imgFallback(this, 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=800&auto=format&fit=crop')"
                 />
                 
                 <div class="absolute inset-x-0 bottom-0 h-[38%] bg-gradient-to-t from-black/85 via-black/35 to-transparent pointer-events-none"></div>
@@ -3345,12 +3413,15 @@
               
               <div class="relative w-full aspect-[3/4] rounded-[20px] overflow-hidden bg-neutral-900">
                 <img 
-                  src="${item.image}" 
+                  src="${optImg(item.image, 828)}" 
+                  srcset="${optSrcset(item.image)}" 
+                  sizes="${CARD_SIZES}" 
+                  data-orig="${item.image}" 
                   alt="${item.title}" 
                   loading="lazy"
                   decoding="async"
                   class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                  onerror="this.src='https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=800&auto=format&fit=crop'"
+                  onerror="imgFallback(this, 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=800&auto=format&fit=crop')"
                 />
 
                 <div class="absolute top-3 right-3 w-7 h-7 rounded-full bg-black/60 backdrop-blur-md text-white flex items-center justify-center border border-white/20 shadow-md">
@@ -3428,12 +3499,15 @@
           
           <div class="project-img-container relative w-full aspect-[16/10] rounded-[20px] overflow-hidden bg-neutral-900">
             <img 
-              src="${item.image}" 
+              src="${optImg(item.image, 828)}" 
+              srcset="${optSrcset(item.image)}" 
+              sizes="${CARD_SIZES}" 
+              data-orig="${item.image}" 
               alt="${item.title}" 
               loading="lazy"
               decoding="async"
               class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-              onerror="this.src='https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?q=80&w=800&auto=format&fit=crop'"
+              onerror="imgFallback(this, 'https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?q=80&w=800&auto=format&fit=crop')"
             />
 
             <div class="absolute top-3.5 right-3.5 flex items-center gap-1.5 flex-wrap justify-end max-w-[80%]">
@@ -3505,10 +3579,11 @@
       const nextIdx = (currentLightboxIndex + 1) % currentLightboxPhotos.length;
       const prevIdx = (currentLightboxIndex - 1 + currentLightboxPhotos.length) % currentLightboxPhotos.length;
 
+      const w = fullImgWidth();
       const nextImg = new Image();
-      nextImg.src = currentLightboxPhotos[nextIdx];
+      nextImg.src = optImg(currentLightboxPhotos[nextIdx], w, 80);
       const prevImg = new Image();
-      prevImg.src = currentLightboxPhotos[prevIdx];
+      prevImg.src = optImg(currentLightboxPhotos[prevIdx], w, 80);
     }
 
     function openProjectLightbox(id, opts) {
@@ -3659,7 +3734,12 @@
         const currentUrl = currentLightboxPhotos[currentLightboxIndex];
         
         // PENGGANTIAN LANGSUNG SECARA INSTAN TANPA DELAY FADE
-        mainImg.src = currentUrl;
+        const optUrl = optImg(currentUrl, fullImgWidth(), 80);
+        mainImg.setAttribute("data-orig", currentUrl);
+        delete mainImg.dataset.triedOrig;
+        delete mainImg.dataset.triedBackup;
+        mainImg.onerror = function () { imgFallback(this); };
+        if (mainImg.getAttribute("src") !== optUrl) mainImg.src = optUrl;
         preloadAdjacentImages();
       }
 
@@ -3686,7 +3766,7 @@
               type="button" 
               onclick="setLightboxPhotoIndex(${idx})" 
               class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl overflow-hidden shrink-0 transition-all duration-150 ${borderClass} cursor-pointer">
-              <img src="${url}" alt="Thumbnail ${idx + 1}" class="w-full h-full object-cover">
+              <img src="${optImg(url, 256)}" data-orig="${url}" onerror="imgFallback(this)" alt="Thumbnail ${idx + 1}" decoding="async" class="w-full h-full object-cover">
             </button>
           `;
         }).join("");
