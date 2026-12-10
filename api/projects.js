@@ -22,7 +22,7 @@ module.exports = async function handler(req, res) {
     res.setHeader("Content-Type", "application/json; charset=utf-8");
     // Segar ~1 menit di CDN; setelahnya CDN tetap langsung menyajikan salinan lama (instan)
     // sambil memperbarui di latar belakang, jadi pengunjung tidak pernah menunggu Firestore.
-    res.setHeader("Cache-Control", "public, max-age=0, s-maxage=60, stale-while-revalidate=86400");
+    res.setHeader("Cache-Control", "public, max-age=0, s-maxage=300, stale-while-revalidate=604800");
     res.status(200).send(JSON.stringify(light));
   } catch (e) {
     res.setHeader("Cache-Control", "no-store");

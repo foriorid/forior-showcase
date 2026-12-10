@@ -1,4 +1,15 @@
 {
+  "images": {
+    "sizes": [256, 384, 640, 828, 1080, 1600, 1920],
+    "qualities": [60, 75, 80],
+    "formats": ["image/webp"],
+    "minimumCacheTTL": 2678400,
+    "remotePatterns": [
+      { "protocol": "https", "hostname": "firebasestorage.googleapis.com" },
+      { "protocol": "https", "hostname": "img.youtube.com" }
+    ],
+    "localPatterns": [{ "pathname": "^/.*$" }]
+  },
   "rewrites": [
     { "source": "/sitemap.xml", "destination": "/api/sitemap" },
     { "source": "/(.*)", "destination": "/index.html" }
