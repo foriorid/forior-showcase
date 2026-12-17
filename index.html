@@ -2906,7 +2906,7 @@
       return [828, 1080, 1600, 1920].find(w => w >= need) || 1920;
     }
     // Jika versi optimasi gagal (mis. kuota), pakai file asli; jika itu juga gagal, pakai cadangan.
-    function imgFallback(el, backup) {
+    function imgFallback(el, backup, onDead) {
       const orig = el.getAttribute("data-orig");
       if (orig && !el.dataset.triedOrig && el.src.indexOf("/_vercel/image") !== -1) {
         el.dataset.triedOrig = "1";
@@ -2918,7 +2918,50 @@
         el.dataset.triedBackup = "1";
         el.removeAttribute("srcset");
         el.src = backup;
+        return;
       }
+      if (typeof onDead === "function") onDead(orig);
+    }
+
+    // ================= FOTO RUSAK DI LIGHTBOX =================
+    // Foto yang file-nya kosong/hilang disembunyikan dari lightbox, jadi klien tidak
+    // melihat slide blank atau ikon "?". Admin tetap mendapat notifikasi untuk upload ulang.
+    const deadImageUrls = new Set();
+
+    function lightboxHasAlbumCard() {
+      const p = activeLightboxProject;
+      if (!p) return false;
+      const isFeed = p.type === 'reels' && (p.subtype === 'feed' || p.subtype === 'carousel');
+      return !isFeed && !!p.link && p.link.trim() !== "" && !p.link.includes("youtube");
+    }
+
+    function markDeadLightboxPhoto(url, project) {
+      if (!url) return;
+      deadImageUrls.add(url);
+      if (project && project !== activeLightboxProject) return;
+      const idx = currentLightboxPhotos.indexOf(url);
+      if (idx === -1 || currentLightboxPhotos.length <= 1) return;
+      currentLightboxPhotos.splice(idx, 1);
+      if (idx < currentLightboxIndex) currentLightboxIndex--;
+      const maxIndex = lightboxHasAlbumCard() ? currentLightboxPhotos.length : currentLightboxPhotos.length - 1;
+      if (currentLightboxIndex > maxIndex) currentLightboxIndex = maxIndex;
+      if (currentLightboxIndex < 0) currentLightboxIndex = 0;
+      if (activeLightboxProject) updateLightboxDisplay();
+    }
+
+    // Cek semua foto proyek di latar belakang (versi 256px, ringan) begitu lightbox dibuka.
+    function probeLightboxPhotos() {
+      const project = activeLightboxProject;
+      currentLightboxPhotos.slice().forEach(url => {
+        if (!url || deadImageUrls.has(url)) return;
+        const probe = new Image();
+        const small = optImg(url, 256);
+        probe.onerror = () => {
+          if (small !== url && probe.src.indexOf("/_vercel/image") !== -1) { probe.src = url; return; }
+          markDeadLightboxPhoto(url, project);
+        };
+        probe.src = small;
+      });
     }
 
     function cardSignature(item) {
@@ -3595,10 +3638,10 @@
       const prevIdx = (currentLightboxIndex - 1 + currentLightboxPhotos.length) % currentLightboxPhotos.length;
 
       const w = fullImgWidth();
-      const nextImg = new Image();
-      nextImg.src = optImg(currentLightboxPhotos[nextIdx], w, 80);
-      const prevImg = new Image();
-      prevImg.src = optImg(currentLightboxPhotos[prevIdx], w, 80);
+      [currentLightboxPhotos[nextIdx], currentLightboxPhotos[prevIdx]].forEach(url => {
+        const im = new Image();
+        im.src = optImg(url, w, 80);
+      });
     }
 
     function openProjectLightbox(id, opts) {
@@ -3610,7 +3653,10 @@
       if (project.gallery && Array.isArray(project.gallery) && project.gallery.length > 0) {
         currentLightboxPhotos = [project.image, ...project.gallery];
       }
+      const alivePhotos = currentLightboxPhotos.filter(u => u && !deadImageUrls.has(u));
+      if (alivePhotos.length) currentLightboxPhotos = alivePhotos;
       currentLightboxIndex = 0;
+      probeLightboxPhotos();
 
       const isInstagramFeed = (project.type === 'reels' && (project.subtype === 'feed' || project.subtype === 'carousel'));
 
@@ -3753,7 +3799,7 @@
         mainImg.setAttribute("data-orig", currentUrl);
         delete mainImg.dataset.triedOrig;
         delete mainImg.dataset.triedBackup;
-        mainImg.onerror = function () { imgFallback(this); };
+        mainImg.onerror = function () { imgFallback(this, null, markDeadLightboxPhoto); };
         if (mainImg.getAttribute("src") !== optUrl) mainImg.src = optUrl;
         preloadAdjacentImages();
       }
@@ -3781,7 +3827,7 @@
               type="button" 
               onclick="setLightboxPhotoIndex(${idx})" 
               class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl overflow-hidden shrink-0 transition-all duration-150 ${borderClass} cursor-pointer">
-              <img src="${optImg(url, 256)}" data-orig="${url}" onerror="imgFallback(this)" alt="Thumbnail ${idx + 1}" decoding="async" class="w-full h-full object-cover">
+              <img src="${optImg(url, 256)}" data-orig="${url}" onload="this.style.opacity=1" onerror="imgFallback(this, null, markDeadLightboxPhoto)" alt="Thumbnail ${idx + 1}" decoding="async" style="opacity:0;transition:opacity .15s" class="w-full h-full object-cover">
             </button>
           `;
         }).join("");
