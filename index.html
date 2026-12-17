@@ -179,13 +179,20 @@
       }
     }
     /* Halaman proyek: grid rapi (urut kiri->kanan), kotak tetap = skeleton saat memuat. */
-    .pg-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .pg-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
     @media (min-width: 768px) { .pg-grid { grid-template-columns: repeat(3, 1fr); gap: 14px; } }
-    .pg-grid > button { display: block; aspect-ratio: 3 / 2; border-radius: 14px; overflow: hidden; cursor: zoom-in; padding: 0; border: 0; }
+    .pg-grid > button { display: block; aspect-ratio: 3 / 2; border-radius: 0; overflow: hidden; cursor: zoom-in; padding: 0; border: 0; }
     .pg-skel { background: linear-gradient(90deg, #ececee 25%, #f6f6f7 50%, #ececee 75%); background-size: 200% 100%; animation: pgShimmer 1.2s infinite linear; }
     @keyframes pgShimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
     .pg-grid img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .25s, transform .5s; }
     .pg-grid > button:hover img { transform: scale(1.03); }
+    /* Justified rows: foto utuh sesuai rasio, tinggi tiap baris rata, tanpa sudut membulat. */
+    .pg-rows { display: flex; flex-direction: column; gap: 6px; }
+    .pg-row { display: flex; gap: 6px; }
+    @media (min-width: 768px) { .pg-rows, .pg-row { gap: 8px; } }
+    .pg-row > button { position: relative; display: block; padding: 0; border: 0; overflow: hidden; cursor: zoom-in; min-width: 0; }
+    .pg-row img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .3s, transform .6s; }
+    .pg-row > button:hover img { transform: scale(1.02); }
     /* Viewer foto ringan */
     #pv { position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,.94); display: none; align-items: center; justify-content: center; touch-action: pan-y; }
     #pv.open { display: flex; }
@@ -3828,6 +3835,8 @@
       empty.classList.toggle("hidden", !!project || !isDataLoaded);
       if (!project) {
         // Data belum termuat: tampilkan skeleton; sudah termuat tapi tak ada: pesan kosong.
+        grid.className = "pg-grid";
+        grid._token = null;
         grid.innerHTML = isDataLoaded ? "" : '<button type="button" class="pg-skel"></button>'.repeat(6);
         ["projectPageTitle", "projectPageLocation", "projectPageCount", "projectPageCaption", "projectPageCategories"]
           .forEach(id => { document.getElementById(id).textContent = ""; });
@@ -3847,29 +3856,91 @@
         b.textContent = c;
         cats.appendChild(b);
       });
-      // Thumbnail kecil (lazy) di kotak skeleton; ukuran penuh baru dimuat di viewer.
-      const sizes = "(min-width:768px) 33vw, 50vw";
-      grid.textContent = "";
+      // Skeleton dulu; begitu rasio semua foto diketahui (thumbnail 256px), susun justified rows.
+      grid.className = "pg-grid";
+      grid.innerHTML = '<button type="button" class="pg-skel"></button>'.repeat(Math.min(photos.length, 9));
+      const token = (grid._token = {});
+      const ratios = new Array(photos.length);
+      let left = photos.length;
+      const done = () => {
+        if (--left > 0 || grid._token !== token) return;
+        const items = photos.map((url, i) => ({ url, r: ratios[i] })).filter(it => it.r);
+        grid._layout = () => layoutProjectRows(grid, items, project);
+        grid._layout();
+      };
       photos.forEach((url, i) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "pg-skel";
-        btn.setAttribute("aria-label", "Buka foto " + (i + 1));
-        btn.onclick = () => openPhotoViewer(project, url);
-        const img = document.createElement("img");
-        img.src = optImg(url, 640);
-        const ss = optSrcset(url, [384, 640, 828]);
-        if (ss) { img.srcset = ss; img.sizes = sizes; }
-        img.setAttribute("data-orig", url);
-        img.alt = (project.title || "Foto") + " — " + (i + 1);
-        img.loading = i < 6 ? "eager" : "lazy";
-        img.decoding = "async";
-        img.onload = () => { img.style.opacity = "1"; btn.classList.remove("pg-skel"); };
-        img.onerror = () => imgFallback(img, null, () => { deadImageUrls.add(url); btn.remove(); });
-        btn.appendChild(img);
-        grid.appendChild(btn);
+        const probe = new Image();
+        let settled = false;
+        const finish = r => { if (settled) return; settled = true; ratios[i] = r; done(); };
+        probe.onload = () => finish(probe.naturalWidth / probe.naturalHeight || 1.5);
+        probe.onerror = () => {
+          if (probe.src.indexOf("/_vercel/image") !== -1) { probe.src = url; return; }
+          deadImageUrls.add(url); finish(0);
+        };
+        setTimeout(() => finish(1.5), 10000); // jangan tunggu selamanya foto yang lambat
+        probe.src = optImg(url, 256);
       });
     }
+
+    // Kelompokkan foto ke baris: tinggi target per baris, foto ke-1 lalu tiap ke-7 jadi baris besar.
+    function layoutProjectRows(grid, items, project) {
+      const W = grid.clientWidth || window.innerWidth - 32;
+      const gap = window.innerWidth >= 768 ? 8 : 6;
+      const H = window.innerWidth >= 768 ? 300 : 170;
+      const rows = [];
+      let row = [], sum = 0, target = H;
+      items.forEach((it, i) => {
+        if (i % 7 === 0 && row.length) { rows.push({ row, full: true }); row = []; sum = 0; }
+        if (!row.length) target = i % 7 === 0 ? H * 2 : H;
+        row.push(it); sum += it.r;
+        if (sum * target + gap * (row.length - 1) >= W) { rows.push({ row, full: true }); row = []; sum = 0; }
+      });
+      if (row.length) rows.push({ row, full: sum * target + gap * (row.length - 1) >= W * 0.7, h: target });
+      grid.className = "pg-rows";
+      grid.textContent = "";
+      rows.forEach(({ row, full, h }) => {
+        const el = document.createElement("div");
+        el.className = "pg-row";
+        row.forEach(it => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "pg-skel";
+          btn.style.aspectRatio = String(it.r);
+          // Baris penuh: lebar sebanding rasio (tinggi otomatis rata). Baris terakhir pendek: ukuran asli target.
+          if (full) btn.style.flex = it.r + " 1 0";
+          else btn.style.width = Math.round(it.r * h) + "px";
+          btn.setAttribute("aria-label", "Buka foto");
+          btn.onclick = () => openPhotoViewer(project, it.url);
+          const img = document.createElement("img");
+          img.src = optImg(it.url, 640);
+          const ss = optSrcset(it.url, [384, 640, 828, 1080]);
+          if (ss) {
+            img.srcset = ss;
+            img.sizes = Math.round(Math.min(100, (it.r / row.reduce((a, x) => a + x.r, 0)) * 100 * (full ? 1 : 0.6))) + "vw";
+          }
+          img.setAttribute("data-orig", it.url);
+          img.alt = project.title || "Foto";
+          img.loading = "lazy";
+          img.decoding = "async";
+          img.onload = () => { img.style.opacity = "1"; btn.classList.remove("pg-skel"); };
+          img.onerror = () => imgFallback(img, null);
+          btn.appendChild(img);
+          el.appendChild(btn);
+        });
+        grid.appendChild(el);
+      });
+    }
+    // Susun ulang baris saat lebar layar berubah.
+    let pgResizeTimer = null, pgLastW = window.innerWidth;
+    window.addEventListener("resize", () => {
+      clearTimeout(pgResizeTimer);
+      pgResizeTimer = setTimeout(() => {
+        if (window.innerWidth === pgLastW) return;
+        pgLastW = window.innerWidth;
+        const g = document.getElementById("projectPhotoGrid");
+        if (g && g._layout && !document.getElementById("section-project").classList.contains("hidden")) g._layout();
+      }, 200);
+    });
 
     // ===== Viewer foto ringan: satu foto, geser kiri/kanan, Esc/back untuk tutup =====
     let pvPhotos = [], pvIndex = 0, pvPushed = false;
