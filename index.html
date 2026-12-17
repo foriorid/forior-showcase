@@ -451,7 +451,7 @@
     <div id="brandProjectsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-start"></div>
   </section>
 
-  <!-- ================= HALAMAN PROYEK FOTO (/p/<slug>) ================= -->
+  <!-- ================= HALAMAN PROYEK FOTO (/foto/<slug>) ================= -->
   <section id="section-project" class="hidden max-w-7xl mx-auto px-4 sm:px-8 pt-24 md:pt-28 pb-28 md:pb-36">
     <div class="flex items-center justify-between gap-3 pb-6 mb-6 border-b border-appleBorder">
       <a href="/foto" onclick="handleNavRoute(event, '/foto')" class="inline-flex items-center gap-2 text-xs font-semibold text-appleGray hover:text-appleDark bg-white border border-appleBorder px-4 py-2 rounded-full shadow-2xs transition-all active:scale-95">
@@ -1839,7 +1839,7 @@
       window.addEventListener("popstate", () => {
         const path = parsePath();
         // Tombol back saat lightbox terbuka di halaman proyek: cukup tutup lightbox.
-        if (path === currentRoute && path.startsWith("/p/") && lastRenderedRoute === path) {
+        if (path === currentRoute && path.startsWith("/foto/") && lastRenderedRoute === path) {
           projectPushedState = false;
           hideLightboxModal();
           hidePhotoViewer();
@@ -1977,22 +1977,24 @@
     function applyRoute(route) {
       let r = route.toLowerCase();
       if (r === "/reels") r = "/sosmed";
+      // Alamat lama /p/<slug> -> /foto/<slug> (server juga me-redirect 301).
+      if (r.startsWith("/p/")) { r = "/foto/" + r.slice(3); try { history.replaceState({}, "", r); } catch (_) {} }
       const prevRoute = currentRoute;
 
       // (a) Lightbox proyek ini sudah terbuka (mis. data diperbarui saat sedang dilihat):
       //     cukup segarkan meta, JANGAN render ulang latar belakang.
-      if (r.startsWith("/p/") && activeLightboxProject &&
+      if (r.startsWith("/foto/") && activeLightboxProject &&
           document.getElementById("lightboxModal")?.classList.contains("opacity-100") &&
-          slugifyTitle(activeLightboxProject.title) === r.slice(3)) {
+          slugifyTitle(activeLightboxProject.title) === r.slice(6)) {
         currentRoute = r;
-        applyProjectMeta(activeLightboxProject, r.slice(3));
+        applyProjectMeta(activeLightboxProject, r.slice(6));
         return;
       }
 
       // (b) Menutup lightbox kembali ke halaman yang memang sudah ter-render di belakangnya:
       //     tutup lightbox & pulihkan meta saja. Tanpa render ulang -> foto tidak blank/dimuat ulang,
       //     posisi scroll tetap.
-      if (prevRoute && prevRoute.startsWith("/p/") && !r.startsWith("/p/") && r === lastRenderedRoute) {
+      if (prevRoute && prevRoute.startsWith("/foto/") && !r.startsWith("/foto/") && r === lastRenderedRoute) {
         currentRoute = r;
         if (typeof closeMobileMenu === "function") closeMobileMenu();
         if (typeof updateBottomNavActive === "function") updateBottomNavActive();
@@ -2016,7 +2018,7 @@
       if (typeof updateCanonical === "function") updateCanonical(r);
 
       // Berpindah ke rute non-proyek: tutup lightbox proyek bila terbuka & pulihkan meta default.
-      if (!r.startsWith("/p/")) {
+      if (!r.startsWith("/foto/")) {
         const lbm = document.getElementById("lightboxModal");
         if (lbm && lbm.classList.contains("opacity-100")) {
           lbm.classList.remove("opacity-100", "pointer-events-auto");
@@ -2059,7 +2061,7 @@
 
       // Reset jarak-atas subhalaman; hanya section yang aktif di sub-rute yang menerimanya.
       [secFoto, secVideo, secReels, secDrone].forEach(s => s && s.classList.remove("is-subpage-first"));
-      document.getElementById("section-project").classList.toggle("hidden", !r.startsWith("/p/"));
+      document.getElementById("section-project").classList.toggle("hidden", !r.startsWith("/foto/"));
 
       if (r.startsWith("/client/")) {
         const slug = r.replace("/client/", "").trim();
@@ -2110,9 +2112,9 @@
         secReels.classList.add("hidden");
         secDrone.classList.add("hidden");
 
-        if (r.startsWith("/p/")) {
+        if (r.startsWith("/foto/")) {
           // Halaman proyek foto: grid/masonry semua foto, klik foto -> lightbox.
-          const slug = r.slice(3);
+          const slug = r.slice(6);
           const proj = projects.find(p => isFotoProject(p) && slugifyTitle(p.title) === slug);
           // Proyek belum ketemu (data mungkin belum termuat): onSnapshot memanggil applyRoute lagi.
           renderProjectPage(proj);
@@ -2829,7 +2831,7 @@
       if (isVideo) {
         openVideoModal(id);
       } else if (isFotoProject(item)) {
-        navigateTo("/p/" + slugifyTitle(item.title));
+        navigateTo("/foto/" + slugifyTitle(item.title));
       } else {
         openProjectLightbox(id);
       }
@@ -3097,8 +3099,8 @@
 
         return `
         <a
-          href="/p/${slug}"
-          onclick="event.preventDefault(); navigateTo('/p/${slug}')"
+          href="/foto/${slug}"
+          onclick="event.preventDefault(); navigateTo('/foto/${slug}')"
           aria-label="${item.title} — ${item.location || 'Indonesia'}"
           class="project-card group block cursor-pointer bg-appleCard rounded-[26px] p-3 border border-black/[0.04] shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 outline-none">
           
@@ -3792,15 +3794,15 @@
       modal.classList.add("opacity-100", "pointer-events-auto");
       document.body.style.overflow = "hidden";
 
-      // SEO (hanya proyek foto): beri URL unik /p/<slug> + meta dinamis per proyek.
+      // SEO (hanya proyek foto): beri URL unik /foto/<slug> + meta dinamis per proyek.
       if (isFotoProject(project)) {
         const slug = slugifyTitle(project.title);
         if (!opts || !opts.fromRoute) {
           try {
             // Di halaman proyek sendiri URL sama; state baru agar tombol back menutup lightbox.
-            history.pushState({ p: slug, lb: 1 }, "", "/p/" + slug);
+            history.pushState({ p: slug, lb: 1 }, "", "/foto/" + slug);
             projectPushedState = true;
-            currentRoute = "/p/" + slug;
+            currentRoute = "/foto/" + slug;
           } catch (_) {}
         }
         applyProjectMeta(project, slug);
@@ -5102,7 +5104,7 @@
     function updateBottomNavActive() {
       const items = document.querySelectorAll("#bottomNav .bottomnav-item");
       if (!items.length) return;
-      const cur = (!currentRoute || currentRoute === "/index.html") ? "/" : currentRoute;
+      const cur = (!currentRoute || currentRoute === "/index.html") ? "/" : currentRoute.startsWith("/foto/") ? "/foto" : currentRoute;
       items.forEach(el => {
         const active = el.getAttribute("data-route") === cur;
         el.classList.toggle("text-foriorBrand", active);
