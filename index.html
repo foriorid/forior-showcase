@@ -178,13 +178,26 @@
         padding-top: 7rem !important;
       }
     }
-    /* Halaman proyek: grid masonry foto (CSS columns, tanpa JS layout). */
-    .pg-masonry { columns: 2; column-gap: 10px; }
-    @media (min-width: 768px) { .pg-masonry { columns: 3; column-gap: 14px; } }
-    .pg-masonry > button { display: block; width: 100%; margin: 0 0 10px; break-inside: avoid; border-radius: 14px; overflow: hidden; background: #f0f0f0; cursor: zoom-in; }
-    @media (min-width: 768px) { .pg-masonry > button { margin-bottom: 14px; } }
-    .pg-masonry img { display: block; width: 100%; height: auto; transition: opacity .25s, transform .5s; }
-    .pg-masonry > button:hover img { transform: scale(1.02); }
+    /* Halaman proyek: grid rapi (urut kiri->kanan), kotak tetap = skeleton saat memuat. */
+    .pg-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (min-width: 768px) { .pg-grid { grid-template-columns: repeat(3, 1fr); gap: 14px; } }
+    .pg-grid > button { display: block; aspect-ratio: 3 / 2; border-radius: 14px; overflow: hidden; cursor: zoom-in; padding: 0; border: 0; }
+    .pg-skel { background: linear-gradient(90deg, #ececee 25%, #f6f6f7 50%, #ececee 75%); background-size: 200% 100%; animation: pgShimmer 1.2s infinite linear; }
+    @keyframes pgShimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+    .pg-grid img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .25s, transform .5s; }
+    .pg-grid > button:hover img { transform: scale(1.03); }
+    /* Viewer foto ringan */
+    #pv { position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,.94); display: none; align-items: center; justify-content: center; touch-action: pan-y; }
+    #pv.open { display: flex; }
+    #pv img { position: relative; z-index: 1; max-width: 94vw; max-height: 86vh; object-fit: contain; opacity: 0; transition: opacity .15s; user-select: none; }
+    #pv .pv-btn { position: absolute; width: 44px; height: 44px; border-radius: 999px; background: rgba(255,255,255,.12); color: #fff; font-size: 22px; line-height: 44px; text-align: center; border: 0; cursor: pointer; }
+    #pv .pv-btn:hover { background: rgba(255,255,255,.25); }
+    #pv .pv-prev { left: 12px; top: 50%; transform: translateY(-50%); }
+    #pv .pv-next { right: 12px; top: 50%; transform: translateY(-50%); }
+    #pv .pv-close { right: 12px; top: 12px; }
+    #pv .pv-count { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; color: rgba(255,255,255,.75); font-size: 12px; }
+    #pv .pv-spin { position: absolute; width: 28px; height: 28px; border: 3px solid rgba(255,255,255,.2); border-top-color: #fff; border-radius: 50%; animation: pvSpin .8s linear infinite; }
+    @keyframes pvSpin { to { transform: rotate(360deg); } }
     #lightboxMainImage { transition: opacity .15s; }
   </style>
 </head>
@@ -453,9 +466,19 @@
       <div id="projectPageCategories" class="flex flex-wrap gap-2"></div>
       <p id="projectPageCaption" class="text-xs sm:text-sm text-appleGray leading-relaxed whitespace-pre-line"></p>
     </div>
-    <div id="projectPhotoGrid" class="pg-masonry"></div>
-    <p id="projectPageEmpty" class="hidden text-sm text-appleGray py-16 text-center">Memuat proyek…</p>
+    <div id="projectPhotoGrid" class="pg-grid"></div>
+    <p id="projectPageEmpty" class="hidden text-sm text-appleGray py-16 text-center">Proyek tidak ditemukan.</p>
   </section>
+
+  <!-- Viewer foto ringan (halaman proyek) -->
+  <div id="pv" role="dialog" aria-modal="true" aria-label="Foto proyek" onclick="if (event.target === this) closePhotoViewer()">
+    <div class="pv-spin"></div>
+    <img id="pvImg" alt="">
+    <button type="button" class="pv-btn pv-prev" aria-label="Sebelumnya" onclick="stepPhotoViewer(-1)">&#8249;</button>
+    <button type="button" class="pv-btn pv-next" aria-label="Berikutnya" onclick="stepPhotoViewer(1)">&#8250;</button>
+    <button type="button" class="pv-btn pv-close" aria-label="Tutup" onclick="closePhotoViewer()">&#215;</button>
+    <div class="pv-count" id="pvCount"></div>
+  </div>
 
   <!-- ================= SECTION 2: PORTOFOLIO FOTO ================= -->
   <section id="section-foto" class="max-w-7xl mx-auto px-4 sm:px-8 pt-16 md:pt-24 pb-16 md:pb-24">
@@ -1812,6 +1835,8 @@
         if (path === currentRoute && path.startsWith("/p/") && lastRenderedRoute === path) {
           projectPushedState = false;
           hideLightboxModal();
+          hidePhotoViewer();
+          pvPushed = false;
           return;
         }
         applyRoute(path);
@@ -2796,6 +2821,8 @@
       const isVideo = item.type === 'video' || (item.type === 'reels' && item.subtype !== 'feed') || (item.type === 'drone' && item.link && item.link.includes('youtube'));
       if (isVideo) {
         openVideoModal(id);
+      } else if (isFotoProject(item)) {
+        navigateTo("/p/" + slugifyTitle(item.title));
       } else {
         openProjectLightbox(id);
       }
@@ -3798,10 +3825,12 @@
     function renderProjectPage(project) {
       const grid = document.getElementById("projectPhotoGrid");
       const empty = document.getElementById("projectPageEmpty");
-      empty.classList.toggle("hidden", !!project);
+      empty.classList.toggle("hidden", !!project || !isDataLoaded);
       if (!project) {
-        grid.innerHTML = "";
-        empty.textContent = isDataLoaded ? "Proyek tidak ditemukan." : "Memuat proyek…";
+        // Data belum termuat: tampilkan skeleton; sudah termuat tapi tak ada: pesan kosong.
+        grid.innerHTML = isDataLoaded ? "" : '<button type="button" class="pg-skel"></button>'.repeat(6);
+        ["projectPageTitle", "projectPageLocation", "projectPageCount", "projectPageCaption", "projectPageCategories"]
+          .forEach(id => { document.getElementById(id).textContent = ""; });
         return;
       }
       const photos = [project.image, ...(Array.isArray(project.gallery) ? project.gallery : [])]
@@ -3818,14 +3847,15 @@
         b.textContent = c;
         cats.appendChild(b);
       });
-      // Thumbnail kecil (lazy), ukuran penuh baru dimuat saat dibuka di lightbox.
+      // Thumbnail kecil (lazy) di kotak skeleton; ukuran penuh baru dimuat di viewer.
       const sizes = "(min-width:768px) 33vw, 50vw";
       grid.textContent = "";
       photos.forEach((url, i) => {
         const btn = document.createElement("button");
         btn.type = "button";
+        btn.className = "pg-skel";
         btn.setAttribute("aria-label", "Buka foto " + (i + 1));
-        btn.onclick = () => openProjectLightbox(project.id, { url });
+        btn.onclick = () => openPhotoViewer(project, url);
         const img = document.createElement("img");
         img.src = optImg(url, 640);
         const ss = optSrcset(url, [384, 640, 828]);
@@ -3834,13 +3864,81 @@
         img.alt = (project.title || "Foto") + " — " + (i + 1);
         img.loading = i < 6 ? "eager" : "lazy";
         img.decoding = "async";
-        img.style.opacity = "0";
-        img.onload = () => { img.style.opacity = "1"; };
+        img.onload = () => { img.style.opacity = "1"; btn.classList.remove("pg-skel"); };
         img.onerror = () => imgFallback(img, null, () => { deadImageUrls.add(url); btn.remove(); });
         btn.appendChild(img);
         grid.appendChild(btn);
       });
     }
+
+    // ===== Viewer foto ringan: satu foto, geser kiri/kanan, Esc/back untuk tutup =====
+    let pvPhotos = [], pvIndex = 0, pvPushed = false;
+    function pvShow() {
+      const img = document.getElementById("pvImg");
+      const url = pvPhotos[pvIndex];
+      const next = optImg(url, fullImgWidth(), 80);
+      document.getElementById("pvCount").textContent = (pvIndex + 1) + " / " + pvPhotos.length;
+      if (img.getAttribute("src") !== next) {
+        img.style.opacity = "0"; // sembunyikan foto lama sampai foto baru siap
+        img.setAttribute("data-orig", url);
+        delete img.dataset.triedOrig;
+        img.onload = () => { img.style.opacity = "1"; };
+        img.onerror = () => imgFallback(img, null);
+        img.src = next;
+        if (img.complete && img.naturalWidth) img.style.opacity = "1";
+      }
+      // Muat foto tetangga lebih dulu supaya geser terasa instan.
+      [1, -1].forEach(d => {
+        const u = pvPhotos[(pvIndex + d + pvPhotos.length) % pvPhotos.length];
+        if (u) new Image().src = optImg(u, fullImgWidth(), 80);
+      });
+      const many = pvPhotos.length > 1;
+      document.querySelectorAll("#pv .pv-prev, #pv .pv-next").forEach(b => { b.style.display = many ? "" : "none"; });
+    }
+    function openPhotoViewer(project, url) {
+      pvPhotos = [project.image, ...(Array.isArray(project.gallery) ? project.gallery : [])]
+        .filter(u => u && !deadImageUrls.has(u));
+      pvIndex = Math.max(0, pvPhotos.indexOf(url));
+      document.getElementById("pv").classList.add("open");
+      document.body.style.overflow = "hidden";
+      pvShow();
+      // Entri history sendiri: tombol back di HP menutup viewer, bukan meninggalkan halaman.
+      try { history.pushState({ pv: 1 }, "", location.pathname); pvPushed = true; } catch (_) {}
+    }
+    function stepPhotoViewer(d) {
+      if (pvPhotos.length < 2) return;
+      pvIndex = (pvIndex + d + pvPhotos.length) % pvPhotos.length;
+      pvShow();
+    }
+    function hidePhotoViewer() {
+      const el = document.getElementById("pv");
+      if (!el.classList.contains("open")) return;
+      el.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+    function closePhotoViewer() {
+      hidePhotoViewer();
+      if (pvPushed) { pvPushed = false; history.back(); }
+    }
+    (function setupPhotoViewerInput() {
+      document.addEventListener("keydown", e => {
+        if (!document.getElementById("pv")?.classList.contains("open")) return;
+        if (e.key === "Escape") closePhotoViewer();
+        else if (e.key === "ArrowLeft") stepPhotoViewer(-1);
+        else if (e.key === "ArrowRight") stepPhotoViewer(1);
+      });
+      let x0 = null;
+      document.addEventListener("touchstart", e => {
+        if (e.target.closest && e.target.closest("#pv")) x0 = e.changedTouches[0].screenX;
+      }, { passive: true });
+      document.addEventListener("touchend", e => {
+        if (x0 === null) return;
+        const dx = e.changedTouches[0].screenX - x0;
+        x0 = null;
+        if (dx > 45) stepPhotoViewer(-1);
+        else if (dx < -45) stepPhotoViewer(1);
+      }, { passive: true });
+    })();
 
     function updateLightboxDisplay() {
       const mainImg = document.getElementById("lightboxMainImage");
