@@ -40,7 +40,7 @@
       "destination": "/api/sitemap"
     },
     {
-      "source": "/p/:slug",
+      "source": "/foto/:slug",
       "destination": "/api/p?slug=:slug"
     },
     {
@@ -52,5 +52,12 @@
     "api/p.js": {
       "includeFiles": "index.html"
     }
-  }
+  },
+  "redirects": [
+    {
+      "source": "/p/:slug",
+      "destination": "/foto/:slug",
+      "statusCode": 301
+    }
+  ]
 }

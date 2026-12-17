@@ -1,5 +1,5 @@
 // Sitemap dinamis untuk showcase.forior.id
-// Halaman statis (home + 4 kategori) + 1 URL /p/<slug> per PROYEK FOTO yang
+// Halaman statis (home + 4 kategori) + 1 URL /foto/<slug> per PROYEK FOTO yang
 // dibaca langsung dari Firestore, sehingga proyek baru otomatis ikut terindeks.
 // Dijalankan sebagai Vercel Serverless Function (lihat rewrite di vercel.json).
 
@@ -57,7 +57,7 @@ module.exports = async function handler(req, res) {
       const slug = slugifyTitle(title);
       if (!slug || seen.has(slug)) continue;
       seen.add(slug);
-      urls.push({ loc: BASE + "/p/" + slug, pr: "0.7" });
+      urls.push({ loc: BASE + "/foto/" + slug, pr: "0.7" });
     }
   } catch (e) {
     // Jika Firestore gagal diakses, tetap kembalikan sitemap statis (jangan 500).

@@ -1,4 +1,4 @@
-// Halaman /p/<slug> untuk crawler (WhatsApp, Discord, Google): index.html yang sama,
+// Halaman /foto/<slug> untuk crawler (WhatsApp, Discord, Google): index.html yang sama,
 // tapi judul, deskripsi & foto preview (Open Graph) diisi sesuai proyek di server.
 const fs = require("fs");
 const path = require("path");
@@ -24,7 +24,7 @@ function render(html, p, slug) {
   const loc = p.location || "Indonesia";
   const cats = Array.isArray(p.categories) && p.categories.length ? p.categories.join(", ") : (p.category || "");
   const count = 1 + (Array.isArray(p.gallery) ? p.gallery.length : 0);
-  const url = SITE + "/p/" + slug;
+  const url = SITE + "/foto/" + slug;
   const title = p.title + " — " + loc + " | FORIOR";
   const desc = (p.caption && p.caption.trim() ? p.caption.trim().replace(/\s+/g, " ").slice(0, 180) + " · " : "") +
     count + " foto " + (cats ? cats + " " : "") + "di " + loc + " oleh FORIOR — fotografi properti, interior & arsitektur.";
