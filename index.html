@@ -96,6 +96,7 @@
 
   <!-- Firebase App, Firestore & Firebase Storage SDK (Compat v10) -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
 
@@ -1137,7 +1138,7 @@
         </div>
 
         <div>
-          <label class="block text-xs font-medium text-appleDark mb-1">Password Admin</label>
+          <label class="block text-xs font-medium text-appleDark mb-1">Password Akun</label>
           <div class="relative">
             <input 
               type="password" 
@@ -1163,6 +1164,7 @@
           <i data-lucide="log-in" class="w-3.5 h-3.5"></i>
           <span>Masuk ke Panel Pengelolaan</span>
         </button>
+        <button type="button" onclick="handleAdminPasswordReset()" class="w-full text-xs text-appleGray hover:text-appleDark mt-1 cursor-pointer">Lupa / belum punya password? Kirim link atur password ke email</button>
       </form>
     </div>
   </div>
@@ -1612,7 +1614,6 @@
       "foriorproject@gmail.com",
       "foriormedia@gmail.com"
     ];
-    const ADMIN_PASSWORD_DEFAULT = "forior2026";
 
     const FIREBASE_CONFIG = {
       apiKey: "AIzaSyCJR4mH6VE3ci81zF3NzH9CtRtscZP_SqY",
@@ -2217,6 +2218,18 @@
         } catch (_) {}
 
         storageInstance = firebase.storage();
+
+        // Sesi admin lama (sessionStorage) tanpa login Firebase tidak bisa menulis lagi: keluarkan.
+        firebase.auth().onAuthStateChanged(user => {
+          const logged = sessionStorage.getItem("forior_admin_logged");
+          if (!user && logged) {
+            sessionStorage.removeItem("forior_admin_logged");
+            checkAuthStatus();
+            try { toggleAdminPanel(false); } catch (_) {}
+          } else if (user && logged && user.email && user.email.toLowerCase() !== logged) {
+            sessionStorage.setItem("forior_admin_logged", user.email.toLowerCase());
+          }
+        });
 
         // Listener realtime mengunduh SELURUH koleksi (termasuk gambar base64 lama, ±16MB),
         // jadi hanya dipasang untuk admin yang login. Pengunjung umum memakai /api/projects.
@@ -4777,12 +4790,46 @@
         return;
       }
 
-      if (password !== ADMIN_PASSWORD_DEFAULT) {
-        errorMsg.textContent = "Password yang dimasukkan salah.";
+      // Login sungguhan lewat Firebase Authentication: aturan Firestore/Storage hanya mengizinkan
+      // tulis dari akun whitelist yang login, jadi password tidak lagi disimpan di kode halaman.
+      const submitBtn = event.submitter || event.target.querySelector('button[type="submit"]');
+      if (submitBtn) submitBtn.disabled = true;
+      firebase.auth().signInWithEmailAndPassword(email, password).then(() => {
+        errorDiv.classList.add("hidden");
+        completeAdminLogin(email);
+      }).catch(err => {
+        const code = (err && err.code) || "";
+        errorMsg.textContent = code === "auth/too-many-requests"
+          ? "Terlalu banyak percobaan. Tunggu beberapa menit lalu coba lagi."
+          : code === "auth/network-request-failed"
+          ? "Koneksi bermasalah. Coba lagi."
+          : code === "auth/operation-not-allowed"
+          ? "Login email/password belum diaktifkan di Firebase Authentication."
+          : "Email atau password salah. Belum punya password? Klik \"Kirim link atur password\".";
+        errorDiv.classList.remove("hidden");
+      }).finally(() => { if (submitBtn) submitBtn.disabled = false; });
+    }
+
+    function handleAdminPasswordReset() {
+      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+      const errorDiv = document.getElementById("loginError");
+      const errorMsg = document.getElementById("loginErrorMsg");
+      if (!WHITELIST_EMAILS.includes(email)) {
+        errorMsg.textContent = "Isi dulu email admin yang terdaftar, lalu klik lagi.";
         errorDiv.classList.remove("hidden");
         return;
       }
+      firebase.auth().sendPasswordResetEmail(email)
+        .then(() => { errorDiv.classList.add("hidden"); showToast("Link atur password dikirim ke " + email + ". Cek inbox/spam."); })
+        .catch(err => {
+          errorMsg.textContent = (err && err.code) === "auth/user-not-found"
+            ? "Akun ini belum dibuat di Firebase Authentication."
+            : "Gagal mengirim email. Coba lagi.";
+          errorDiv.classList.remove("hidden");
+        });
+    }
 
+    function completeAdminLogin(email) {
       sessionStorage.setItem("forior_admin_logged", email);
       attachRealtimeListener();
       renderAdminList();
@@ -4872,6 +4919,7 @@
     window.addEventListener("resize", checkAuthStatus);
 
     function handleAdminLogout() {
+      try { firebase.auth().signOut(); } catch (_) {}
       sessionStorage.removeItem("forior_admin_logged");
       checkAuthStatus();
       toggleAdminPanel(false);
