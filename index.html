@@ -3251,12 +3251,49 @@
     // ===== Virtual 360 =====
     // Isi: link tur (Kuula/Matterport/dll -> iframe) ATAU foto panorama equirectangular 2:1 di galeri (-> Pannellum).
     function v360Panos(p) { return (Array.isArray(p.gallery) && p.gallery.length ? p.gallery : [p.image]).filter(Boolean); }
+    // Tur dari Studio 360.forior.id (tur yang dipublikasikan di sana otomatis muncul di sini).
+    const V360_HOST = "https://360.forior.id";
+    let v360Remote = null, v360RemoteP = null;
+    function loadV360Remote() {
+      if (v360Remote || v360RemoteP) return;
+      v360RemoteP = fetch(V360_HOST + "/galeri?format=json")
+        .then(r => r.ok ? r.json() : { tours: [] })
+        .then(j => (j.tours || []).map(t => ({ ...t, cover: t.cover ? V360_HOST + new URL(t.cover, V360_HOST).pathname : "" })))
+        .catch(() => [])
+        .then(list => { v360Remote = list; renderV360Section(); });
+    }
+    function v360TourCard(t) {
+      return `<button type="button" onclick="openV360Tour('${escHtml(t.slug)}')" class="kp-card group text-left">
+          <div class="kp-img relative"><img src="${escHtml(t.cover)}" alt="${escHtml(t.title)}" loading="lazy" decoding="async" onerror="imgFallback(this, '')">
+            <span class="absolute inset-0 flex items-center justify-center"><span class="w-14 h-14 rounded-full bg-white/90 text-violet-700 flex items-center justify-center shadow-xl font-extrabold text-sm">360°</span></span></div>
+          <div class="flex items-center justify-between gap-3 px-5 py-4">
+            <div class="min-w-0">
+              <h3 class="text-[15px] sm:text-base font-bold text-[#14102e] truncate">${escHtml(t.title)}</h3>
+              <p class="mt-1 text-xs sm:text-[13px] text-appleGray flex items-center gap-1.5 truncate"><i data-lucide="map-pin" class="w-3.5 h-3.5 shrink-0"></i>${escHtml(t.location || t.subtitle || "Indonesia")}${t.points > 1 ? ` · ${t.points} titik` : ""}</p>
+            </div>
+            <span class="kp-go"><i data-lucide="rotate-3d" class="w-4 h-4"></i></span>
+          </div>
+        </button>`;
+    }
+    function openV360Tour(slug) {
+      const t = (v360Remote || []).find(x => x.slug === slug);
+      const modal = document.getElementById("v360Modal");
+      document.getElementById("v360Title").textContent = t ? t.title + (t.location ? " · " + t.location : "") : "Virtual 360";
+      document.getElementById("v360Thumbs").innerHTML = "";
+      document.getElementById("v360Stage").innerHTML = `<iframe src="${V360_HOST}/t/${encodeURIComponent(slug)}?embed=1&wa=0" class="absolute inset-0 w-full h-full" title="Tur 360" allow="fullscreen; xr-spatial-tracking; gyroscope; accelerometer" allowfullscreen></iframe>`;
+      modal.classList.remove("hidden"); modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
     function renderV360Section() {
       const grid = document.getElementById("v360Grid");
       if (!grid || !isDataLoaded) return;
+      if (!v360Remote) loadV360Remote();
       const list = projects.filter(p => p.type === "v360");
-      document.getElementById("v360Count").textContent = list.length ? list.length + " Tur 360°" : "Segera hadir";
-      grid.innerHTML = list.length ? list.map(p => `
+      const remote = v360Remote || [];
+      const total = list.length + remote.length;
+      document.getElementById("v360Count").textContent = total ? total + " Tur 360°" : v360Remote ? "Segera hadir" : "Memuat...";
+      if (!total && !v360Remote) { grid.innerHTML = '<div class="pg-skel rounded-3xl" style="height:240px"></div>'.repeat(3); return; }
+      grid.innerHTML = total ? remote.map(v360TourCard).join("") + list.map(p => `
         <button type="button" onclick="openV360('${p.id}')" class="kp-card group text-left">
           <div class="kp-img relative"><img src="${optImg(p.image, 828)}" alt="${escHtml(p.title)}" loading="lazy" decoding="async" onerror="imgFallback(this, '')">
             <span class="absolute inset-0 flex items-center justify-center"><span class="w-14 h-14 rounded-full bg-white/90 text-violet-700 flex items-center justify-center shadow-xl font-extrabold text-sm">360°</span></span></div>
