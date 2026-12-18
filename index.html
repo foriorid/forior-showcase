@@ -406,7 +406,6 @@
     .kp-card:hover .kp-img img { transform:scale(1.05); }
     .kp-go { width:36px; height:36px; border-radius:999px; background:#F1ECFF; color:#7C3AED; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; transition:all .2s; }
     .kp-card:hover .kp-go { background:#7C3AED; color:#fff; }
-    #v360Modal .pnlm-controls-container { top: 76px; }
     .kp-wave { position:absolute; left:0; right:0; bottom:-40px; height:220px; background:radial-gradient(60% 100% at 20% 100%, rgba(167,139,250,.18), transparent 70%), radial-gradient(50% 90% at 85% 100%, rgba(139,92,246,.16), transparent 70%); pointer-events:none; z-index:0; }
   </style>
 </head>
@@ -1052,16 +1051,18 @@
     <div id="v360Grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"></div>
   </section>
 
-  <div id="v360Modal" class="fixed inset-0 z-[60] hidden bg-black flex-col" data-html2canvas-ignore="true">
-    <div class="absolute top-0 inset-x-0 z-10 flex items-center justify-between gap-3 p-3 sm:p-4 bg-gradient-to-b from-black/70 to-transparent">
-      <div class="min-w-0 text-white">
-        <div class="text-[11px] font-bold tracking-[0.14em] uppercase text-violet-300">Virtual 360</div>
-        <div id="v360Title" class="text-sm sm:text-base font-semibold truncate"></div>
+  <div id="v360Modal" class="fixed inset-x-0 bottom-0 top-16 z-[45] hidden flex-col gap-2 sm:gap-3 bg-[#F5F5F7] p-2 sm:p-4" data-html2canvas-ignore="true">
+    <div class="flex items-center justify-between gap-3 px-1">
+      <div class="min-w-0">
+        <div class="text-[10px] sm:text-[11px] font-bold tracking-[0.14em] uppercase text-violet-600">Virtual 360</div>
+        <div id="v360Title" class="text-sm sm:text-base font-semibold text-appleDark truncate"></div>
       </div>
-      <button type="button" onclick="closeV360()" class="shrink-0 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center cursor-pointer" aria-label="Tutup"><i data-lucide="x" class="w-5 h-5"></i></button>
+      <button type="button" onclick="closeV360()" class="shrink-0 inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full bg-white border border-appleBorder hover:bg-gray-50 text-appleDark text-sm font-medium cursor-pointer" aria-label="Tutup"><i data-lucide="x" class="w-4 h-4"></i><span class="hidden sm:inline">Tutup</span></button>
     </div>
-    <div id="v360Stage" class="flex-1 min-h-0 relative"></div>
-    <div id="v360Thumbs" class="absolute bottom-0 inset-x-0 z-10 flex gap-2 overflow-x-auto no-scrollbar p-3 sm:p-4 bg-gradient-to-t from-black/70 to-transparent"></div>
+    <div class="relative flex-1 min-h-0 rounded-xl sm:rounded-2xl overflow-hidden bg-black ring-1 ring-black/10 shadow-lg">
+      <div id="v360Stage" class="absolute inset-0"></div>
+      <div id="v360Thumbs" class="absolute bottom-0 inset-x-0 z-10 flex gap-2 overflow-x-auto no-scrollbar p-3 sm:p-4 bg-gradient-to-t from-black/70 to-transparent"></div>
+    </div>
   </div>
 
   <!-- ================= SECTION 6: MODAL LIGHTBOX FOTO & SPLIT VIEW INSTAGRAM MODAL ================= -->
