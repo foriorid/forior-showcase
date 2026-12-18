@@ -4100,10 +4100,10 @@
         : `Halo FORIOR, saya lihat portofolio ${project.title} di ${url}. Saya ingin booking ${foto} untuk proyek ${label}. Bisa info jadwal & harganya?`;
       return { hero, label, link: `https://wa.me/${CTA_WA}?text=${encodeURIComponent(msg)}` };
     }
-    function renderProjectCta(project) {
-      const el = document.getElementById("projectCta");
+    function renderProjectCta(project, el = document.getElementById("projectCta")) {
       const { hero, label, link } = projectCtaContent(project);
       const cap = label.charAt(0).toUpperCase() + label.slice(1);
+      const drone = project.type === "drone";
       const feats = list => '<div class="pc-feats">' + list.map(([ic, t]) => `<div class="pc-feat">${ctaIcon(ic)}<span>${t}</span></div>`).join("") + "</div>";
       const btn = text => `<a class="pc-btn" href="${link}" target="_blank" rel="noopener noreferrer">${CTA_WA_SVG}<span>${text}</span><i data-lucide="arrow-right" class="ar"></i></a>`;
       el.innerHTML = hero
@@ -4118,9 +4118,9 @@
         : `<section class="pc pc-min" aria-label="Booking foto">
             <div class="pc-eyebrow">${project.type === "drone" ? "Drone &amp; Aerial Photography" : "Interior &amp; Architecture Photography"}</div>
             <h2>Dokumentasikan Proyek ${cap} Anda</h2>
-            <p class="pc-sub">Untuk pemilik, kontraktor, dan interior designer: foto profesional yang rapi untuk portofolio, presentasi klien, dan promosi.</p>
-            <div class="pc-act">${btn("Chat FORIOR di WhatsApp")}
-            ${feats([["camera", "Foto<br>Profesional"], ["layers", "Portofolio<br>Proyek"], ["calendar-days", "Jadwal<br>Fleksibel"]])}</div>
+            <p class="pc-sub">${drone ? "Foto &amp; video udara profesional untuk kampus, resort, kawasan, dan proyek konstruksi: tampilkan skala dan lokasi dari sudut terbaik." : "Untuk pemilik, kontraktor, dan interior designer: foto profesional yang rapi untuk portofolio, presentasi klien, dan promosi."}</p>
+            <div class="pc-act">${btn(drone ? "Booking Drone via WhatsApp" : "Chat FORIOR di WhatsApp")}
+            ${feats(drone ? [["plane", "Foto &amp;<br>Video Udara"], ["map", "Skala &amp;<br>Lokasi"], ["calendar-days", "Jadwal<br>Fleksibel"]] : [["camera", "Foto<br>Profesional"], ["layers", "Portofolio<br>Proyek"], ["calendar-days", "Jadwal<br>Fleksibel"]])}</div>
           </section>`;
       if (window.lucide) lucide.createIcons();
     }
@@ -4246,6 +4246,8 @@
       el.innerHTML = kind === "drone" ? dronePageHtml(p) : p.type === "video" ? videoPageHtml(p) : sosmedPageHtml(p);
       if (window.lucide) lucide.createIcons();
       fillMediaDurations(el, p);
+      const cta = el.querySelector("#mediaCta");
+      if (cta) renderProjectCta(p, cta);
       const pg = el.querySelector("#mediaPhotoGrid");
       if (pg) fillJustifiedGrid(pg, p, [p.image, ...(Array.isArray(p.gallery) ? p.gallery : [])].filter((u, i, a) => u && a.indexOf(u) === i && !deadImageUrls.has(u)));
       const car = el.querySelector(".ms-car");
@@ -4320,6 +4322,7 @@
       ${photos.length ? `<section class="mv-sec">
         <div class="mv-sec-h"><h2>Foto Drone</h2><span class="text-xs text-appleGray">${photos.length} foto</span></div>
         <div class="pg-grid" id="mediaPhotoGrid" style="margin-top:12px"></div></section>` : ""}
+      <div id="mediaCta" class="mv-sec"></div>
       ${related.length ? `<section class="mv-sec">
         <div class="mv-sec-h"><h2>Project Drone Terkait</h2><a href="/drone" onclick="handleNavRoute(event, '/drone')">Lihat semua ›</a></div>
         <div class="mv-pgrid" style="margin-top:12px">${related.map(droneCard).join("")}</div></section>` : ""}`;
