@@ -193,6 +193,40 @@
     .pg-row > button { position: relative; display: block; padding: 0; border: 0; overflow: hidden; cursor: zoom-in; min-width: 0; }
     .pg-row img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .3s, transform .6s; }
     .pg-row > button:hover img { transform: scale(1.02); }
+    /* CTA booking di bawah foto proyek */
+    .pc { margin-top: 40px; }
+    .pc-eyebrow { display: flex; align-items: center; gap: 12px; font-size: 11px; font-weight: 700; letter-spacing: .28em; text-transform: uppercase; }
+    .pc-eyebrow::after { content: ""; width: 44px; height: 1px; background: currentColor; opacity: .6; }
+    .pc h2 { font-weight: 800; letter-spacing: -.02em; line-height: 1.12; margin: 14px 0 12px; }
+    .pc-sub { font-size: 14px; line-height: 1.6; max-width: 34rem; }
+    .pc-feats { display: grid; grid-template-columns: repeat(3, 1fr); margin: 24px 0; }
+    .pc-feat { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; font-size: 12.5px; font-weight: 500; line-height: 1.3; padding: 4px 6px; }
+    .pc-feat svg { width: 26px; height: 26px; }
+    .pc-btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; max-width: 30rem; padding: 16px 22px; border-radius: 999px; font-weight: 700; font-size: 15px; transition: transform .15s, filter .15s; }
+    .pc-btn:hover { filter: brightness(1.06); } .pc-btn:active { transform: scale(.98); }
+    .pc-btn .wa { width: 22px; height: 22px; } .pc-btn .ar { width: 18px; height: 18px; margin-left: 2px; }
+    /* Versi hero (villa & properti sewa) */
+    .pc-hero { position: relative; overflow: hidden; border-radius: 28px; padding: 32px 24px 26px; color: #fff;
+      background: radial-gradient(120% 80% at 100% 0%, #6d3fd6 0%, rgba(109,63,214,0) 55%), linear-gradient(160deg, #4a2aa8 0%, #2b1673 55%, #1c0f52 100%); }
+    .pc-hero .pc-eyebrow { color: #cfc4ff; }
+    .pc-hero h2 { font-size: 30px; } .pc-hero h2 em { font-style: normal; color: #c9b8ff; }
+    .pc-hero .pc-sub { color: rgba(255,255,255,.85); }
+    .pc-hero .pc-feat + .pc-feat { border-left: 1px solid rgba(255,255,255,.15); }
+    .pc-hero .pc-btn { background: linear-gradient(90deg, #3ee07f, #7ef0a6); color: #0b3a1f; margin: 0 auto; box-shadow: 0 10px 30px rgba(62,224,127,.25); }
+    .pc-note { text-align: center; font-size: 12.5px; color: rgba(255,255,255,.7); margin-top: 14px; }
+    /* Versi minimal (apartemen, office, komersial) */
+    .pc-min { padding-top: 32px; border-top: 1px solid #e5e5ea; }
+    .pc-min .pc-eyebrow { color: #6b3fd4; }
+    @media (max-width: 767px) { .pc-min .pc-eyebrow { letter-spacing: .16em; } .pc-min .pc-eyebrow::after { display: none; } }
+    .pc-min h2 { font-size: 30px; color: #1d1d1f; } .pc-min .pc-sub { color: #515154; }
+    .pc-min .pc-btn { background: linear-gradient(90deg, #6b3fd4, #4a2aa8); color: #fff; margin-top: 22px; box-shadow: 0 10px 28px rgba(74,42,168,.25); }
+    .pc-min .pc-feats { gap: 10px; margin-bottom: 0; }
+    .pc-min .pc-feat { background: #f1eefb; border-radius: 16px; padding: 16px 6px; color: #3a3a3c; } .pc-min .pc-feat svg { color: #6b3fd4; }
+    @media (min-width: 768px) {
+      .pc-hero { padding: 48px 48px 40px; } .pc-hero h2, .pc-min h2 { font-size: 40px; max-width: 40rem; }
+      .pc-sub { font-size: 15px; } .pc-feats { max-width: 36rem; }
+      .pc-hero .pc-feats, .pc-hero .pc-btn { margin-left: 0; } .pc-hero .pc-note { text-align: left; }
+    }
     /* Viewer foto ringan */
     #pv { position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,.94); display: none; align-items: center; justify-content: center; touch-action: pan-y; }
     #pv.open { display: flex; }
@@ -474,6 +508,7 @@
       <p id="projectPageCaption" class="text-xs sm:text-sm text-appleGray leading-relaxed whitespace-pre-line"></p>
     </div>
     <div id="projectPhotoGrid" class="pg-grid"></div>
+    <div id="projectCta"></div>
     <p id="projectPageEmpty" class="hidden text-sm text-appleGray py-16 text-center">Proyek tidak ditemukan.</p>
   </section>
 
@@ -3839,6 +3874,7 @@
         // Data belum termuat: tampilkan skeleton; sudah termuat tapi tak ada: pesan kosong.
         grid.className = "pg-grid";
         grid._token = null;
+        document.getElementById("projectCta").textContent = "";
         grid.innerHTML = isDataLoaded ? "" : '<button type="button" class="pg-skel"></button>'.repeat(6);
         ["projectPageTitle", "projectPageLocation", "projectPageCount", "projectPageCaption", "projectPageCategories"]
           .forEach(id => { document.getElementById(id).textContent = ""; });
@@ -3858,6 +3894,7 @@
         b.textContent = c;
         cats.appendChild(b);
       });
+      renderProjectCta(project);
       // Skeleton dulu; begitu rasio semua foto diketahui (thumbnail 256px), susun justified rows.
       grid.className = "pg-grid";
       grid.innerHTML = '<button type="button" class="pg-skel"></button>'.repeat(Math.min(photos.length, 9));
@@ -3882,6 +3919,49 @@
         setTimeout(() => finish(1.5), 10000); // jangan tunggu selamanya foto yang lambat
         probe.src = optImg(url, 256);
       });
+    }
+
+    // ===== CTA booking per proyek: versi hero untuk villa & properti sewa, minimal untuk lainnya =====
+    const CTA_WA = "6281542048268";
+    const CTA_LABEL = { "Vila": "villa", "Hotel": "hotel", "Kost": "kost", "Co-Living": "co-living", "Apartemen": "apartemen",
+      "Office": "kantor", "Store": "toko", "Resto": "restoran", "Gym Studio": "studio gym", "Klinik": "klinik", "Rumah": "rumah" };
+    const CTA_HERO = ["Vila", "Hotel", "Kost", "Co-Living"];
+    const ctaIcon = name => `<i data-lucide="${name}"></i>`;
+    const CTA_WA_SVG = '<svg class="wa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6C8 23.4 10 24 12 24c6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg>';
+    function projectCtaContent(project) {
+      const cats = getProjectCategories(project);
+      const cat = cats.find(c => CTA_HERO.includes(c)) || cats.find(c => CTA_LABEL[c]) || "";
+      const label = CTA_LABEL[cat] || "properti";
+      const hero = CTA_HERO.includes(cat);
+      const url = "https://showcase.forior.id/foto/" + slugifyTitle(project.title);
+      const msg = hero
+        ? `Halo FORIOR, saya lihat portofolio ${project.title} di ${url}. Saya ingin booking foto untuk ${label} saya. Bisa info jadwal & harganya?`
+        : `Halo FORIOR, saya lihat portofolio ${project.title} di ${url}. Saya ingin booking foto untuk proyek ${label}. Bisa info jadwal & harganya?`;
+      return { hero, label, link: `https://wa.me/${CTA_WA}?text=${encodeURIComponent(msg)}` };
+    }
+    function renderProjectCta(project) {
+      const el = document.getElementById("projectCta");
+      const { hero, label, link } = projectCtaContent(project);
+      const cap = label.charAt(0).toUpperCase() + label.slice(1);
+      const feats = list => '<div class="pc-feats">' + list.map(([ic, t]) => `<div class="pc-feat">${ctaIcon(ic)}<span>${t}</span></div>`).join("") + "</div>";
+      const btn = text => `<a class="pc-btn" href="${link}" target="_blank" rel="noopener noreferrer">${CTA_WA_SVG}<span>${text}</span><i data-lucide="arrow-right" class="ar"></i></a>`;
+      el.innerHTML = hero
+        ? `<section class="pc pc-hero" aria-label="Booking foto">
+            <div class="pc-eyebrow">Property Photography</div>
+            <h2>Punya ${cap} yang Ingin Tampil Seperti <em>Hotel Bintang 5?</em></h2>
+            <p class="pc-sub">Foto interior &amp; arsitektur profesional untuk listing Airbnb, Booking.com, atau promosi ${label} Anda.</p>
+            ${feats([["camera", "Foto Estetik<br>&amp; Realistis"], ["trending-up", "Tingkatkan<br>Daya Tarik"], ["calendar-check", "Siap untuk<br>Listing"]])}
+            ${btn("Booking Foto via WhatsApp")}
+            <p class="pc-note">Balasan cepat · 0815 4204 8268</p>
+          </section>`
+        : `<section class="pc pc-min" aria-label="Booking foto">
+            <div class="pc-eyebrow">Interior &amp; Architecture Photography</div>
+            <h2>Dokumentasikan Proyek ${cap} Anda</h2>
+            <p class="pc-sub">Untuk pemilik, kontraktor, dan interior designer: foto profesional yang rapi untuk portofolio, presentasi klien, dan promosi.</p>
+            ${btn("Chat FORIOR di WhatsApp")}
+            ${feats([["camera", "Foto<br>Profesional"], ["layers", "Portofolio<br>Proyek"], ["calendar-days", "Jadwal<br>Fleksibel"]])}
+          </section>`;
+      if (window.lucide) lucide.createIcons();
     }
 
     // Kelompokkan foto ke baris: tinggi target per baris, foto ke-1 lalu tiap ke-7 jadi baris besar.
