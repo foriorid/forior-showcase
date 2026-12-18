@@ -288,11 +288,11 @@
     .mv-hcard { flex: 0 0 78%; scroll-snap-align: start; display: block; }
     .mv-hcard .th { position: relative; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #111; }
     .mv-hcard img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; } .mv-hcard:hover img { transform: scale(1.04); }
-    .mv-hcard .pl { position: absolute; right: 10px; bottom: 10px; width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.92); color: #111; display: flex; align-items: center; justify-content: center; }
-    .mv-hcard .pl svg { width: 14px; height: 14px; margin-left: 2px; fill: currentColor; }
+    .mv-hcard .pl { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 48px; height: 48px; box-shadow: 0 8px 22px rgba(0,0,0,.3); border-radius: 50%; background: rgba(255,255,255,.92); color: #111; display: flex; align-items: center; justify-content: center; }
+    .mv-hcard .pl svg { width: 18px; height: 18px; margin-left: 3px; fill: currentColor; }
     .mv-hcard p { font-size: 14px; font-weight: 700; margin-top: 9px; } .mv-hcard small { font-size: 12px; color: #86868b; }
     .mv-pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 22px 18px; margin-top: 4px; }
-    .mv-pcard .th { aspect-ratio: 16 / 10; } .mv-pcard .mv-dur { top: auto; bottom: 10px; left: 10px; right: auto; }
+    .mv-pcard .th { aspect-ratio: 16 / 10; } .mv-cnt { position: absolute; left: 10px; bottom: 10px; background: rgba(0,0,0,.62); color: #fff; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
     /* Sosmed: player vertikal + info */
     .ms { display: grid; gap: 22px; }
     .ms-stage { position: relative; width: min(100%, calc(76svh * 9 / 16)); aspect-ratio: 9 / 16; margin: 0 auto; border-radius: 24px; overflow: hidden; background: #000; }
@@ -1519,6 +1519,11 @@
             <!-- INFO PROJECT VIDEO / SOSMED (OPSIONAL, kosong = tidak ditampilkan) -->
             <div id="mediaMetaWrapper" class="hidden p-3 rounded-xl bg-neutral-50 border border-appleBorder space-y-2">
               <div class="text-xs font-medium text-appleDark">Info Project <span class="text-[10px] text-appleGray font-normal">(opsional — kosong = tidak ditampilkan)</span></div>
+              <div id="droneVideoField" class="hidden">
+                <label class="block text-[11px] font-medium text-appleDark mb-1">Link Video Drone (YouTube, opsional)</label>
+                <input type="url" id="inputVideoLink" placeholder="https://youtu.be/..." class="w-full text-xs bg-white border border-appleBorder rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-foriorBrand/20 focus:border-foriorBrand transition-all" />
+                <p class="text-[10px] text-appleGray mt-1">Tampil di atas grid foto pada halaman detail drone.</p>
+              </div>
               <div class="grid grid-cols-2 gap-2">
                 <div>
                   <label class="block text-[11px] font-medium text-appleDark mb-1">Durasi</label>
@@ -2232,10 +2237,8 @@
 
       // Reset jarak-atas subhalaman; hanya section yang aktif di sub-rute yang menerimanya.
       [secFoto, secVideo, secReels, secDrone].forEach(s => s && s.classList.remove("is-subpage-first"));
-      const droneItem = r.startsWith("/drone/") ? projects.find(p => detailKind(p) === "drone" && detailSlug(p) === r.slice(7)) : null;
-      const dronePhoto = !!droneItem && !isDroneVideo(droneItem);
-      document.getElementById("section-project").classList.toggle("hidden", !(r.startsWith("/foto/") || dronePhoto));
-      const isMediaRoute = r.startsWith("/video/") || r.startsWith("/sosmed/") || ((r === "/drone" || r.startsWith("/drone/")) && !dronePhoto);
+      document.getElementById("section-project").classList.toggle("hidden", !r.startsWith("/foto/"));
+      const isMediaRoute = r.startsWith("/video/") || r.startsWith("/sosmed/") || r.startsWith("/drone/");
       document.getElementById("section-media").classList.toggle("hidden", !isMediaRoute);
       if (!isMediaRoute) stopMediaPage();
 
@@ -2288,19 +2291,10 @@
         secReels.classList.add("hidden");
         secDrone.classList.add("hidden");
 
-        const back = document.getElementById("projectBackLink");
-        back.setAttribute("href", dronePhoto ? "/drone" : "/foto");
-        document.getElementById("projectBackLabel").textContent = dronePhoto ? "Semua Drone" : "Semua Foto";
-
-        if (dronePhoto) {
-          renderProjectPage(droneItem);
-          applyProjectMeta(droneItem, r.slice(7), r);
-          document.title = droneItem.title + " — " + (droneItem.location || "Indonesia") + " | Foto Drone & Aerial FORIOR";
-
-        } else if (r === "/drone" || r.startsWith("/drone/")) {
-          const v = r === "/drone" ? projects.find(isDroneVideo) : droneItem;
-          renderMediaPage(isDataLoaded && r === "/drone" && !v ? { id: "drone-index", type: "drone-index" } : v, "drone");
-          if (r !== "/drone" && v) applyMediaMeta(v, r);
+        if (r.startsWith("/drone/")) {
+          const item = projects.find(p => detailKind(p) === "drone" && detailSlug(p) === r.slice(7));
+          renderMediaPage(item, "drone");
+          if (item) applyMediaMeta(item, r);
           else document.title = "Portofolio Aerial & Drone Masterplan — FORIOR";
 
         } else if (r.startsWith("/foto/")) {
@@ -2344,6 +2338,19 @@
           videoDisplayLimit = 999;
           renderVideoSection();
 
+        } else if (r === "/drone") {
+          document.title = "Portofolio Aerial & Drone Masterplan — FORIOR";
+          badge.textContent = "Katalog Khusus Drone Aerial";
+          title.textContent = "Aerial & Masterplan Perspective";
+          desc.textContent = "Dokumentasi udara fasad bangunan, keindahan bentang lanskap kawasan, dan tata ruang megah dari sudut pandang luas.";
+          
+          secDrone.classList.remove("hidden");
+          secDrone.classList.add("is-subpage-first");
+          showLihatSemua(btnLihatSemuaDrone, false);
+          if (droneTrack) {
+            droneTrack.className = "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 py-2 px-1";
+          }
+          renderDroneSection();
         } else if (r === "/sosmed") {
           document.title = "Portofolio Social Media & Reels — FORIOR";
           badge.textContent = "Instagram Profile Showcase";
@@ -4044,7 +4051,11 @@
         cats.appendChild(b);
       });
       renderProjectCta(project);
-      // Skeleton dulu; begitu rasio semua foto diketahui (thumbnail 256px), susun justified rows.
+      fillJustifiedGrid(grid, project, photos);
+    }
+
+    // Skeleton dulu; begitu rasio semua foto diketahui (thumbnail 256px), susun justified rows.
+    function fillJustifiedGrid(grid, project, photos) {
       grid.className = "pg-grid";
       grid.innerHTML = '<button type="button" class="pg-skel"></button>'.repeat(Math.min(photos.length, 9));
       const token = (grid._token = {});
@@ -4153,8 +4164,8 @@
       const msg = `Halo FORIOR, saya lihat portofolio ${what} ${p.title} di ${url}. Saya ingin booking ${what} untuk properti saya. Bisa info jadwal & harganya?`;
       return "https://wa.me/" + CTA_WA + "?text=" + encodeURIComponent(msg);
     }
-    function mediaEmbed(p) {
-      const link = (p.link || "").trim();
+    function mediaEmbed(p, link) {
+      link = (link || p.link || "").trim();
       const yt = extractYouTubeId(link);
       if (yt) return `<iframe src="https://www.youtube.com/embed/${encodeURIComponent(yt)}?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="${escHtml(p.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
       if (/\.(mp4|webm|mov)(\?|$)/i.test(link)) return `<video src="${escHtml(link)}" controls autoplay playsinline></video>`;
@@ -4164,9 +4175,10 @@
       const stage = btn.closest("[data-media-id]");
       const p = stage && projects.find(x => x.id === stage.dataset.mediaId);
       if (!p) return;
-      const html = mediaEmbed(p);
+      const link = stage.dataset.link || p.link;
+      const html = mediaEmbed(p, link);
       // TikTok/IG tidak bisa disematkan dengan andal: buka di tab baru.
-      if (!html) { if (p.link) window.open(p.link, "_blank", "noopener"); return; }
+      if (!html) { if (link) window.open(link, "_blank", "noopener"); return; }
       stage.insertAdjacentHTML("beforeend", `<div class="mv-embed">${html}</div>`);
       const hero = stage.closest(".mv-hero"); if (hero) hero.classList.add("is-playing");
     }
@@ -4181,7 +4193,8 @@
     const fmtLong = s => s >= 60 ? Math.floor(s / 60) + " menit" + (s % 60 ? " " + (s % 60) + " detik" : "") : s + " detik";
     function fillMediaDurations(el, p) {
       const bar = el.querySelector(".mv-bar, .ms-facts");
-      if (bar && !p.duration) ytDuration(p.link).then(sec => {
+      const mainLink = (el.querySelector(".mv-stage[data-link]") || {}).dataset?.link || p.link;
+      if (bar && !p.duration) ytDuration(mainLink).then(sec => {
         if (!sec || el.dataset.id !== p.id || bar.querySelector("[data-dur]")) return;
         bar.insertAdjacentHTML("beforeend", `<div class="mv-fact" data-dur>${ico("clock")}<span>Durasi<b>${fmtLong(sec)}</b></span></div>`);
         if (window.lucide) lucide.createIcons();
@@ -4230,9 +4243,11 @@
       // Data diperbarui saat video sedang diputar: jangan render ulang (video akan berhenti).
       if (el.dataset.id === p.id && el.querySelector(".mv-embed")) return;
       el.dataset.id = p.id;
-      el.innerHTML = kind === "drone" ? dronePageHtml(p.type === "drone" ? p : null) : p.type === "video" ? videoPageHtml(p) : sosmedPageHtml(p);
+      el.innerHTML = kind === "drone" ? dronePageHtml(p) : p.type === "video" ? videoPageHtml(p) : sosmedPageHtml(p);
       if (window.lucide) lucide.createIcons();
       fillMediaDurations(el, p);
+      const pg = el.querySelector("#mediaPhotoGrid");
+      if (pg) fillJustifiedGrid(pg, p, [p.image, ...(Array.isArray(p.gallery) ? p.gallery : [])].filter((u, i, a) => u && a.indexOf(u) === i && !deadImageUrls.has(u)));
       const car = el.querySelector(".ms-car");
       if (car) car.addEventListener("scroll", () => {
         const c = el.querySelector(".ms-count");
@@ -4261,14 +4276,15 @@
         <div class="mv-row h3" style="margin-top:12px">${others.map(hCard).join("")}</div></section>` : ""}`;
     }
 
-    function mediaHeroHtml(p, eyebrow) {
+    function mediaHeroHtml(p, eyebrow, videoLink) {
+      const playable = videoLink === undefined || !!videoLink;
       const lead = p.caption ? p.caption.trim().split(/(?<=[.!?])\s/)[0].slice(0, 160) : "";
       return `
       <section class="mv-hero">
-        <div class="mv-top"><div class="mv-stage" data-media-id="${p.id}">
+        <div class="mv-top"><div class="mv-stage" data-media-id="${p.id}"${videoLink ? ` data-link="${escHtml(videoLink)}"` : ""}>
           <img src="${optImg(p.image, 1600)}" srcset="${optSrcset(p.image)}" sizes="(min-width:1280px) 1216px, 100vw" alt="${escHtml(p.title)}" fetchpriority="high" onerror="imgFallback(this, '')">
           <div class="mv-shade"></div>
-          <button type="button" class="mv-play" onclick="playMedia(this)" aria-label="Putar video ${escHtml(p.title)}">${MV_PLAY_SVG}</button>
+          ${playable ? `<button type="button" class="mv-play" onclick="playMedia(this)" aria-label="Putar video ${escHtml(p.title)}">${MV_PLAY_SVG}</button>` : ""}
         </div>
           <div class="mv-copy">
             <div class="mv-eyebrow">${eyebrow}</div>
@@ -4280,33 +4296,41 @@
       </section>`;
     }
 
-    // /drone & /drone/<video>: video drone di atas, lalu project foto drone di bawahnya.
-    function dronePageHtml(v) {
-      const vids = projects.filter(isDroneVideo);
-      const photos = projects.filter(o => o.type === "drone" && !isDroneVideo(o));
-      const otherVids = vids.filter(o => !v || o.id !== v.id);
-      const link = v && mediaLinkLabel(v.link);
-      const pCard = o => {
-        const n = 1 + (Array.isArray(o.gallery) ? o.gallery.length : 0);
-        return `<a class="mv-hcard mv-pcard" href="${detailPath(o)}" onclick="handleNavRoute(event, '${detailPath(o)}')">
-          <div class="th"><img src="${optImg(o.image, 828)}" alt="${escHtml(o.title)}" loading="lazy" decoding="async" onerror="imgFallback(this, '')"><b class="mv-dur">${ico("layers", "inline w-3 h-3 -mt-0.5")} ${n} Foto</b></div>
-          <p>${escHtml(o.title)}</p><small>${escHtml([o.location, getProjectCategories(o)[0]].filter(Boolean).join(" · "))}</small></a>`;
-      };
-      return `
-      <p class="mv-sub" style="display:flex;align-items:center;gap:6px;margin-bottom:12px">${ico("plane", "w-4 h-4")}<span>Portofolio Drone & Aerial · ${vids.length} video · ${photos.length} project foto</span></p>
-      ${v ? mediaHeroHtml(v, "Aerial Video") + `
+    // Video untuk project drone: link item itu sendiri (YouTube/MP4), isian "Link Video Drone",
+    // atau item Video dengan judul yang sama persis (mis. BINUS University Semarang).
+    function droneVideoLink(p) {
+      if (isDroneVideo(p)) return p.link;
+      if (p.videoLink) return p.videoLink;
+      const v = projects.find(o => o.type === "video" && slugifyTitle(o.title) === slugifyTitle(p.title));
+      return v ? v.link : "";
+    }
+    // /drone/<slug>: video -> detail & booking -> grid foto drone -> project drone terkait.
+    function dronePageHtml(p) {
+      const video = droneVideoLink(p);
+      const photos = isDroneVideo(p) ? [] : [p.image, ...(Array.isArray(p.gallery) ? p.gallery : [])].filter((u, i, a) => u && a.indexOf(u) === i);
+      const related = projects.filter(o => o.type === "drone" && o.id !== p.id).slice(0, 6);
+      const link = mediaLinkLabel(video);
+      return `${mediaHeroHtml(p, video ? "Aerial Video" : "Drone & Aerial", video || "")}
       <section class="mv-about">
-        <div><h2>Tentang Project</h2><p>${escHtml(v.caption || `Video udara ${v.title}${v.location ? " di " + v.location : ""} oleh FORIOR.`)}</p></div>
-        <div><div class="mv-k">Layanan</div><div class="mv-chips">${mediaServices(v).map(s => `<span class="mv-chip">${ico(serviceIcon(s))}${escHtml(s)}</span>`).join("")}</div></div>
-        <div>${mediaButtons(v, link ? `<a class="mv-b2" href="${escHtml(v.link)}" target="_blank" rel="noopener noreferrer">${ico("play")}<span>${link}</span></a>` : "")}</div>
-      </section>` : ""}
-      ${otherVids.length ? `<section class="mv-sec">
-        <div class="mv-sec-h"><h2>${v ? "Video Drone Lainnya" : "Video Drone"}</h2></div>
-        <div class="mv-row h3" style="margin-top:12px">${otherVids.map(hCard).join("")}</div></section>` : ""}
+        <div><h2>Tentang Project</h2><p>${escHtml(p.caption || `Dokumentasi udara ${p.title}${p.location ? " di " + p.location : ""} oleh FORIOR.`)}</p></div>
+        <div><div class="mv-k">Layanan</div><div class="mv-chips">${mediaServices(p).map(s => `<span class="mv-chip">${ico(serviceIcon(s))}${escHtml(s)}</span>`).join("")}</div></div>
+        <div>${mediaButtons(p, `<a class="mv-b2" href="/drone" onclick="handleNavRoute(event, '/drone')">${ico("plane")}<span>Lihat Showreel Lainnya</span></a>`)}
+          ${link ? `<a class="block text-center text-xs font-semibold text-appleGray hover:text-appleDark mt-3" href="${escHtml(video)}" target="_blank" rel="noopener noreferrer">${link} ↗</a>` : ""}</div>
+      </section>
       ${photos.length ? `<section class="mv-sec">
-        <div class="mv-sec-h"><h2>Project Foto Drone</h2></div>
-        <p class="mv-sub">Foto udara fasad, kawasan, dan masterplan. Klik untuk melihat semua fotonya.</p>
-        <div class="mv-pgrid">${photos.map(pCard).join("")}</div></section>` : ""}`;
+        <div class="mv-sec-h"><h2>Foto Drone</h2><span class="text-xs text-appleGray">${photos.length} foto</span></div>
+        <div class="pg-grid" id="mediaPhotoGrid" style="margin-top:12px"></div></section>` : ""}
+      ${related.length ? `<section class="mv-sec">
+        <div class="mv-sec-h"><h2>Project Drone Terkait</h2><a href="/drone" onclick="handleNavRoute(event, '/drone')">Lihat semua ›</a></div>
+        <div class="mv-pgrid" style="margin-top:12px">${related.map(droneCard).join("")}</div></section>` : ""}`;
+    }
+    function droneCard(o) {
+      const vid = !!droneVideoLink(o);
+      const n = isDroneVideo(o) ? 0 : 1 + (Array.isArray(o.gallery) ? o.gallery.length : 0);
+      return `<a class="mv-hcard mv-pcard" href="${detailPath(o)}" onclick="handleNavRoute(event, '${detailPath(o)}')">
+        <div class="th"${vid ? ` data-yt-link="${escHtml(droneVideoLink(o))}"` : ""}><img src="${optImg(o.image, 828)}" alt="${escHtml(o.title)}" loading="lazy" decoding="async" onerror="imgFallback(this, '')">
+          ${vid ? `<span class="pl">${MV_PLAY_SVG}</span>` : ""}${n ? `<b class="mv-cnt">${ico("layers", "inline w-3 h-3 -mt-0.5")} ${n} Foto</b>` : ""}</div>
+        <p>${escHtml(o.title)}</p><small>${escHtml([o.location, getProjectCategories(o)[0]].filter(Boolean).join(" · "))}</small></a>`;
     }
 
     function sosmedPageHtml(p) {
@@ -4435,6 +4459,8 @@
         pgLastW = window.innerWidth;
         const g = document.getElementById("projectPhotoGrid");
         if (g && g._layout && !document.getElementById("section-project").classList.contains("hidden")) g._layout();
+        const mg = document.getElementById("mediaPhotoGrid");
+        if (mg && mg._layout) mg._layout();
       }, 200);
     });
 
@@ -4955,7 +4981,8 @@
       const linkHint = document.getElementById("linkFieldHint");
       const linkInput = document.getElementById("inputLink");
       const captionWrapper = document.getElementById("captionFieldWrapper");
-      const isMedia = selectedType === 'video' || selectedType === 'reels';
+      const isMedia = selectedType === 'video' || selectedType === 'reels' || selectedType === 'drone';
+      document.getElementById("droneVideoField").classList.toggle("hidden", selectedType !== 'drone');
       document.getElementById("mediaMetaWrapper").classList.toggle("hidden", !isMedia);
       document.getElementById("captionFieldLabel").textContent = selectedType === 'video' ? "Deskripsi / Tentang Project (Opsional)" : "Caption / Deskripsi (Opsional)";
 
@@ -5105,7 +5132,7 @@
       const location = document.getElementById("inputLocation").value.trim();
       const link = document.getElementById("inputLink").value.trim();
       let image = document.getElementById("inputImageUrl").value.trim();
-      const isMediaType = type === 'video' || type === 'reels';
+      const isMediaType = type === 'video' || type === 'reels' || type === 'drone';
       const metaVal = id => isMediaType ? document.getElementById(id).value.trim() : "";
 
       try {
@@ -5164,6 +5191,7 @@
           year: metaVal("inputYear"),
           output: metaVal("inputOutput"),
           services: metaVal("inputServices"),
+          videoLink: type === 'drone' ? document.getElementById("inputVideoLink").value.trim() : "",
           timestamp: Date.now()
         };
 
@@ -5229,7 +5257,7 @@
       }
       document.getElementById("inputLocation").value = item.location || "";
       document.getElementById("inputLink").value = item.link || "";
-      ["duration", "year", "output", "services"].forEach(k => {
+      ["duration", "year", "output", "services", "videoLink"].forEach(k => {
         document.getElementById("input" + k[0].toUpperCase() + k.slice(1)).value = item[k] || "";
       });
       document.getElementById("inputImageUrl").value = item.image;
