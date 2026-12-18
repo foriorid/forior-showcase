@@ -246,15 +246,17 @@
       background: rgba(255,255,255,.95); color: #111; display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 34px rgba(0,0,0,.35); transition: transform .2s; }
     .mv-play:hover { transform: translate(-50%, -50%) scale(1.06); } .mv-play svg { width: 26px; height: 26px; margin-left: 3px; fill: currentColor; }
     .mv-embed { position: absolute; inset: 0; background: #000; z-index: 3; } .mv-embed iframe, .mv-embed video { width: 100%; height: 100%; border: 0; display: block; }
-    .mv-copy { padding: 22px 20px 4px; }
-    .mv-eyebrow { font-size: 11px; font-weight: 600; letter-spacing: .32em; text-transform: uppercase; color: rgba(255,255,255,.78); }
-    .mv-title { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size: 32px; line-height: 1.08; letter-spacing: -.01em; margin-top: 10px; }
+    .mv-copy { padding: 14px 16px 0; }
+    .mv-lead.mv-lead-loc { display: none; }
+    .mv-dur { position: absolute; right: 8px; top: 8px; z-index: 2; background: rgba(0,0,0,.62); color: #fff; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; }
+    .mv-eyebrow { font-size: 9.5px; font-weight: 600; letter-spacing: .32em; text-transform: uppercase; color: rgba(255,255,255,.78); }
+    .mv-title { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size: 22px; line-height: 1.12; letter-spacing: -.01em; margin-top: 6px; }
     .mv-lead { display: flex; gap: 6px; align-items: flex-start; font-size: 14px; line-height: 1.55; color: rgba(255,255,255,.84); margin-top: 10px; max-width: 27rem; }
     .mv-lead svg { width: 15px; height: 15px; flex: none; margin-top: 3px; }
-    .mv-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 14px; padding: 18px 20px 22px; }
-    .mv-fact { display: flex; gap: 11px; align-items: center; font-size: 11.5px; color: rgba(255,255,255,.6); min-width: 0; }
-    .mv-fact svg { width: 22px; height: 22px; flex: none; color: #fff; stroke-width: 1.6; }
-    .mv-fact b { display: block; color: #fff; font-size: 13px; font-weight: 600; margin-top: 1px; overflow-wrap: anywhere; }
+    .mv-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 10px 12px; padding: 12px 16px 14px; }
+    .mv-fact { display: flex; gap: 8px; align-items: center; font-size: 10.5px; color: rgba(255,255,255,.6); min-width: 0; }
+    .mv-fact svg { width: 17px; height: 17px; flex: none; color: #fff; stroke-width: 1.6; }
+    .mv-fact b { display: block; color: #fff; font-size: 12px; font-weight: 600; margin-top: 1px; overflow-wrap: anywhere; }
     .mv-about { display: grid; gap: 22px; padding: 26px 4px 4px; }
     .mv-about h2, .mv-sec h2 { font-size: 22px; font-weight: 800; letter-spacing: -.015em; }
     .mv-about p { font-size: 14px; line-height: 1.65; color: #515154; margin-top: 8px; white-space: pre-line; }
@@ -312,7 +314,9 @@
     @media (min-width: 768px) {
       .mv-shade { display: block; }
       .mv-copy { position: absolute; left: 0; top: 0; bottom: 0; z-index: 2; display: flex; flex-direction: column; justify-content: center; padding: 0 56px; max-width: 62%; pointer-events: none; }
-      .mv-title { font-size: 54px; } .mv-lead { font-size: 15px; }
+      .mv-title { font-size: 54px; margin-top: 10px; } .mv-lead { font-size: 15px; } .mv-lead.mv-lead-loc { display: flex; }
+      .mv-eyebrow { font-size: 11px; }
+      .mv-fact { font-size: 11.5px; gap: 11px; } .mv-fact svg { width: 22px; height: 22px; } .mv-fact b { font-size: 13px; }
       .mv-play { left: 60%; width: 80px; height: 80px; } .mv-play svg { width: 30px; height: 30px; }
       .mv-hero.is-playing .mv-copy, .mv-hero.is-playing .mv-shade { display: none; }
       .mv-bar { display: flex; padding: 20px 36px; gap: 0; }
@@ -4157,6 +4161,26 @@
       stage.insertAdjacentHTML("beforeend", `<div class="mv-embed">${html}</div>`);
       const hero = stage.closest(".mv-hero"); if (hero) hero.classList.add("is-playing");
     }
+    // Durasi otomatis dari YouTube (api/yt.js) bila isian Durasi di admin kosong.
+    const ytDurCache = {};
+    function ytDuration(link) {
+      const id = extractYouTubeId(link || "");
+      if (!id || !/^[A-Za-z0-9_-]{11}$/.test(id)) return Promise.resolve(null);
+      return ytDurCache[id] || (ytDurCache[id] = fetch("/api/yt?id=" + id).then(r => r.ok ? r.json() : null).then(j => (j && j.seconds) || null).catch(() => null));
+    }
+    const fmtClock = s => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+    const fmtLong = s => s >= 60 ? Math.floor(s / 60) + " menit" + (s % 60 ? " " + (s % 60) + " detik" : "") : s + " detik";
+    function fillMediaDurations(el, p) {
+      const bar = el.querySelector(".mv-bar, .ms-facts");
+      if (bar && !p.duration) ytDuration(p.link).then(sec => {
+        if (!sec || el.dataset.id !== p.id || bar.querySelector("[data-dur]")) return;
+        bar.insertAdjacentHTML("beforeend", `<div class="mv-fact" data-dur>${ico("clock")}<span>Durasi<b>${fmtLong(sec)}</b></span></div>`);
+        if (window.lucide) lucide.createIcons();
+      });
+      el.querySelectorAll("[data-yt-link]").forEach(card => ytDuration(card.dataset.ytLink).then(sec => {
+        if (sec && !card.querySelector(".mv-dur")) card.insertAdjacentHTML("beforeend", `<b class="mv-dur">${fmtClock(sec)}</b>`);
+      }));
+    }
     function stopMediaPage() { const el = document.getElementById("mediaPage"); if (el) { el.innerHTML = ""; el.dataset.id = ""; } }
 
     function mediaFacts(p, withCats) {
@@ -4170,13 +4194,13 @@
     }
     function vCard(p, current) {
       const now = current && p.id === current.id;
-      return `<a class="mv-vcard${now ? " is-now" : ""}" href="${detailPath(p)}" onclick="handleNavRoute(event, '${detailPath(p)}')">
+      return `<a class="mv-vcard${now ? " is-now" : ""}" data-yt-link="${escHtml(p.link || "")}" href="${detailPath(p)}" onclick="handleNavRoute(event, '${detailPath(p)}')">
         <img src="${optImg(p.image, 384)}" alt="${escHtml(p.title)}" loading="lazy" decoding="async" onerror="imgFallback(this, '')">
         ${now ? '<b class="mv-now">Diputar</b>' : ""}<span>${escHtml(p.title)}</span></a>`;
     }
     function hCard(p) {
       return `<a class="mv-hcard" href="${detailPath(p)}" onclick="handleNavRoute(event, '${detailPath(p)}')">
-        <div class="th"><img src="${optImg(p.image, 640)}" alt="${escHtml(p.title)}" loading="lazy" decoding="async" onerror="imgFallback(this, '')"><span class="pl">${MV_PLAY_SVG}</span></div>
+        <div class="th" data-yt-link="${escHtml(p.link || "")}"><img src="${optImg(p.image, 640)}" alt="${escHtml(p.title)}" loading="lazy" decoding="async" onerror="imgFallback(this, '')"><span class="pl">${MV_PLAY_SVG}</span></div>
         <p>${escHtml(p.title)}</p><small>${escHtml([p.location, getProjectCategories(p)[0]].filter(Boolean).join(" · "))}</small></a>`;
     }
     function mediaButtons(p, secondary) {
@@ -4199,6 +4223,7 @@
       el.dataset.id = p.id;
       el.innerHTML = p.type === "video" ? videoPageHtml(p) : sosmedPageHtml(p);
       if (window.lucide) lucide.createIcons();
+      fillMediaDurations(el, p);
       const car = el.querySelector(".ms-car");
       if (car) car.addEventListener("scroll", () => {
         const c = el.querySelector(".ms-count");
@@ -4222,7 +4247,7 @@
           <div class="mv-copy">
             <div class="mv-eyebrow">Cinematic Video</div>
             <h1 class="mv-title">${escHtml(p.title)}</h1>
-            <p class="mv-lead">${lead ? escHtml(lead) : ico("map-pin") + "<span>" + escHtml(p.location || "Indonesia") + "</span>"}</p>
+            <p class="mv-lead${lead ? "" : " mv-lead-loc"}">${lead ? escHtml(lead) : ico("map-pin") + "<span>" + escHtml(p.location || "Indonesia") + "</span>"}</p>
           </div>
         </div>
         <div class="mv-bar">${mediaFacts(p, true)}</div>
