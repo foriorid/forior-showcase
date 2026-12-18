@@ -3,6 +3,7 @@
 // dibaca langsung dari Firestore, sehingga proyek baru otomatis ikut terindeks.
 // Dijalankan sebagai Vercel Serverless Function (lihat rewrite di vercel.json).
 
+const { detailKind, detailSlug } = require("./p");
 const PROJECT_ID = "forior-showcase";
 const API_KEY = "AIzaSyCJR4mH6VE3ci81zF3NzH9CtRtscZP_SqY";
 const BASE = "https://showcase.forior.id";
@@ -49,6 +50,15 @@ module.exports = async function handler(req, res) {
   try {
     const docs = await fetchAllProjects();
     const seen = new Set();
+    // Video & sosmed: /video/<slug>, /sosmed/<slug> (slug sama dengan detailSlug() di api/p.js).
+    const media = docs.map(d => {
+      const f = (d && d.fields) || {};
+      return { id: String(d.name || "").split("/").pop(), type: (f.type && f.type.stringValue) || "foto", title: (f.title && f.title.stringValue) || "" };
+    }).filter(m => detailKind(m));
+    for (const m of media) {
+      const slug = detailSlug(m, media);
+      if (slug) urls.push({ loc: BASE + "/" + detailKind(m) + "/" + slug, pr: "0.6" });
+    }
     for (const d of docs) {
       const f = (d && d.fields) || {};
       const type = (f.type && f.type.stringValue) || "foto";

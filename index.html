@@ -235,6 +235,100 @@
       .pc-hero .pc-feats { margin-top: 0; }
       .pc-min .pc-btn { margin-top: 0; }
     }
+    /* Halaman detail Video (hero sinematik) & Sosmed (split vertikal) */
+    .mv { color: #1d1d1f; }
+    .mv-hero { background: #131316; border-radius: 26px; overflow: hidden; color: #fff; }
+    .mv-stage { position: relative; aspect-ratio: 16 / 9; background: #000; overflow: hidden; }
+    .mv-stage > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .mv-shade { display: none; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(90deg, rgba(0,0,0,.66) 0%, rgba(0,0,0,.32) 42%, rgba(0,0,0,0) 72%), linear-gradient(0deg, rgba(0,0,0,.35), rgba(0,0,0,0) 38%); }
+    .mv-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 64px; height: 64px; border-radius: 50%; border: 0; cursor: pointer;
+      background: rgba(255,255,255,.95); color: #111; display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 34px rgba(0,0,0,.35); transition: transform .2s; }
+    .mv-play:hover { transform: translate(-50%, -50%) scale(1.06); } .mv-play svg { width: 26px; height: 26px; margin-left: 3px; fill: currentColor; }
+    .mv-embed { position: absolute; inset: 0; background: #000; z-index: 3; } .mv-embed iframe, .mv-embed video { width: 100%; height: 100%; border: 0; display: block; }
+    .mv-copy { padding: 22px 20px 4px; }
+    .mv-eyebrow { font-size: 11px; font-weight: 600; letter-spacing: .32em; text-transform: uppercase; color: rgba(255,255,255,.78); }
+    .mv-title { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size: 32px; line-height: 1.08; letter-spacing: -.01em; margin-top: 10px; }
+    .mv-lead { display: flex; gap: 6px; align-items: flex-start; font-size: 14px; line-height: 1.55; color: rgba(255,255,255,.84); margin-top: 10px; max-width: 27rem; }
+    .mv-lead svg { width: 15px; height: 15px; flex: none; margin-top: 3px; }
+    .mv-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 14px; padding: 18px 20px 22px; }
+    .mv-fact { display: flex; gap: 11px; align-items: center; font-size: 11.5px; color: rgba(255,255,255,.6); min-width: 0; }
+    .mv-fact svg { width: 22px; height: 22px; flex: none; color: #fff; stroke-width: 1.6; }
+    .mv-fact b { display: block; color: #fff; font-size: 13px; font-weight: 600; margin-top: 1px; overflow-wrap: anywhere; }
+    .mv-about { display: grid; gap: 22px; padding: 26px 4px 4px; }
+    .mv-about h2, .mv-sec h2 { font-size: 22px; font-weight: 800; letter-spacing: -.015em; }
+    .mv-about p { font-size: 14px; line-height: 1.65; color: #515154; margin-top: 8px; white-space: pre-line; }
+    .mv-k { font-size: 12px; font-weight: 600; color: #1d1d1f; margin-bottom: 8px; }
+    .mv-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .mv-chip { display: inline-flex; align-items: center; gap: 7px; background: #f1eefb; color: #2b1d5c; border-radius: 999px; padding: 7px 13px; font-size: 12.5px; font-weight: 600; }
+    .mv-chip svg { width: 15px; height: 15px; color: #6b3fd4; }
+    .mv-tag { background: #f2f2f5; border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 500; color: #3a3a3c; }
+    .mv-btns { display: flex; flex-direction: column; gap: 10px; }
+    .mv-b1, .mv-b2 { display: flex; align-items: center; justify-content: center; gap: 9px; border-radius: 999px; padding: 14px 18px; font-size: 14px; font-weight: 700; transition: filter .15s, transform .15s; }
+    .mv-b1 { background: linear-gradient(90deg, #6b3fd4, #4a2aa8); color: #fff; box-shadow: 0 10px 26px rgba(74,42,168,.25); }
+    .mv-b2 { border: 1.5px solid #d9cff7; color: #3a2a7a; font-weight: 600; background: #fff; }
+    .mv-b1:hover, .mv-b2:hover { filter: brightness(1.05); } .mv-b1:active, .mv-b2:active { transform: scale(.98); }
+    .mv-b1 svg, .mv-b2 svg { width: 18px; height: 18px; }
+    .mv-sec { margin-top: 36px; }
+    .mv-sec-h { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 4px; }
+    .mv-sec-h a { font-size: 13px; font-weight: 600; color: #6b3fd4; white-space: nowrap; }
+    .mv-sub { font-size: 13px; color: #6e6e73; margin-bottom: 14px; }
+    .mv-top { position: relative; }
+    .mv-row { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 16px; margin: 0 -16px; padding: 4px 16px; scrollbar-width: none; }
+    .mv-row::-webkit-scrollbar { display: none; }
+    .mv-vcard { position: relative; flex: 0 0 42%; aspect-ratio: 9 / 16; border-radius: 16px; overflow: hidden; background: #111; scroll-snap-align: start; display: block; }
+    .mv-vcard img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; } .mv-vcard:hover img { transform: scale(1.04); }
+    .mv-vcard span { position: absolute; left: 10px; right: 10px; bottom: 10px; color: #fff; font-size: 12.5px; font-weight: 600; line-height: 1.3; text-shadow: 0 1px 8px rgba(0,0,0,.8); }
+    .mv-vcard::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 55%, rgba(0,0,0,.55)); }
+    .mv-vcard span { z-index: 1; }
+    .mv-vcard.is-now { outline: 3px solid #6b3fd4; outline-offset: 2px; }
+    .mv-now { position: absolute; left: 8px; top: 8px; z-index: 1; background: #6b3fd4; color: #fff; font-size: 10.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+    .mv-hcard { flex: 0 0 78%; scroll-snap-align: start; display: block; }
+    .mv-hcard .th { position: relative; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #111; }
+    .mv-hcard img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; } .mv-hcard:hover img { transform: scale(1.04); }
+    .mv-hcard .pl { position: absolute; right: 10px; bottom: 10px; width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.92); color: #111; display: flex; align-items: center; justify-content: center; }
+    .mv-hcard .pl svg { width: 14px; height: 14px; margin-left: 2px; fill: currentColor; }
+    .mv-hcard p { font-size: 14px; font-weight: 700; margin-top: 9px; } .mv-hcard small { font-size: 12px; color: #86868b; }
+    /* Sosmed: player vertikal + info */
+    .ms { display: grid; gap: 22px; }
+    .ms-stage { position: relative; width: min(100%, calc(76svh * 9 / 16)); aspect-ratio: 9 / 16; margin: 0 auto; border-radius: 24px; overflow: hidden; background: #000; }
+    .ms-stage.is-feed { aspect-ratio: 3 / 4; width: min(100%, calc(76svh * 3 / 4)); }
+    .ms-stage > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .ms-badge { position: absolute; left: 14px; top: 14px; z-index: 2; font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #fff; background: rgba(0,0,0,.5); padding: 6px 11px; border-radius: 999px; }
+    .ms-car { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+    .ms-car::-webkit-scrollbar { display: none; } .ms-car img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: center; }
+    .ms-arr { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgba(255,255,255,.9); color: #111; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .ms-arr svg { width: 18px; height: 18px; } .ms-arr.l { left: 10px; } .ms-arr.r { right: 10px; }
+    .ms-count { position: absolute; right: 14px; top: 14px; z-index: 2; font-size: 11px; font-weight: 700; color: #fff; background: rgba(0,0,0,.5); padding: 5px 10px; border-radius: 999px; }
+    .ms-info { background: #fff; border: 1px solid #ececf0; border-radius: 22px; padding: 22px 20px; }
+    .ms-pill { display: inline-block; background: #efe9fc; color: #6b3fd4; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 5px 12px; }
+    .ms-info h1 { font-size: 26px; font-weight: 800; letter-spacing: -.02em; line-height: 1.12; margin: 12px 0 8px; }
+    .ms-loc { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13px; color: #3a3a3c; } .ms-loc svg { width: 14px; height: 14px; }
+    .ms-cap { font-size: 14px; line-height: 1.65; color: #515154; margin-top: 12px; white-space: pre-line; max-height: 18rem; overflow: auto; }
+    .ms-info .mv-chips { margin-top: 14px; } .ms-info .mv-btns { margin-top: 18px; }
+    .ms-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; border-top: 1px solid #ececf0; border-bottom: 1px solid #ececf0; padding: 16px 0; margin-top: 14px; }
+    .ms-facts .mv-fact { color: #86868b; } .ms-facts .mv-fact svg { color: #6b3fd4; } .ms-facts .mv-fact b { color: #1d1d1f; }
+    .mv-skel { border-radius: 26px; background: linear-gradient(90deg, #ececf0 0%, #f6f6f8 50%, #ececf0 100%); background-size: 200% 100%; animation: pgShimmer 1.2s linear infinite; }
+    @media (min-width: 768px) {
+      .mv-shade { display: block; }
+      .mv-copy { position: absolute; left: 0; top: 0; bottom: 0; z-index: 2; display: flex; flex-direction: column; justify-content: center; padding: 0 56px; max-width: 62%; pointer-events: none; }
+      .mv-title { font-size: 54px; } .mv-lead { font-size: 15px; }
+      .mv-play { left: 60%; width: 80px; height: 80px; } .mv-play svg { width: 30px; height: 30px; }
+      .mv-hero.is-playing .mv-copy, .mv-hero.is-playing .mv-shade { display: none; }
+      .mv-bar { display: flex; padding: 20px 36px; gap: 0; }
+      .mv-bar .mv-fact { flex: 1; padding: 0 22px; border-left: 1px solid rgba(255,255,255,.14); } .mv-bar .mv-fact:first-child { border-left: 0; padding-left: 0; }
+      .mv-about { grid-template-columns: 1.35fr 1fr 1fr; gap: 0; padding-top: 30px; }
+      .mv-about > div { padding: 0 28px; border-left: 1px solid #e5e5ea; } .mv-about > div:first-child { padding-left: 0; border-left: 0; } .mv-about > div:last-child { padding-right: 0; }
+      .mv-row { display: grid; grid-template-columns: repeat(5, 1fr); overflow: visible; margin: 0; padding: 0; }
+      .mv-row.h3 { grid-template-columns: repeat(3, 1fr); gap: 18px; } .mv-row.v4 { grid-template-columns: repeat(4, 1fr); }
+      .ms-facts { grid-template-columns: repeat(4, 1fr); }
+    }
+    @media (min-width: 960px) {
+      .ms { grid-template-columns: minmax(300px, 380px) 1fr; gap: 40px; align-items: start; }
+      .ms-stage, .ms-stage.is-feed { width: 100%; position: sticky; top: 96px; }
+      .ms-info { padding: 28px; } .ms-info h1 { font-size: 34px; }
+      .ms-info .mv-btns { flex-direction: row; } .ms-info .mv-btns > * { flex: 1; }
+    }
     /* Viewer foto ringan */
     #pv { position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,.94); display: none; align-items: center; justify-content: center; touch-action: pan-y; }
     #pv.open { display: flex; }
@@ -518,6 +612,11 @@
     <div id="projectPhotoGrid" class="pg-grid"></div>
     <div id="projectCta"></div>
     <p id="projectPageEmpty" class="hidden text-sm text-appleGray py-16 text-center">Proyek tidak ditemukan.</p>
+  </section>
+
+  <!-- Halaman detail video (/video/<slug>) & konten sosmed (/sosmed/<slug>) -->
+  <section id="section-media" class="hidden max-w-7xl mx-auto px-4 sm:px-8 pt-24 md:pt-28 pb-28 md:pb-36">
+    <div id="mediaPage" class="mv"></div>
   </section>
 
   <!-- Viewer foto ringan (halaman proyek) -->
@@ -1401,14 +1500,37 @@
             <!-- INPUT CAPTION INSTAGRAM (KHUSUS SOSMED FEED) -->
             <div id="captionFieldWrapper" class="hidden">
               <label class="block text-xs font-medium text-appleDark mb-1 flex items-center justify-between">
-                <span>Caption Postingan Instagram (Opsional)</span>
-                <span class="text-[10px] text-appleGray">Tampil di sidebar lightbox</span>
+                <span id="captionFieldLabel">Caption Postingan Instagram (Opsional)</span>
+                <span class="text-[10px] text-appleGray" id="captionFieldHint">Tampil di halaman detail</span>
               </label>
               <textarea 
                 id="inputCaption" 
                 rows="4"
                 placeholder="Tulis caption lengkap, narasi arsitektur, hingga hashtag Instagram di sini..."
                 class="w-full text-xs bg-white border border-appleBorder rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-purple-600/20 focus:border-purple-600 transition-all leading-relaxed"></textarea>
+            </div>
+
+            <!-- INFO PROJECT VIDEO / SOSMED (OPSIONAL, kosong = tidak ditampilkan) -->
+            <div id="mediaMetaWrapper" class="hidden p-3 rounded-xl bg-neutral-50 border border-appleBorder space-y-2">
+              <div class="text-xs font-medium text-appleDark">Info Project <span class="text-[10px] text-appleGray font-normal">(opsional — kosong = tidak ditampilkan)</span></div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[11px] font-medium text-appleDark mb-1">Durasi</label>
+                  <input type="text" id="inputDuration" placeholder="2 menit 38 detik" class="w-full text-xs bg-white border border-appleBorder rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-foriorBrand/20 focus:border-foriorBrand transition-all" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-medium text-appleDark mb-1">Tahun</label>
+                  <input type="text" id="inputYear" placeholder="2026" class="w-full text-xs bg-white border border-appleBorder rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-foriorBrand/20 focus:border-foriorBrand transition-all" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-medium text-appleDark mb-1">Output</label>
+                  <input type="text" id="inputOutput" placeholder="Video Utama · Reels · Shorts" class="w-full text-xs bg-white border border-appleBorder rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-foriorBrand/20 focus:border-foriorBrand transition-all" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-medium text-appleDark mb-1">Layanan (pisah koma)</label>
+                  <input type="text" id="inputServices" placeholder="Video Production, Social Media Content" class="w-full text-xs bg-white border border-appleBorder rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-foriorBrand/20 focus:border-foriorBrand transition-all" />
+                </div>
+              </div>
             </div>
 
             <div>
@@ -1990,7 +2112,7 @@
     function applyProjectMeta(project, slug) {
       const loc = project.location || "Indonesia";
       const cats = (typeof getProjectCategories === "function" ? getProjectCategories(project) : []).join(", ");
-      const url = "https://showcase.forior.id/p/" + slug;
+      const url = "https://showcase.forior.id/foto/" + slug;
       const title = project.title + " — " + loc + " | Fotografi Interior & Arsitektur FORIOR";
       const descText = "Dokumentasi fotografi profesional " + project.title + (cats ? " (" + cats + ")" : "") + " di " + loc + " oleh FORIOR — jasa foto properti, interior & arsitektur.";
       document.title = title;
@@ -2105,6 +2227,9 @@
       // Reset jarak-atas subhalaman; hanya section yang aktif di sub-rute yang menerimanya.
       [secFoto, secVideo, secReels, secDrone].forEach(s => s && s.classList.remove("is-subpage-first"));
       document.getElementById("section-project").classList.toggle("hidden", !r.startsWith("/foto/"));
+      const isMediaRoute = r.startsWith("/video/") || r.startsWith("/sosmed/");
+      document.getElementById("section-media").classList.toggle("hidden", !isMediaRoute);
+      if (!isMediaRoute) stopMediaPage();
 
       if (r.startsWith("/client/")) {
         const slug = r.replace("/client/", "").trim();
@@ -2163,6 +2288,14 @@
           renderProjectPage(proj);
           if (proj) applyProjectMeta(proj, slug);
           else document.title = "Portofolio Fotografi Interior & Arsitektur — FORIOR";
+
+        } else if (r.startsWith("/video/") || r.startsWith("/sosmed/")) {
+          const kind = r.startsWith("/video/") ? "video" : "sosmed";
+          const slug = r.slice(kind.length + 2);
+          const item = projects.find(p => detailKind(p) === kind && detailSlug(p) === slug);
+          renderMediaPage(item, kind);
+          if (item) applyMediaMeta(item, r);
+          else document.title = (kind === "video" ? "Portofolio Video" : "Portofolio Social Media") + " — FORIOR";
 
         } else if (r === "/foto") {
           document.title = "Portofolio Fotografi Interior & Arsitektur — FORIOR";
@@ -2871,7 +3004,9 @@
       if (!item) return;
 
       const isVideo = item.type === 'video' || (item.type === 'reels' && item.subtype !== 'feed') || (item.type === 'drone' && item.link && item.link.includes('youtube'));
-      if (isVideo) {
+      if (detailKind(item)) {
+        openMediaDetail(id);
+      } else if (isVideo) {
         openVideoModal(id);
       } else if (isFotoProject(item)) {
         navigateTo("/foto/" + slugifyTitle(item.title));
@@ -3243,7 +3378,7 @@
         <div 
           role="button"
           tabindex="0"
-          onclick="openVideoModal('${item.id}')"
+          onclick="openMediaDetail('${item.id}')"
           class="project-card group block cursor-pointer bg-appleCard rounded-[26px] p-3 border border-black/[0.04] shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 outline-none">
           
           <div class="project-img-container relative w-full aspect-video rounded-[20px] overflow-hidden bg-neutral-900">
@@ -3333,12 +3468,7 @@
       const item = projects.find(p => p.id === id);
       if (!item) return;
 
-      const isVideo = (item.subtype === 'reels' || (!item.subtype && item.link && (item.link.includes("youtube") || item.link.includes("youtu.be"))));
-      if (isVideo) {
-        openVideoModal(id);
-      } else {
-        openProjectLightbox(id);
-      }
+      openMediaDetail(id);
     }
 
     function renderReelsSection() {
@@ -3972,6 +4102,215 @@
       if (window.lucide) lucide.createIcons();
     }
 
+    // ===== Halaman detail Video (/video/<slug>) & konten Sosmed (/sosmed/<slug>) =====
+    function detailKind(p) { return !p ? null : p.type === "video" ? "video" : p.type === "reels" ? "sosmed" : null; }
+    // Judul kembar (mis. dua feed "Intragama Villa") diberi akhiran 4 karakter id. Harus sama dengan api/p.js & api/sitemap.js.
+    function detailSlug(p) {
+      const k = detailKind(p), s = slugifyTitle(p.title);
+      const dup = projects.some(o => o.id !== p.id && detailKind(o) === k && slugifyTitle(o.title) === s);
+      return dup ? s + "-" + String(p.id).slice(-4).toLowerCase() : s;
+    }
+    function detailPath(p) { return "/" + detailKind(p) + "/" + detailSlug(p); }
+    function openMediaDetail(id) { const p = projects.find(x => x.id === id); if (p && detailKind(p)) navigateTo(detailPath(p)); }
+
+    const escHtml = s => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    const MV_PLAY_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
+    const ico = (name, cls) => `<i data-lucide="${name}"${cls ? ` class="${cls}"` : ""}></i>`;
+    const sameBrand = (a, b) => !!(a.brand && b.brand) && a.brand.trim().toLowerCase() === b.brand.trim().toLowerCase();
+    const isVerticalSosmed = p => p.type === "reels" && p.subtype !== "feed" && p.subtype !== "carousel";
+
+    function mediaLinkLabel(link) {
+      if (!link) return null;
+      if (/youtu\.?be/i.test(link)) return "Tonton di YouTube";
+      if (/instagram\.com/i.test(link)) return "Lihat di Instagram";
+      if (/tiktok\.com/i.test(link)) return "Lihat di TikTok";
+      return "Buka Tautan";
+    }
+    function mediaServices(p) {
+      const list = String(p.services || "").split(",").map(s => s.trim()).filter(Boolean);
+      return list.length ? list : [p.type === "video" ? "Video Production" : "Social Media Content"];
+    }
+    function serviceIcon(s) {
+      return /sosmed|social|reel|konten|content|tiktok|instagram/i.test(s) ? "smartphone"
+        : /foto|photo/i.test(s) ? "camera" : /drone|aerial/i.test(s) ? "send" : "clapperboard";
+    }
+    function mediaWaLink(p) {
+      const url = "https://showcase.forior.id" + detailPath(p);
+      const what = p.type === "video" ? "video" : "konten sosial media";
+      const msg = `Halo FORIOR, saya lihat portofolio ${what} ${p.title} di ${url}. Saya ingin booking ${what} untuk properti saya. Bisa info jadwal & harganya?`;
+      return "https://wa.me/" + CTA_WA + "?text=" + encodeURIComponent(msg);
+    }
+    function mediaEmbed(p) {
+      const link = (p.link || "").trim();
+      const yt = extractYouTubeId(link);
+      if (yt) return `<iframe src="https://www.youtube.com/embed/${encodeURIComponent(yt)}?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="${escHtml(p.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+      if (/\.(mp4|webm|mov)(\?|$)/i.test(link)) return `<video src="${escHtml(link)}" controls autoplay playsinline></video>`;
+      return null;
+    }
+    function playMedia(btn) {
+      const stage = btn.closest("[data-media-id]");
+      const p = stage && projects.find(x => x.id === stage.dataset.mediaId);
+      if (!p) return;
+      const html = mediaEmbed(p);
+      // TikTok/IG tidak bisa disematkan dengan andal: buka di tab baru.
+      if (!html) { if (p.link) window.open(p.link, "_blank", "noopener"); return; }
+      stage.insertAdjacentHTML("beforeend", `<div class="mv-embed">${html}</div>`);
+      const hero = stage.closest(".mv-hero"); if (hero) hero.classList.add("is-playing");
+    }
+    function stopMediaPage() { const el = document.getElementById("mediaPage"); if (el) { el.innerHTML = ""; el.dataset.id = ""; } }
+
+    function mediaFacts(p, withCats) {
+      const f = [];
+      if (p.location) f.push(["map-pin", "Lokasi", p.location]);
+      if (withCats) { const c = getProjectCategories(p).join(", "); if (c) f.push(["tag", "Kategori", c]); }
+      if (p.duration) f.push(["clock", "Durasi", p.duration]);
+      if (p.output) f.push(["layout-grid", "Output", p.output]);
+      if (p.year) f.push(["calendar", "Tahun", p.year]);
+      return f.map(([i, k, v]) => `<div class="mv-fact">${ico(i)}<span>${k}<b>${escHtml(v)}</b></span></div>`).join("");
+    }
+    function vCard(p, current) {
+      const now = current && p.id === current.id;
+      return `<a class="mv-vcard${now ? " is-now" : ""}" href="${detailPath(p)}" onclick="handleNavRoute(event, '${detailPath(p)}')">
+        <img src="${optImg(p.image, 384)}" alt="${escHtml(p.title)}" loading="lazy" decoding="async" onerror="imgFallback(this, '')">
+        ${now ? '<b class="mv-now">Diputar</b>' : ""}<span>${escHtml(p.title)}</span></a>`;
+    }
+    function hCard(p) {
+      return `<a class="mv-hcard" href="${detailPath(p)}" onclick="handleNavRoute(event, '${detailPath(p)}')">
+        <div class="th"><img src="${optImg(p.image, 640)}" alt="${escHtml(p.title)}" loading="lazy" decoding="async" onerror="imgFallback(this, '')"><span class="pl">${MV_PLAY_SVG}</span></div>
+        <p>${escHtml(p.title)}</p><small>${escHtml([p.location, getProjectCategories(p)[0]].filter(Boolean).join(" · "))}</small></a>`;
+    }
+    function mediaButtons(p, secondary) {
+      return `<div class="mv-btns">
+        <a class="mv-b1" href="${mediaWaLink(p)}" target="_blank" rel="noopener noreferrer">${CTA_WA_SVG}<span>${p.type === "video" ? "Booking Video Sekarang" : "Booking Konten Sekarang"}</span>${ico("arrow-right")}</a>
+        ${secondary}</div>`;
+    }
+
+    function renderMediaPage(p, kind) {
+      const el = document.getElementById("mediaPage");
+      if (!p) {
+        el.dataset.id = "";
+        el.innerHTML = isDataLoaded
+          ? `<p class="text-sm text-appleGray py-16 text-center">Konten tidak ditemukan. <a class="text-foriorBrand font-semibold" href="/${kind}" onclick="handleNavRoute(event, '/${kind}')">Lihat semua</a></p>`
+          : `<div class="mv-skel" style="aspect-ratio:${kind === "video" ? "16/9" : "9/16"};max-width:${kind === "video" ? "100%" : "380px"}"></div>`;
+        return;
+      }
+      // Data diperbarui saat video sedang diputar: jangan render ulang (video akan berhenti).
+      if (el.dataset.id === p.id && el.querySelector(".mv-embed")) return;
+      el.dataset.id = p.id;
+      el.innerHTML = p.type === "video" ? videoPageHtml(p) : sosmedPageHtml(p);
+      if (window.lucide) lucide.createIcons();
+      const car = el.querySelector(".ms-car");
+      if (car) car.addEventListener("scroll", () => {
+        const c = el.querySelector(".ms-count");
+        if (c) c.textContent = (Math.round(car.scrollLeft / car.clientWidth) + 1) + " / " + car.children.length;
+      }, { passive: true });
+    }
+
+    function videoPageHtml(p) {
+      const brandReels = projects.filter(o => isVerticalSosmed(o) && sameBrand(o, p));
+      const others = projects.filter(o => o.type === "video" && o.id !== p.id)
+        .sort((a, b) => sameBrand(b, p) - sameBrand(a, p)).slice(0, 3);
+      const lead = p.caption ? p.caption.trim().split(/(?<=[.!?])\s/)[0].slice(0, 160) : "";
+      const link = mediaLinkLabel(p.link);
+      return `
+      <section class="mv-hero">
+        <div class="mv-top"><div class="mv-stage" data-media-id="${p.id}">
+          <img src="${optImg(p.image, 1600)}" srcset="${optSrcset(p.image)}" sizes="(min-width:1280px) 1216px, 100vw" alt="${escHtml(p.title)}" fetchpriority="high" onerror="imgFallback(this, '')">
+          <div class="mv-shade"></div>
+          <button type="button" class="mv-play" onclick="playMedia(this)" aria-label="Putar video ${escHtml(p.title)}">${MV_PLAY_SVG}</button>
+        </div>
+          <div class="mv-copy">
+            <div class="mv-eyebrow">Cinematic Video</div>
+            <h1 class="mv-title">${escHtml(p.title)}</h1>
+            <p class="mv-lead">${lead ? escHtml(lead) : ico("map-pin") + "<span>" + escHtml(p.location || "Indonesia") + "</span>"}</p>
+          </div>
+        </div>
+        <div class="mv-bar">${mediaFacts(p, true)}</div>
+      </section>
+      <section class="mv-about">
+        <div><h2>Tentang Project</h2><p>${escHtml(p.caption || `Video sinematik ${p.title}${p.location ? " di " + p.location : ""} oleh FORIOR.`)}</p></div>
+        <div><div class="mv-k">Layanan</div><div class="mv-chips">${mediaServices(p).map(s => `<span class="mv-chip">${ico(serviceIcon(s))}${escHtml(s)}</span>`).join("")}</div></div>
+        <div>${mediaButtons(p, `<a class="mv-b2" href="/video" onclick="handleNavRoute(event, '/video')">${ico("clapperboard")}<span>Lihat Showreel Lainnya</span></a>`)}
+          ${link ? `<a class="block text-center text-xs font-semibold text-appleGray hover:text-appleDark mt-3" href="${escHtml(p.link)}" target="_blank" rel="noopener noreferrer">${link} ↗</a>` : ""}</div>
+      </section>
+      ${brandReels.length ? `<section class="mv-sec">
+        <div class="mv-sec-h"><h2>Video Sosial Media</h2><a href="/client/${createSlug(p.brand)}" onclick="handleNavRoute(event, '/client/${createSlug(p.brand)}')">Lihat semua (${brandReels.length}) ›</a></div>
+        <p class="mv-sub">Konten vertikal ${escHtml(p.brand)} untuk Instagram, TikTok, dan Shorts.</p>
+        <div class="mv-row">${brandReels.slice(0, 5).map(o => vCard(o)).join("")}</div></section>` : ""}
+      ${others.length ? `<section class="mv-sec">
+        <div class="mv-sec-h"><h2>Video Lainnya</h2><a href="/video" onclick="handleNavRoute(event, '/video')">Lihat semua ›</a></div>
+        <div class="mv-row h3" style="margin-top:12px">${others.map(hCard).join("")}</div></section>` : ""}`;
+    }
+
+    function sosmedPageHtml(p) {
+      const vertical = isVerticalSosmed(p);
+      const pool = projects.filter(o => o.type === "reels");
+      const related = p.brand ? pool.filter(o => sameBrand(o, p)) : pool;
+      // Yang sedang diputar + 3 konten berikutnya (memutar ke awal daftar).
+      const at = related.findIndex(o => o.id === p.id);
+      const shown = [p, ...related.slice(at + 1), ...related.slice(0, Math.max(at, 0))].filter(o => o.id !== p.id || o === p).slice(0, 4);
+      const mainVideos = p.brand ? projects.filter(o => o.type === "video" && sameBrand(o, p)) : [];
+      const link = mediaLinkLabel(p.link);
+      const slides = vertical ? [] : [p.image, ...(Array.isArray(p.gallery) ? p.gallery : [])].filter((u, i, a) => u && a.indexOf(u) === i);
+      const stage = vertical
+        ? `<div class="ms-stage" data-media-id="${p.id}"><span class="ms-badge">Reels 9:16</span>
+            <img src="${optImg(p.image, 828)}" alt="${escHtml(p.title)}" fetchpriority="high" onerror="imgFallback(this, '')">
+            <button type="button" class="mv-play" style="left:50%" onclick="playMedia(this)" aria-label="Putar ${escHtml(p.title)}">${MV_PLAY_SVG}</button></div>`
+        : `<div class="ms-stage is-feed"><span class="ms-badge">Feed 3:4</span>${slides.length > 1 ? `<span class="ms-count">1 / ${slides.length}</span>` : ""}
+            <div class="ms-car">${slides.map((u, i) => `<img src="${optImg(u, 828)}" alt="${escHtml(p.title)} ${i + 1}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} onerror="imgFallback(this, '')">`).join("")}</div>
+            ${slides.length > 1 ? `<button type="button" class="ms-arr l" aria-label="Sebelumnya" onclick="this.parentNode.querySelector('.ms-car').scrollBy({left:-this.parentNode.clientWidth,behavior:'smooth'})">${ico("chevron-left")}</button>
+            <button type="button" class="ms-arr r" aria-label="Berikutnya" onclick="this.parentNode.querySelector('.ms-car').scrollBy({left:this.parentNode.clientWidth,behavior:'smooth'})">${ico("chevron-right")}</button>` : ""}</div>`;
+      const facts = [
+        p.year && ["calendar", "Tahun", p.year],
+        ["smartphone", "Layanan", mediaServices(p).join(", ")],
+        p.output && ["layout-grid", "Output", p.output],
+        p.duration && ["clock", "Durasi", p.duration]
+      ].filter(Boolean).map(([i, k, v]) => `<div class="mv-fact">${ico(i)}<span>${k}<b>${escHtml(v)}</b></span></div>`).join("");
+      const cats = getProjectCategories(p);
+      return `
+      <div class="ms">
+        ${stage}
+        <div>
+          <div class="ms-info">
+            <span class="ms-pill">Social Media · ${vertical ? "Reels" : "Feed"}</span>
+            <h1>${escHtml(p.title)}</h1>
+            <div class="ms-loc">${ico("map-pin")}<span>${escHtml(p.location || "Indonesia")}</span>${p.brand ? `<span>·</span><a class="font-semibold hover:underline" href="/client/${createSlug(p.brand)}" onclick="handleNavRoute(event, '/client/${createSlug(p.brand)}')">${escHtml(p.brand)}</a>` : ""}</div>
+            ${p.caption ? `<p class="ms-cap">${escHtml(p.caption)}</p>` : ""}
+            ${cats.length ? `<div class="mv-chips">${cats.map(c => `<span class="mv-tag">${escHtml(c)}</span>`).join("")}</div>` : ""}
+            ${mediaButtons(p, link ? `<a class="mv-b2" href="${escHtml(p.link)}" target="_blank" rel="noopener noreferrer">${ico(/youtu/i.test(p.link) ? "play" : "external-link")}<span>${link}</span></a>`
+              : `<a class="mv-b2" href="/sosmed" onclick="handleNavRoute(event, '/sosmed')">${ico("layout-grid")}<span>Lihat Konten Lainnya</span></a>`)}
+          </div>
+          ${shown.length > 1 ? `<section class="mv-sec" style="margin-top:28px">
+            <div class="mv-sec-h"><h2>${p.brand ? "Konten lain dari project ini" : "Konten sosmed lainnya"}</h2>
+              ${p.brand ? `<a href="/client/${createSlug(p.brand)}" onclick="handleNavRoute(event, '/client/${createSlug(p.brand)}')">Semua (${related.length}) ›</a>` : `<a href="/sosmed" onclick="handleNavRoute(event, '/sosmed')">Semua ›</a>`}</div>
+            ${p.brand ? `<p class="mv-sub">${escHtml(p.brand)} · ${related.filter(isVerticalSosmed).length} Reels · ${related.filter(o => !isVerticalSosmed(o)).length} Feed</p>` : `<div style="height:10px"></div>`}
+            <div class="mv-row v4">${shown.map(o => vCard(o, p)).join("")}</div></section>` : ""}
+          ${mainVideos.length ? `<section class="mv-sec" style="margin-top:28px"><div class="mv-sec-h"><h2>Video Utama Project</h2></div>
+            <div class="mv-row h3" style="margin-top:12px">${mainVideos.slice(0, 3).map(hCard).join("")}</div></section>` : ""}
+          <div class="ms-facts">${facts}</div>
+        </div>
+      </div>`;
+    }
+
+    function applyMediaMeta(p, path) {
+      const loc = p.location || "Indonesia";
+      const url = "https://showcase.forior.id" + path;
+      const what = p.type === "video" ? "Video Sinematik" : "Konten Sosial Media";
+      const title = p.title + " — " + loc + " | " + what + " FORIOR";
+      const descText = p.caption ? p.caption.trim().replace(/\s+/g, " ").slice(0, 180)
+        : what + " " + p.title + " di " + loc + " oleh FORIOR — video & konten properti, interior & arsitektur.";
+      document.title = title;
+      setMetaContent("name", "description", descText);
+      const canon = document.querySelector('link[rel="canonical"]'); if (canon) canon.setAttribute("href", url);
+      setMetaContent("property", "og:url", url);
+      setMetaContent("property", "og:title", title);
+      setMetaContent("property", "og:description", descText);
+      if (p.image) setMetaContent("property", "og:image", p.image);
+      setMetaContent("name", "twitter:title", title);
+      setMetaContent("name", "twitter:description", descText);
+      if (p.image) setMetaContent("name", "twitter:image", p.image);
+    }
+
     // Kelompokkan foto ke baris: tinggi target per baris, foto ke-1 lalu tiap ke-7 jadi baris besar.
     function layoutProjectRows(grid, items, project) {
       const W = grid.clientWidth || window.innerWidth - 32;
@@ -4549,6 +4888,9 @@
       const linkHint = document.getElementById("linkFieldHint");
       const linkInput = document.getElementById("inputLink");
       const captionWrapper = document.getElementById("captionFieldWrapper");
+      const isMedia = selectedType === 'video' || selectedType === 'reels';
+      document.getElementById("mediaMetaWrapper").classList.toggle("hidden", !isMedia);
+      document.getElementById("captionFieldLabel").textContent = selectedType === 'video' ? "Deskripsi / Tentang Project (Opsional)" : "Caption / Deskripsi (Opsional)";
 
       if (selectedType === 'reels') {
         sosmedSubtypeBox.classList.remove("hidden");
@@ -4558,6 +4900,7 @@
         if (captionWrapper) captionWrapper.classList.add("hidden");
 
         if (selectedType === 'video') {
+          if (captionWrapper) captionWrapper.classList.remove("hidden");
           galleryWrapper.classList.add("hidden");
           linkInput.required = true;
           linkLabel.textContent = "Tautan Video (YouTube / MP4)";
@@ -4587,7 +4930,7 @@
         linkHint.textContent = "Bisa diisi link postingan Instagram";
       } else {
         galleryWrapper.classList.add("hidden");
-        if (captionWrapper) captionWrapper.classList.add("hidden");
+        if (captionWrapper) captionWrapper.classList.remove("hidden");
         linkInput.required = true;
         linkLabel.textContent = "Tautan Reels / Shorts / TikTok";
         linkHint.textContent = "Wajib diisi link video";
@@ -4695,6 +5038,8 @@
       const location = document.getElementById("inputLocation").value.trim();
       const link = document.getElementById("inputLink").value.trim();
       let image = document.getElementById("inputImageUrl").value.trim();
+      const isMediaType = type === 'video' || type === 'reels';
+      const metaVal = id => isMediaType ? document.getElementById(id).value.trim() : "";
 
       try {
         if (pendingCoverFile) {
@@ -4748,6 +5093,10 @@
           link,
           image,
           gallery: finalGallery,
+          duration: metaVal("inputDuration"),
+          year: metaVal("inputYear"),
+          output: metaVal("inputOutput"),
+          services: metaVal("inputServices"),
           timestamp: Date.now()
         };
 
@@ -4813,6 +5162,9 @@
       }
       document.getElementById("inputLocation").value = item.location || "";
       document.getElementById("inputLink").value = item.link || "";
+      ["duration", "year", "output", "services"].forEach(k => {
+        document.getElementById("input" + k[0].toUpperCase() + k.slice(1)).value = item[k] || "";
+      });
       document.getElementById("inputImageUrl").value = item.image;
       
       selectedFormCategories = getProjectCategories(item);
@@ -5192,7 +5544,8 @@
     function updateBottomNavActive() {
       const items = document.querySelectorAll("#bottomNav .bottomnav-item");
       if (!items.length) return;
-      const cur = (!currentRoute || currentRoute === "/index.html") ? "/" : currentRoute.startsWith("/foto/") ? "/foto" : currentRoute;
+      const sub = /^\/(foto|video|sosmed)\//.exec(currentRoute || "");
+      const cur = (!currentRoute || currentRoute === "/index.html") ? "/" : sub ? "/" + sub[1] : currentRoute;
       items.forEach(el => {
         const active = el.getAttribute("data-route") === cur;
         el.classList.toggle("text-foriorBrand", active);
