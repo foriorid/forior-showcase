@@ -388,7 +388,7 @@
     .hn.is-active::after { transform:scaleX(1); }
     /* ===== Beranda: strip layanan & karya pilihan ===== */
     .svc-strip { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px; padding:10px; border-radius:22px; background:rgba(246,243,255,.96); backdrop-filter:blur(10px); border:1px solid #ECE7FB; box-shadow:0 18px 40px -20px rgba(40,23,117,.35); }
-    @media (min-width:768px){ .svc-strip { grid-template-columns:repeat(4,minmax(0,1fr)); padding:14px 10px; } .svc + .svc { border-left:1px solid #E4DEF7; border-radius:0; } }
+    @media (min-width:768px){ .svc-strip { grid-template-columns:repeat(5,minmax(0,1fr)); padding:14px 10px; } .svc + .svc { border-left:1px solid #E4DEF7; border-radius:0; } }
     .svc { display:flex; align-items:center; gap:14px; padding:10px 14px; border-radius:16px; transition:background .15s; }
     .svc:hover { background:#fff; }
     .svc-ic { width:52px; height:52px; border-radius:999px; background:#fff; color:#7C3AED; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; box-shadow:0 4px 12px -6px rgba(124,58,237,.45); }
@@ -406,6 +406,7 @@
     .kp-card:hover .kp-img img { transform:scale(1.05); }
     .kp-go { width:36px; height:36px; border-radius:999px; background:#F1ECFF; color:#7C3AED; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; transition:all .2s; }
     .kp-card:hover .kp-go { background:#7C3AED; color:#fff; }
+    #v360Modal .pnlm-controls-container { top: 76px; }
     .kp-wave { position:absolute; left:0; right:0; bottom:-40px; height:220px; background:radial-gradient(60% 100% at 20% 100%, rgba(167,139,250,.18), transparent 70%), radial-gradient(50% 90% at 85% 100%, rgba(139,92,246,.16), transparent 70%); pointer-events:none; z-index:0; }
   </style>
 </head>
@@ -427,6 +428,7 @@
         <a href="/video" data-route="/video" onclick="handleNavRoute(event, '/video')" class="hn">Video</a>
         <a href="/drone" data-route="/drone" onclick="handleNavRoute(event, '/drone')" class="hn">Drone</a>
         <a href="/sosmed" data-route="/sosmed" onclick="handleNavRoute(event, '/sosmed')" class="hn">Reels &amp; Feed</a>
+        <a href="/virtual-360" data-route="/virtual-360" onclick="handleNavRoute(event, '/virtual-360')" class="hn">Virtual 360</a>
       </nav>
 
       <div class="flex items-center gap-2 sm:gap-3 shrink-0">
@@ -506,6 +508,9 @@
       <a href="#/drone" onclick="handleNavRoute(event, '/drone'); closeMobileMenu()" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-appleDark hover:bg-neutral-100 transition-colors">
         <i data-lucide="plane" class="w-4 h-4 text-sky-500"></i> Drone Aerial
       </a>
+      <a href="/virtual-360" onclick="handleNavRoute(event, '/virtual-360'); closeMobileMenu()" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-appleDark hover:bg-neutral-100 transition-colors">
+        <i data-lucide="rotate-3d" class="w-4 h-4 text-violet-600"></i> Virtual 360
+      </a>
       <a href="https://wa.me/6281542048268?text=Halo%20FORIOR%2C%20saya%20tertarik%20dengan%20jasa%20fotografi%20properti.%20Boleh%20info%20lebih%20lanjut%3F" target="_blank" rel="noopener noreferrer" onclick="closeMobileMenu()" class="mt-1 flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-sm font-semibold bg-foriorBrand hover:bg-[#1f125e] text-white active:scale-95 transition-all">
         <i data-lucide="message-circle" class="w-4 h-4"></i> Hubungi via WhatsApp
       </a>
@@ -558,6 +563,7 @@
         <a href="/video" onclick="handleNavRoute(event, '/video')" class="svc"><span class="svc-ic"><i data-lucide="circle-play"></i></span><span><b>Video</b><small>Cinematic</small></span></a>
         <a href="/drone" onclick="handleNavRoute(event, '/drone')" class="svc"><span class="svc-ic"><i data-lucide="plane"></i></span><span><b>Drone</b><small>Aerial</small></span></a>
         <a href="/sosmed" onclick="handleNavRoute(event, '/sosmed')" class="svc"><span class="svc-ic"><i data-lucide="clapperboard"></i></span><span><b>Reels &amp; Feed</b><small>Social Media</small></span></a>
+        <a href="/virtual-360" onclick="handleNavRoute(event, '/virtual-360')" class="svc"><span class="svc-ic"><i data-lucide="rotate-3d"></i></span><span><b>Virtual 360</b><small>Property Tour</small></span></a>
       </div>
     </div>
 
@@ -1033,6 +1039,31 @@
     </div>
   </section>
 
+  <!-- ================= SECTION: VIRTUAL 360 ================= -->
+  <section id="section-v360" class="hidden max-w-7xl mx-auto px-4 sm:px-8 pt-24 md:pt-28 pb-28 md:pb-36">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+      <div>
+        <div class="inline-flex items-center gap-1.5 text-xs font-bold tracking-[0.14em] text-violet-600 uppercase mb-2"><i data-lucide="rotate-3d" class="w-4 h-4"></i> Virtual 360 Property Tour</div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#14102e]">Jelajahi Properti 360°</h2>
+        <p class="text-sm text-appleGray mt-2 max-w-2xl">Lihat ke segala arah: geser untuk memutar pandangan, cubit atau scroll untuk zoom. Cocok untuk listing, kawasan, dan aerial masterplan.</p>
+      </div>
+      <span id="v360Count" class="self-start sm:self-auto text-xs text-appleGray bg-white border border-appleBorder rounded-full px-3 py-1.5"></span>
+    </div>
+    <div id="v360Grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"></div>
+  </section>
+
+  <div id="v360Modal" class="fixed inset-0 z-[60] hidden bg-black flex-col" data-html2canvas-ignore="true">
+    <div class="absolute top-0 inset-x-0 z-10 flex items-center justify-between gap-3 p-3 sm:p-4 bg-gradient-to-b from-black/70 to-transparent">
+      <div class="min-w-0 text-white">
+        <div class="text-[11px] font-bold tracking-[0.14em] uppercase text-violet-300">Virtual 360</div>
+        <div id="v360Title" class="text-sm sm:text-base font-semibold truncate"></div>
+      </div>
+      <button type="button" onclick="closeV360()" class="shrink-0 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center cursor-pointer" aria-label="Tutup"><i data-lucide="x" class="w-5 h-5"></i></button>
+    </div>
+    <div id="v360Stage" class="flex-1 min-h-0 relative"></div>
+    <div id="v360Thumbs" class="absolute bottom-0 inset-x-0 z-10 flex gap-2 overflow-x-auto no-scrollbar p-3 sm:p-4 bg-gradient-to-t from-black/70 to-transparent"></div>
+  </div>
+
   <!-- ================= SECTION 6: MODAL LIGHTBOX FOTO & SPLIT VIEW INSTAGRAM MODAL ================= -->
   <div 
     id="lightboxModal" 
@@ -1326,6 +1357,7 @@
           <a href="/video" onclick="handleNavRoute(event, '/video')" class="ft-link">Video Tour 16:9</a>
           <a href="/sosmed" onclick="handleNavRoute(event, '/sosmed')" class="ft-link">Reels &amp; Feed</a>
           <a href="/drone" onclick="handleNavRoute(event, '/drone')" class="ft-link">Drone &amp; Aerial</a>
+          <a href="/virtual-360" onclick="handleNavRoute(event, '/virtual-360')" class="ft-link">Virtual 360</a>
         </div>
 
         <div class="lg:col-span-3">
@@ -1500,7 +1532,7 @@
             <div class="space-y-4">
             <div>
               <label class="block text-xs font-medium text-appleDark mb-1">Tipe Portofolio</label>
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <div class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-2">
                 <label class="cursor-pointer">
                   <input type="radio" name="projectType" value="foto" checked onchange="toggleFormTypeFields()" class="hidden peer">
                   <div class="text-center py-2 px-2 rounded-xl border border-appleBorder bg-white text-xs font-medium peer-checked:border-foriorBrand peer-checked:bg-foriorBrand peer-checked:text-white transition-all flex items-center justify-center gap-1">
@@ -1523,6 +1555,12 @@
                   <input type="radio" name="projectType" value="drone" onchange="toggleFormTypeFields()" class="hidden peer">
                   <div class="text-center py-2 px-2 rounded-xl border border-appleBorder bg-white text-xs font-medium peer-checked:border-sky-600 peer-checked:bg-sky-600 peer-checked:text-white transition-all flex items-center justify-center gap-1">
                     <i data-lucide="plane" class="w-3.5 h-3.5"></i> <span>Drone</span>
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="projectType" value="v360" onchange="toggleFormTypeFields()" class="hidden peer">
+                  <div class="text-center py-2 px-2 rounded-xl border border-appleBorder bg-white text-xs font-medium peer-checked:border-violet-600 peer-checked:bg-violet-600 peer-checked:text-white transition-all flex items-center justify-center gap-1">
+                    <i data-lucide="rotate-3d" class="w-3.5 h-3.5"></i> <span>Virtual 360</span>
                   </div>
                 </label>
               </div>
@@ -1770,6 +1808,7 @@
               <button type="button" onclick="setAdminListFilter('video', this)" class="admin-tab-btn text-[10px] font-medium px-2 py-0.5 rounded-md text-appleGray hover:text-appleDark">Video</button>
               <button type="button" onclick="setAdminListFilter('reels', this)" class="admin-tab-btn text-[10px] font-medium px-2 py-0.5 rounded-md text-appleGray hover:text-appleDark">Sosmed</button>
               <button type="button" onclick="setAdminListFilter('drone', this)" class="admin-tab-btn text-[10px] font-medium px-2 py-0.5 rounded-md text-appleGray hover:text-appleDark">Drone</button>
+              <button type="button" onclick="setAdminListFilter('v360', this)" class="admin-tab-btn text-[10px] font-medium px-2 py-0.5 rounded-md text-appleGray hover:text-appleDark">360</button>
             </div>
           </div>
               <div id="adminProjectList" class="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-2.5"></div>
@@ -2320,6 +2359,7 @@
       // Reset jarak-atas subhalaman; hanya section yang aktif di sub-rute yang menerimanya.
       [secFoto, secVideo, secReels, secDrone].forEach(s => s && s.classList.remove("is-subpage-first"));
       document.getElementById("section-project").classList.toggle("hidden", !r.startsWith("/foto/"));
+      document.getElementById("section-v360").classList.toggle("hidden", r !== "/virtual-360");
       const isMediaRoute = r.startsWith("/video/") || r.startsWith("/sosmed/") || r.startsWith("/drone/");
       document.getElementById("section-media").classList.toggle("hidden", !isMediaRoute);
       if (!isMediaRoute) stopMediaPage();
@@ -2445,6 +2485,9 @@
           if (igTabs) igTabs.classList.remove("hidden");
           setInstagramTab(activeInstagramTab);
 
+        } else if (r === "/virtual-360") {
+          document.title = "Virtual 360 Property Tour — FORIOR";
+          renderV360Section();
         }
       }
       lastRenderedRoute = r;
@@ -2625,7 +2668,8 @@
           const canvas = document.createElement('canvas');
           let width = img.width;
           let height = img.height;
-          const maxLongEdge = 1920;
+          // Panorama 360 butuh resolusi lebih tinggi (4096 = batas tekstur aman di HP).
+          const maxLongEdge = window._v360Upload ? 4096 : 1920;
 
           if (width > height && width > maxLongEdge) {
             height = Math.round((height * maxLongEdge) / width);
@@ -3101,6 +3145,7 @@
     function handleBrandItemClick(id) {
       const item = projects.find(p => p.id === id);
       if (!item) return;
+      if (item.type === "v360") return openV360(id);
 
       const isVideo = item.type === 'video' || (item.type === 'reels' && item.subtype !== 'feed') || (item.type === 'drone' && item.link && item.link.includes('youtube'));
       if (detailKind(item)) {
@@ -3203,6 +3248,86 @@
       renderFormCategoryPills();
     }
 
+    // ===== Virtual 360 =====
+    // Isi: link tur (Kuula/Matterport/dll -> iframe) ATAU foto panorama equirectangular 2:1 di galeri (-> Pannellum).
+    function v360Panos(p) { return (Array.isArray(p.gallery) && p.gallery.length ? p.gallery : [p.image]).filter(Boolean); }
+    function renderV360Section() {
+      const grid = document.getElementById("v360Grid");
+      if (!grid || !isDataLoaded) return;
+      const list = projects.filter(p => p.type === "v360");
+      document.getElementById("v360Count").textContent = list.length ? list.length + " Tur 360°" : "Segera hadir";
+      grid.innerHTML = list.length ? list.map(p => `
+        <button type="button" onclick="openV360('${p.id}')" class="kp-card group text-left">
+          <div class="kp-img relative"><img src="${optImg(p.image, 828)}" alt="${escHtml(p.title)}" loading="lazy" decoding="async" onerror="imgFallback(this, '')">
+            <span class="absolute inset-0 flex items-center justify-center"><span class="w-14 h-14 rounded-full bg-white/90 text-violet-700 flex items-center justify-center shadow-xl font-extrabold text-sm">360°</span></span></div>
+          <div class="flex items-center justify-between gap-3 px-5 py-4">
+            <div class="min-w-0">
+              <h3 class="text-[15px] sm:text-base font-bold text-[#14102e] truncate">${escHtml(p.title)}</h3>
+              <p class="mt-1 text-xs sm:text-[13px] text-appleGray flex items-center gap-1.5 truncate"><i data-lucide="map-pin" class="w-3.5 h-3.5 shrink-0"></i>${escHtml(p.location || "Indonesia")}</p>
+            </div>
+            <span class="kp-go"><i data-lucide="rotate-3d" class="w-4 h-4"></i></span>
+          </div>
+        </button>`).join("")
+        : `<div class="col-span-full rounded-3xl border border-dashed border-violet-200 bg-white/70 py-16 px-6 text-center">
+            <div class="mx-auto w-14 h-14 rounded-full bg-violet-50 text-violet-600 flex items-center justify-center mb-3"><i data-lucide="rotate-3d" class="w-6 h-6"></i></div>
+            <p class="font-semibold text-appleDark">Tur virtual 360° segera hadir</p>
+            <p class="text-sm text-appleGray mt-1">Sementara itu, lihat portofolio drone &amp; aerial kami.</p>
+            <a href="/drone" onclick="handleNavRoute(event, '/drone')" class="inline-flex items-center gap-2 mt-5 text-sm font-semibold text-violet-700 hover:underline">Lihat Drone &amp; Aerial <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+          </div>`;
+      if (window.lucide) lucide.createIcons();
+    }
+    let v360Viewer = null, pannellumReady = null;
+    function loadPannellum() {
+      if (window.pannellum) return Promise.resolve();
+      if (pannellumReady) return pannellumReady;
+      const css = document.createElement("link");
+      css.rel = "stylesheet"; css.href = "https://unpkg.com/pannellum@2.5.6/build/pannellum.css";
+      document.head.appendChild(css);
+      return (pannellumReady = new Promise((ok, fail) => {
+        const js = document.createElement("script");
+        js.src = "https://unpkg.com/pannellum@2.5.6/build/pannellum.js";
+        js.onload = ok; js.onerror = () => { pannellumReady = null; fail(); };
+        document.head.appendChild(js);
+      }));
+    }
+    function showV360Pano(url) {
+      const stage = document.getElementById("v360Stage");
+      if (v360Viewer) { try { v360Viewer.destroy(); } catch (_) {} v360Viewer = null; }
+      stage.innerHTML = '<div id="v360Pano" style="position:absolute;inset:0"></div>';
+      v360Viewer = pannellum.viewer("v360Pano", { type: "equirectangular", panorama: url, autoLoad: true, autoRotate: -2, showControls: true, compass: false, hfov: 100 });
+      document.querySelectorAll("#v360Thumbs button").forEach(b => b.classList.toggle("ring-2", b.dataset.url === url));
+    }
+    async function openV360(id) {
+      const p = projects.find(x => x.id === id);
+      if (!p) return;
+      const modal = document.getElementById("v360Modal");
+      const stage = document.getElementById("v360Stage");
+      const thumbs = document.getElementById("v360Thumbs");
+      document.getElementById("v360Title").textContent = p.title + (p.location ? " · " + p.location : "");
+      modal.classList.remove("hidden"); modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+      thumbs.innerHTML = "";
+      if (p.link) {
+        stage.innerHTML = `<iframe src="${escHtml(p.link)}" class="absolute inset-0 w-full h-full" allow="fullscreen; xr-spatial-tracking; gyroscope; accelerometer" allowfullscreen></iframe>`;
+        return;
+      }
+      const panos = v360Panos(p);
+      stage.innerHTML = '<p class="absolute inset-0 flex items-center justify-center text-white/70 text-sm">Memuat tur 360°...</p>';
+      try { await loadPannellum(); } catch (_) { stage.innerHTML = '<p class="absolute inset-0 flex items-center justify-center text-white/70 text-sm">Viewer 360° gagal dimuat. Coba muat ulang halaman.</p>'; return; }
+      if (panos.length > 1) {
+        thumbs.innerHTML = panos.map((u, i) => `<button type="button" data-url="${escHtml(u)}" onclick="showV360Pano(this.dataset.url)" class="shrink-0 w-24 h-14 sm:w-28 sm:h-16 rounded-lg overflow-hidden ring-violet-400 border border-white/30 cursor-pointer"><img src="${optImg(u, 256)}" alt="Scene ${i + 1}" class="w-full h-full object-cover"></button>`).join("");
+      }
+      showV360Pano(panos[0]);
+    }
+    function closeV360() {
+      const modal = document.getElementById("v360Modal");
+      if (v360Viewer) { try { v360Viewer.destroy(); } catch (_) {} v360Viewer = null; }
+      document.getElementById("v360Stage").innerHTML = "";
+      modal.classList.add("hidden"); modal.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && !document.getElementById("v360Modal").classList.contains("hidden")) closeV360(); });
+
     // ===== Beranda: Karya Pilihan =====
     let karyaFilter = "Semua";
     const KARYA_GROUPS = { Villa: ["Vila"], Hotel: ["Hotel"], Residensial: ["Rumah", "Apartemen", "Kost", "Co-Living"],
@@ -3232,6 +3357,7 @@
 
     function renderAllSections() {
       renderKaryaPilihan();
+      renderV360Section();
       renderPhotoSection();
       renderVideoSection();
       renderReelsSection();
@@ -4523,14 +4649,19 @@
       const gap = window.innerWidth >= 768 ? 8 : 6;
       const H = window.innerWidth >= 768 ? 300 : 170;
       const rows = [];
-      let row = [], sum = 0, target = H;
+      let row = [], sum = 0, target = H, nextFeature = 0;
       items.forEach((it, i) => {
-        if (i % 7 === 0 && row.length) { rows.push({ row, full: true }); row = []; sum = 0; }
-        if (!row.length) target = i % 7 === 0 ? H * 2 : H;
+        // Baris "besar" (lebih tinggi) kira-kira tiap 7 foto, tanpa memotong baris di tengah jalan.
+        if (!row.length) { target = i >= nextFeature ? H * 1.6 : H; if (target > H) nextFeature = i + 7; }
         row.push(it); sum += it.r;
         if (sum * target + gap * (row.length - 1) >= W) { rows.push({ row, full: true }); row = []; sum = 0; }
       });
-      if (row.length) rows.push({ row, full: sum * target + gap * (row.length - 1) >= W * 0.7, h: target });
+      if (row.length) {
+        // Sisa foto: diratakan bila tingginya wajar; kalau terlalu tinggi, gabung ke baris sebelumnya.
+        const hJ = (W - gap * (row.length - 1)) / sum;
+        if (hJ <= H * 1.5 || !rows.length) rows.push({ row, full: hJ <= H * 1.5, h: H });
+        else rows[rows.length - 1].row.push(...row);
+      }
       grid.className = "pg-rows";
       grid.textContent = "";
       rows.forEach(({ row, full, h }) => {
@@ -5114,6 +5245,12 @@
           linkInput.required = true;
           linkLabel.textContent = "Tautan Video (YouTube / MP4)";
           linkHint.textContent = "Wajib diisi URL video";
+        } else if (selectedType === 'v360') {
+          if (captionWrapper) captionWrapper.classList.remove("hidden");
+          galleryWrapper.classList.remove("hidden");
+          linkInput.required = false;
+          linkLabel.textContent = "Link Tur 360 (Kuula / Matterport / dll, opsional)";
+          linkHint.textContent = "Kosongkan jika pakai foto panorama di galeri";
         } else {
           galleryWrapper.classList.remove("hidden");
           linkInput.required = false;
@@ -5231,6 +5368,7 @@
 
       const editId = document.getElementById("editProjectId").value;
       const type = document.querySelector('input[name="projectType"]:checked')?.value || 'foto';
+      window._v360Upload = type === 'v360';
       const sosmedSubtype = type === 'reels' ? (document.querySelector('input[name="sosmedSubtype"]:checked')?.value || 'feed') : null;
 
       const title = document.getElementById("inputTitle").value.trim();
@@ -5273,7 +5411,7 @@
         }
 
         const finalGallery = [];
-        if (type === 'foto' || type === 'drone' || (type === 'reels' && sosmedSubtype === 'feed')) {
+        if (type === 'foto' || type === 'drone' || type === 'v360' || (type === 'reels' && sosmedSubtype === 'feed')) {
           let count = 1;
           for (const item of pendingGalleryItems) {
             if (item.type === 'file' && item.file) {
