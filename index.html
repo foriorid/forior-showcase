@@ -225,7 +225,15 @@
     @media (min-width: 768px) {
       .pc-hero { padding: 48px 48px 40px; } .pc-hero h2, .pc-min h2 { font-size: 40px; max-width: 40rem; }
       .pc-sub { font-size: 15px; } .pc-feats { max-width: 36rem; }
-      .pc-hero .pc-feats, .pc-hero .pc-btn { margin-left: 0; } .pc-hero .pc-note { text-align: left; }
+      .pc-hero .pc-feats { margin-left: 0; }
+    }
+    /* Desktop: tombol WA di kolom kanan supaya tidak kosong */
+    @media (min-width: 1024px) {
+      .pc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 380px); column-gap: 56px; }
+      .pc > :not(.pc-act) { grid-column: 1; }
+      .pc-act { grid-column: 2; grid-row: 1 / span 4; align-self: center; }
+      .pc-min .pc-btn { margin-top: 0; }
+      .pc-hero .pc-feats { margin-bottom: 0; }
     }
     /* Viewer foto ringan */
     #pv { position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,.94); display: none; align-items: center; justify-content: center; touch-action: pan-y; }
@@ -3951,14 +3959,14 @@
             <h2>Punya ${cap} yang Ingin Tampil Seperti <em>Hotel Bintang 5?</em></h2>
             <p class="pc-sub">Foto interior &amp; arsitektur profesional untuk listing Airbnb, Booking.com, atau promosi ${label} Anda.</p>
             ${feats([["camera", "Foto Estetik<br>&amp; Realistis"], ["trending-up", "Tingkatkan<br>Daya Tarik"], ["calendar-check", "Siap untuk<br>Listing"]])}
-            ${btn("Booking Foto via WhatsApp")}
-            <p class="pc-note">Balasan cepat · 0815 4204 8268</p>
+            <div class="pc-act">${btn("Booking Foto via WhatsApp")}
+            <p class="pc-note">Balasan cepat · 0815 4204 8268</p></div>
           </section>`
         : `<section class="pc pc-min" aria-label="Booking foto">
             <div class="pc-eyebrow">Interior &amp; Architecture Photography</div>
             <h2>Dokumentasikan Proyek ${cap} Anda</h2>
             <p class="pc-sub">Untuk pemilik, kontraktor, dan interior designer: foto profesional yang rapi untuk portofolio, presentasi klien, dan promosi.</p>
-            ${btn("Chat FORIOR di WhatsApp")}
+            <div class="pc-act">${btn("Chat FORIOR di WhatsApp")}</div>
             ${feats([["camera", "Foto<br>Profesional"], ["layers", "Portofolio<br>Proyek"], ["calendar-days", "Jadwal<br>Fleksibel"]])}
           </section>`;
       if (window.lucide) lucide.createIcons();
