@@ -349,6 +349,38 @@
     #pv .pv-spin { position: absolute; width: 28px; height: 28px; border: 3px solid rgba(255,255,255,.2); border-top-color: #fff; border-radius: 50%; animation: pvSpin .8s linear infinite; }
     @keyframes pvSpin { to { transform: rotate(360deg); } }
     #lightboxMainImage { transition: opacity .15s; }
+    /* ===== Admin panel lebar ===== */
+    .adm-card { background:#fff; border:1px solid #E9E7F2; border-radius:22px; padding:20px; box-shadow:0 1px 2px rgba(20,12,60,.04); }
+    @media (min-width:640px){ .adm-card { padding:24px; } }
+    .adm-card-h { display:flex; align-items:flex-start; gap:12px; margin-bottom:18px; }
+    .adm-card-h h4 { font-size:16px; font-weight:700; letter-spacing:-.01em; color:#1D1D1F; }
+    .adm-card-h p { font-size:12px; color:#6E6E73; margin-top:2px; }
+    .adm-ic { width:34px; height:34px; border-radius:11px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; background:#F1ECFF; color:#6D28D9; }
+    .adm-nav { width:100%; display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:14px; font-size:13px; font-weight:500; color:#3A3A3F; text-align:left; cursor:pointer; transition:background .15s,color .15s; }
+    .adm-nav:hover { background:#F6F5FB; }
+    .adm-nav.is-active { background:#EFE9FF; color:#6D28D9; font-weight:600; }
+    .adm #projectForm input[type=text], .adm #projectForm input[type=url], .adm #projectForm select, .adm #projectForm textarea { font-size:14px; border-radius:12px; }
+    /* ===== Header: menu berwarna ===== */
+    .tn { --c:#7C3AED; --t:rgba(124,58,237,.09); display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:600; padding:8px 14px; border-radius:999px; color:var(--c); background:var(--t); transition:all .2s; white-space:nowrap; }
+    .tn:hover { background:var(--c); color:#fff; box-shadow:0 6px 16px -6px var(--c); }
+    .tn.is-active { background:var(--c); color:#fff; box-shadow:0 6px 16px -6px var(--c); }
+    .tn svg { width:14px; height:14px; }
+    .tn-foto { --c:#7C3AED; --t:rgba(124,58,237,.09); }
+    .tn-video { --c:#E11D48; --t:rgba(225,29,72,.08); }
+    .tn-sosmed { --c:#C026D3; --t:rgba(192,38,211,.08); }
+    .tn-drone { --c:#0284C7; --t:rgba(2,132,199,.09); }
+    .brand-mark { width:30px; height:30px; border-radius:9px; background:linear-gradient(135deg,#8B5CF6,#4F46E5 55%,#281775); color:#fff; display:inline-flex; align-items:center; justify-content:center; font-weight:900; font-size:15px; font-style:italic; box-shadow:0 6px 14px -6px rgba(91,33,182,.7); }
+    /* ===== Footer gelap ===== */
+    .ft { position:relative; overflow:hidden; background:#120D2B; color:#C9C5DD; }
+    .ft::before { content:""; position:absolute; right:-160px; bottom:-220px; width:620px; height:420px; border-radius:50%; background:radial-gradient(closest-side,rgba(124,58,237,.45),transparent); pointer-events:none; }
+    .ft::after { content:""; position:absolute; left:-120px; top:-180px; width:420px; height:320px; border-radius:50%; background:radial-gradient(closest-side,rgba(79,70,229,.22),transparent); pointer-events:none; }
+    .ft h4 { color:#fff; font-size:13px; font-weight:700; margin-bottom:12px; }
+    .ft a, .ft button { transition:color .15s; }
+    .ft-link { display:block; font-size:13px; color:#B9B4D2; padding:3px 0; }
+    .ft-link:hover { color:#fff; }
+    .ft-link.flex { display:flex; }
+    .ft-cta { display:flex; align-items:center; gap:12px; padding:14px; border-radius:18px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.08); }
+    .ft-cta:hover { background:rgba(255,255,255,.1); }
   </style>
 </head>
 
@@ -360,23 +392,15 @@
       
       <!-- Brand Logo FORIOR -->
       <a href="#" onclick="handleNavRoute(event, '/')" class="group shrink-0 py-1">
-        <span class="text-lg sm:text-xl font-black tracking-wider text-appleDark leading-none group-hover:text-foriorBrand transition-colors">FORIOR</span>
+        <span class="inline-flex items-center gap-2"><span class="brand-mark">F</span><span class="text-lg sm:text-xl font-black tracking-wider text-appleDark leading-none group-hover:text-foriorBrand transition-colors">FORIOR</span></span>
       </a>
 
       <!-- Quick Anchor Menu -->
-      <nav class="hidden md:flex items-center gap-1 bg-neutral-100/80 p-1 rounded-full border border-appleBorder">
-        <a href="#/foto" onclick="handleNavRoute(event, '/foto')" class="text-xs font-medium text-appleGray hover:text-appleDark hover:bg-white px-3.5 py-1.5 rounded-full transition-all">
-          Foto
-        </a>
-        <a href="#/video" onclick="handleNavRoute(event, '/video')" class="text-xs font-medium text-appleGray hover:text-appleDark hover:bg-white px-3.5 py-1.5 rounded-full transition-all flex items-center gap-1.5">
-          <i data-lucide="play" class="w-3 h-3 text-rose-500 fill-rose-500"></i> Video Tour
-        </a>
-        <a href="#/sosmed" onclick="handleNavRoute(event, '/sosmed')" class="text-xs font-medium text-appleGray hover:text-appleDark hover:bg-white px-3.5 py-1.5 rounded-full transition-all flex items-center gap-1.5">
-          <i data-lucide="smartphone" class="w-3 h-3 text-purple-600"></i> Reels & Feed
-        </a>
-        <a href="#/drone" onclick="handleNavRoute(event, '/drone')" class="text-xs font-medium text-appleGray hover:text-appleDark hover:bg-white px-3.5 py-1.5 rounded-full transition-all flex items-center gap-1.5">
-          <i data-lucide="plane" class="w-3 h-3 text-sky-500"></i> Drone Aerial
-        </a>
+      <nav id="topNav" class="hidden md:flex items-center gap-1.5 lg:gap-2">
+        <a href="/foto" data-route="/foto" onclick="handleNavRoute(event, '/foto')" class="tn tn-foto"><i data-lucide="camera"></i> Foto</a>
+        <a href="/video" data-route="/video" onclick="handleNavRoute(event, '/video')" class="tn tn-video"><i data-lucide="play"></i> Video Tour</a>
+        <a href="/sosmed" data-route="/sosmed" onclick="handleNavRoute(event, '/sosmed')" class="tn tn-sosmed"><i data-lucide="smartphone"></i> Reels &amp; Feed</a>
+        <a href="/drone" data-route="/drone" onclick="handleNavRoute(event, '/drone')" class="tn tn-drone"><i data-lucide="plane"></i> Drone &amp; Aerial</a>
       </nav>
 
       <div class="flex items-center gap-2 sm:gap-3 shrink-0">
@@ -410,9 +434,9 @@
           target="_blank"
           rel="noopener noreferrer"
           data-html2canvas-ignore="true"
-          class="inline-flex items-center gap-1.5 bg-appleDark text-white text-xs font-semibold px-3 sm:px-4 py-1.5 sm:py-2 rounded-full hover:bg-neutral-800 active:scale-95 transition-all shadow-sm whitespace-nowrap shrink-0">
+          class="inline-flex items-center gap-1.5 bg-gradient-to-r from-violet-600 to-indigo-700 text-white text-xs sm:text-[13px] font-semibold px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full hover:opacity-90 active:scale-95 transition-all shadow-md shadow-violet-600/30 whitespace-nowrap shrink-0">
           <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
-          <span>Hubungi</span>
+          <span>Hubungi<span class="hidden lg:inline"> Kami</span></span>
         </a>
 
         <!-- Akses Admin: tampil hanya saat login; pengunjung umum masuk via link di footer -->
@@ -1262,39 +1286,52 @@
   </div>
 
   <!-- ================= FOOTER ================= -->
-  <footer class="border-t border-appleBorder bg-white py-12 sm:py-14">
-    <div class="max-w-7xl mx-auto px-5 sm:px-8">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-appleBorder">
-        
-        <div class="space-y-2.5">
-          <span class="font-black text-base tracking-wider text-appleDark block">FORIOR</span>
-          <p class="text-xs text-appleGray leading-relaxed max-w-sm">
-            Layanan fotografi arsitektur, interior residensial, film sinematik, social media & dokumentasi udara drone beresolusi tinggi dengan estetika visual simetris.
+  <footer class="ft pt-14 pb-28 md:pb-10">
+    <div class="relative z-[1] max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-10 border-b border-white/10">
+
+        <div class="lg:col-span-4 space-y-4">
+          <a href="/" onclick="handleNavRoute(event, '/')" class="inline-flex items-center gap-2.5">
+            <span class="brand-mark">F</span>
+            <span><span class="block font-black text-lg tracking-wider text-white leading-none">FORIOR</span><span class="block text-[11px] text-[#9F99C2] mt-1">Photography &amp; Visual Media</span></span>
+          </a>
+          <p class="text-[13px] leading-relaxed text-[#B9B4D2] max-w-sm">
+            Layanan fotografi arsitektur, interior residensial, film sinematik, social media &amp; dokumentasi udara drone beresolusi tinggi dengan estetika visual simetris.
           </p>
         </div>
 
-        <div class="space-y-1.5 text-xs">
-          <h4 class="font-semibold text-appleDark uppercase tracking-wider text-[11px] mb-2">Informasi Kontak</h4>
-          <p class="text-appleGray">Website: <a href="https://forior.id" target="_blank" rel="noopener noreferrer" class="text-appleDark font-medium hover:underline">forior.id</a></p>
-          <p class="text-appleGray">Email: <a href="mailto:foriorid@gmail.com" class="text-appleDark font-medium hover:underline">foriorid@gmail.com</a></p>
-          <p class="text-appleGray">WhatsApp: <a href="https://wa.me/6281542048268" target="_blank" rel="noopener noreferrer" class="text-emerald-600 font-semibold hover:underline">0815 4204 8268</a></p>
+        <div class="lg:col-span-2">
+          <h4>Portofolio</h4>
+          <a href="/foto" onclick="handleNavRoute(event, '/foto')" class="ft-link">Foto Interior</a>
+          <a href="/video" onclick="handleNavRoute(event, '/video')" class="ft-link">Video Tour 16:9</a>
+          <a href="/sosmed" onclick="handleNavRoute(event, '/sosmed')" class="ft-link">Reels &amp; Feed</a>
+          <a href="/drone" onclick="handleNavRoute(event, '/drone')" class="ft-link">Drone &amp; Aerial</a>
         </div>
 
-        <div class="space-y-1.5 text-xs md:text-right">
-          <h4 class="font-semibold text-appleDark uppercase tracking-wider text-[11px] mb-2">Halaman Khusus</h4>
-          <div><a href="#/foto" onclick="handleNavRoute(event, '/foto')" class="text-appleGray hover:text-appleDark transition-colors">Portofolio Foto Interior</a></div>
-          <div><a href="#/video" onclick="handleNavRoute(event, '/video')" class="text-appleGray hover:text-appleDark transition-colors">Video Walkthrough 16:9</a></div>
-          <div><a href="#/sosmed" onclick="handleNavRoute(event, '/sosmed')" class="text-appleGray hover:text-appleDark transition-colors">Social Media & Feed 3:4</a></div>
-          <div><a href="#/drone" onclick="handleNavRoute(event, '/drone')" class="text-appleGray hover:text-appleDark transition-colors">Drone & Aerial Masterplan</a></div>
-          <div><button onclick="handleAdminNavClick()" class="text-appleGray hover:text-appleDark transition-colors cursor-pointer">Panel Masuk Admin</button></div>
-          <div><a href="#" onclick="handleNavRoute(event, '/')" class="text-appleGray hover:text-appleDark transition-colors">Kembali ke Beranda ↑</a></div>
+        <div class="lg:col-span-3">
+          <h4>Kontak</h4>
+          <a href="mailto:foriorid@gmail.com" class="ft-link flex items-center gap-2.5"><i data-lucide="mail" class="w-4 h-4 text-[#9F99C2]"></i> foriorid@gmail.com</a>
+          <a href="https://wa.me/6281542048268" target="_blank" rel="noopener noreferrer" class="ft-link flex items-center gap-2.5"><i data-lucide="phone" class="w-4 h-4 text-[#9F99C2]"></i> 0815 4204 8268</a>
+          <a href="https://forior.id" target="_blank" rel="noopener noreferrer" class="ft-link flex items-center gap-2.5"><i data-lucide="globe" class="w-4 h-4 text-[#9F99C2]"></i> forior.id</a>
         </div>
 
+        <div class="lg:col-span-3">
+          <h4>Mulai Proyek</h4>
+          <a href="https://wa.me/6281542048268?text=Halo%20FORIOR%2C%20saya%20ingin%20konsultasi%20proyek%20foto%2Fvideo." target="_blank" rel="noopener noreferrer" data-html2canvas-ignore="true" class="ft-cta">
+            <span class="w-10 h-10 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0"><i data-lucide="message-circle" class="w-5 h-5"></i></span>
+            <span class="min-w-0 flex-1"><span class="block text-sm font-semibold text-white">Konsultasi Proyek</span><span class="block text-[11px] text-[#B9B4D2]">Diskusikan kebutuhan visual Anda.</span></span>
+            <span class="w-9 h-9 rounded-full bg-gradient-to-br from-violet-500 to-indigo-600 text-white flex items-center justify-center shrink-0"><i data-lucide="arrow-right" class="w-4 h-4"></i></span>
+          </a>
+        </div>
       </div>
 
-      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-appleGray">
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#9F99C2]">
         <p>© 2026 FORIOR Photography. Hak cipta dilindungi.</p>
-        <p class="text-[11px]">Showcase: <span class="font-mono text-appleDark">showcase.forior.id</span></p>
+        <div class="flex items-center gap-4 flex-wrap justify-center">
+          <span>Showcase: <span class="font-mono text-white/90">showcase.forior.id</span></span>
+          <button onclick="handleAdminNavClick()" class="hover:text-white cursor-pointer">Panel Masuk Admin</button>
+          <a href="/" onclick="handleNavRoute(event, '/')" class="hover:text-white">Kembali ke Beranda ↑</a>
+        </div>
       </div>
     </div>
   </footer>
@@ -1381,47 +1418,66 @@
   </div>
 
   <!-- ================= BACKEND / ADMIN DRAWER ================= -->
-  <div id="adminModal" class="fixed inset-0 z-50 invisible opacity-0 transition-all duration-300 ease-out flex justify-end">
-    <div onclick="toggleAdminPanel(false)" class="absolute inset-0 bg-black/40 backdrop-blur-sm transition-opacity"></div>
+  <div id="adminModal" class="fixed inset-0 z-50 invisible opacity-0 transition-all duration-300 ease-out flex items-stretch sm:items-center justify-center sm:p-4 lg:p-6">
+    <div onclick="toggleAdminPanel(false)" class="absolute inset-0 bg-[#0f0b24]/55 backdrop-blur-sm transition-opacity"></div>
 
-    <div class="relative w-full max-w-xl bg-white h-full shadow-2xl overflow-y-auto flex flex-col z-10">
-      <div class="sticky top-0 bg-white/95 backdrop-blur-md border-b border-appleBorder p-4 sm:p-5 flex items-center justify-between gap-3 z-20">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-8 h-8 rounded-xl bg-foriorBrand text-white flex items-center justify-center shadow-xs shrink-0">
-            <i data-lucide="layout-grid" class="w-4 h-4"></i>
-          </div>
+    <div class="adm relative w-full max-w-[1360px] h-full sm:h-[94vh] bg-[#F6F5FB] sm:rounded-[28px] shadow-2xl flex flex-col overflow-hidden z-10">
+      <!-- Header admin -->
+      <div class="shrink-0 bg-white border-b border-appleBorder px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <button type="button" onclick="toggleAdminPanel(false)" title="Kembali ke website" class="w-9 h-9 rounded-xl border border-appleBorder bg-white hover:bg-neutral-50 flex items-center justify-center text-appleDark shrink-0 cursor-pointer">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          </button>
           <div class="min-w-0">
-            <div class="flex items-center gap-1.5 flex-wrap">
-              <h3 class="text-xs sm:text-sm font-semibold text-appleDark truncate">Kelola Portofolio</h3>
-              <span id="drawerCloudBadge" class="text-[9px] sm:text-[10px] px-2 py-0.5 rounded-full font-medium bg-emerald-100 text-emerald-700 shrink-0">Storage Aktif</span>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h3 class="text-base sm:text-lg font-bold tracking-tight text-appleDark truncate">Kelola Portofolio</h3>
+              <span id="drawerCloudBadge" class="text-[10px] sm:text-[11px] px-2.5 py-0.5 rounded-full font-semibold bg-emerald-100 text-emerald-700 shrink-0">Storage Aktif</span>
             </div>
             <p class="text-[11px] text-appleGray truncate" id="activeAdminEmailDisplay">Login sebagai: admin</p>
           </div>
         </div>
-
-        <div class="flex items-center gap-1.5 shrink-0">
-          <button onclick="handleAdminLogout()" title="Logout" class="text-xs font-medium text-rose-600 hover:bg-rose-50 px-2 py-1.5 rounded-lg transition-colors cursor-pointer">
-            Keluar
-          </button>
-          <button onclick="toggleAdminPanel(false)" class="w-7 h-7 rounded-full bg-neutral-100 hover:bg-neutral-200 flex items-center justify-center text-appleGray hover:text-appleDark transition-colors cursor-pointer">
-            <i data-lucide="x" class="w-4 h-4"></i>
+        <div class="flex items-center gap-2 shrink-0">
+          <button onclick="handleAdminLogout()" title="Logout" class="text-xs font-semibold text-rose-600 hover:bg-rose-50 px-3 py-2 rounded-xl transition-colors cursor-pointer">Keluar</button>
+          <button onclick="toggleAdminPanel(false)" class="inline-flex items-center gap-1.5 text-xs font-semibold text-appleDark border border-appleBorder bg-white hover:bg-neutral-50 px-3 py-2 rounded-xl transition-colors cursor-pointer">
+            <span class="hidden sm:inline">Tutup</span><i data-lucide="x" class="w-4 h-4"></i>
           </button>
         </div>
       </div>
 
-      <!-- Drawer Body -->
-      <div class="p-4 sm:p-6 space-y-6 flex-1">
-        <!-- Notifikasi foto kosong yang perlu di-upload ulang (diisi oleh checkBrokenImages) -->
-        <div id="brokenImagesAlert" class="hidden"></div>
-        <div class="bg-neutral-50/90 border border-appleBorder rounded-2xl p-4 sm:p-5 space-y-3.5">
-          <h4 class="text-xs font-semibold text-appleDark uppercase tracking-wider flex items-center gap-2">
-            <i data-lucide="plus-circle" class="w-4 h-4 text-foriorBrand"></i>
-            <span id="formHeaderTitle">Tambah Portofolio Baru</span>
-          </h4>
+      <div class="flex-1 min-h-0 flex">
+        <!-- Sidebar navigasi (desktop) -->
+        <aside class="hidden lg:flex w-60 shrink-0 flex-col gap-1 bg-white border-r border-appleBorder p-4">
+          <button type="button" onclick="admGo('admSecInfo', this)" class="adm-nav is-active"><i data-lucide="file-text" class="w-4 h-4"></i><span>Informasi Umum</span></button>
+          <button type="button" onclick="admGo('admSecLoc', this)" class="adm-nav"><i data-lucide="map-pin" class="w-4 h-4"></i><span>Lokasi & Kategori</span></button>
+          <button type="button" onclick="admGo('admSecMedia', this)" class="adm-nav"><i data-lucide="image" class="w-4 h-4"></i><span>Media (Foto & Video)</span></button>
+          <button type="button" onclick="admGo('admSecList', this)" class="adm-nav"><i data-lucide="layout-grid" class="w-4 h-4"></i><span>Daftar Portofolio</span></button>
+          <div class="mt-auto pt-4 border-t border-appleBorder space-y-1">
+            <button onclick="restoreFromDeviceCache()" class="w-full flex items-center gap-2 text-xs text-emerald-700 hover:bg-emerald-50 font-medium px-3 py-2 rounded-xl transition-colors cursor-pointer">
+              <i data-lucide="cloud-upload" class="w-3.5 h-3.5"></i> Pulihkan dari Perangkat
+            </button>
+            <button onclick="promptResetData()" class="w-full flex items-center gap-2 text-xs text-appleGray hover:text-appleDark hover:bg-neutral-50 px-3 py-2 rounded-xl transition-colors cursor-pointer">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset Data Awal
+            </button>
+          </div>
+        </aside>
 
-          <form id="projectForm" onsubmit="handleSaveProject(event)" class="space-y-3.5">
-            <input type="hidden" id="editProjectId" value="">
+        <!-- Konten -->
+        <div id="adminScroll" class="flex-1 min-w-0 overflow-y-auto">
+          <div class="p-4 sm:p-6 space-y-6">
+            <!-- Notifikasi foto kosong yang perlu di-upload ulang (diisi oleh checkBrokenImages) -->
+            <div id="brokenImagesAlert" class="hidden"></div>
 
+            <form id="projectForm" onsubmit="handleSaveProject(event)">
+              <input type="hidden" id="editProjectId" value="">
+              <div class="flex items-center gap-2 mb-4">
+                <i data-lucide="plus-circle" class="w-5 h-5 text-violet-600"></i>
+                <h4 id="formHeaderTitle" class="text-lg sm:text-xl font-bold tracking-tight text-appleDark">Tambah Portofolio Baru</h4>
+              </div>
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
+                <div class="space-y-5 min-w-0">
+          <section id="admSecInfo" class="adm-card scroll-mt-4">
+            <div class="adm-card-h"><span class="adm-ic"><i data-lucide="file-text" class="w-4 h-4"></i></span><div><h4>Informasi Umum</h4><p>Data dasar portofolio yang tampil di website.</p></div></div>
+            <div class="space-y-4">
             <div>
               <label class="block text-xs font-medium text-appleDark mb-1">Tipe Portofolio</label>
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -1545,6 +1601,11 @@
               </div>
             </div>
 
+            </div>
+          </section>
+          <section id="admSecLoc" class="adm-card scroll-mt-4">
+            <div class="adm-card-h"><span class="adm-ic"><i data-lucide="map-pin" class="w-4 h-4"></i></span><div><h4>Lokasi & Kategori</h4><p>Kategori, kota, dan tautan album/video.</p></div></div>
+            <div class="space-y-4">
             <div>
               <div class="flex items-center justify-between mb-1.5">
                 <label class="block text-xs font-medium text-appleDark">Kategori (Bisa pilih lebih dari satu)</label>
@@ -1579,6 +1640,13 @@
               />
             </div>
 
+            </div>
+          </section>
+                </div>
+                <div class="min-w-0 lg:sticky lg:top-0">
+          <section id="admSecMedia" class="adm-card scroll-mt-4">
+            <div class="adm-card-h"><span class="adm-ic"><i data-lucide="image" class="w-4 h-4"></i></span><div><h4>Media (Foto & Video)</h4><p>Foto cover/thumbnail dan galeri foto.</p></div></div>
+            <div class="space-y-4">
             <div>
               <div class="flex items-center justify-between mb-1.5">
                 <label class="block text-xs font-medium text-appleDark">Foto Cover (Thumbnail Proyek)</label>
@@ -1617,7 +1685,7 @@
                 <span id="coverFileNameDisplay" class="text-[10px] text-neutral-500 truncate max-w-[180px]"></span>
               </div>
 
-              <div id="imagePreviewContainer" class="mt-2.5 h-36 rounded-xl border border-appleBorder bg-neutral-200 overflow-hidden relative hidden">
+              <div id="imagePreviewContainer" class="mt-2.5 h-48 lg:h-56 rounded-xl border border-appleBorder bg-neutral-200 overflow-hidden relative hidden">
                 <img id="imagePreview" src="" alt="Preview" class="w-full h-full object-cover">
                 <button 
                   type="button" 
@@ -1645,9 +1713,16 @@
                 </label>
               </div>
 
-              <div id="formGalleryPreviewContainer" class="mt-2.5 grid grid-cols-4 sm:grid-cols-5 gap-2 max-h-48 overflow-y-auto p-1.5 rounded-xl bg-white border border-appleBorder empty:hidden"></div>
+              <div id="formGalleryPreviewContainer" class="mt-2.5 grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-4 xl:grid-cols-5 gap-2 max-h-72 overflow-y-auto p-1.5 rounded-xl bg-white border border-appleBorder empty:hidden"></div>
             </div>
 
+            </div>
+          </section>
+                </div>
+              </div>
+
+              <!-- Action bar -->
+              <div class="adm-bar sticky bottom-0 z-10 mt-5 -mx-4 sm:-mx-6 px-4 sm:px-6 py-3 bg-white/95 backdrop-blur border-t border-appleBorder space-y-2">
             <div id="uploadProgressBar" class="hidden p-2.5 rounded-xl bg-purple-50 border border-purple-200 text-purple-700 text-xs flex items-center gap-2">
               <svg class="animate-spin w-4 h-4 text-purple-600 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                 <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
@@ -1656,29 +1731,19 @@
               <span id="uploadProgressText">Memproses & mengunggah file...</span>
             </div>
 
-            <div class="flex items-center gap-2 pt-2">
-              <button 
-                type="submit" 
-                id="submitBtn"
-                class="flex-1 inline-flex items-center justify-center gap-2 bg-foriorBrand text-white text-xs font-medium py-2.5 px-4 rounded-xl hover:opacity-90 transition-all shadow-sm cursor-pointer">
-                <i data-lucide="check" class="w-4 h-4"></i>
-                <span id="btnSubmitText">Simpan & Publikasikan</span>
-              </button>
-              
-              <button 
-                type="button" 
-                id="cancelEditBtn" 
-                onclick="resetForm()" 
-                class="hidden text-xs text-appleGray px-3 py-2.5 rounded-xl hover:bg-neutral-200 transition-colors cursor-pointer">
-                Batal Edit
-              </button>
-            </div>
-          </form>
-        </div>
+                <div class="flex items-center justify-end gap-2">
+                  <button type="button" id="cancelEditBtn" onclick="resetForm()" class="hidden whitespace-nowrap text-xs font-semibold text-appleDark border border-appleBorder bg-white px-4 py-2.5 rounded-xl hover:bg-neutral-50 transition-colors cursor-pointer">Batal Edit</button>
+                  <button type="submit" id="submitBtn" class="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-violet-600 to-indigo-700 text-white text-sm font-semibold py-2.5 px-6 rounded-xl hover:opacity-90 transition-all shadow-md shadow-violet-600/25 cursor-pointer w-full sm:w-auto">
+                    <i data-lucide="check" class="w-4 h-4"></i>
+                    <span id="btnSubmitText">Simpan & Publikasikan</span>
+                  </button>
+                </div>
+              </div>
+            </form>
 
-        <div>
-          <div class="flex items-center justify-between mb-3">
-            <h4 class="text-xs font-semibold text-appleDark uppercase tracking-wider">Daftar Portofolio Aktif</h4>
+            <section id="admSecList" class="adm-card scroll-mt-4">
+              <div class="flex items-center justify-between gap-3 flex-wrap mb-4">
+                <div class="adm-card-h !mb-0"><span class="adm-ic"><i data-lucide="layout-grid" class="w-4 h-4"></i></span><div><h4>Daftar Portofolio Aktif</h4><p>Klik edit untuk mengubah, atau hapus portofolio.</p></div></div>
             <div class="flex items-center gap-1 bg-neutral-100 p-0.5 rounded-lg border border-appleBorder flex-wrap">
               <button type="button" onclick="setAdminListFilter('all', this)" class="admin-tab-btn text-[10px] font-medium px-2 py-0.5 rounded-md bg-white shadow-xs text-appleDark">Semua</button>
               <button type="button" onclick="setAdminListFilter('foto', this)" class="admin-tab-btn text-[10px] font-medium px-2 py-0.5 rounded-md text-appleGray hover:text-appleDark">Foto</button>
@@ -1687,19 +1752,15 @@
               <button type="button" onclick="setAdminListFilter('drone', this)" class="admin-tab-btn text-[10px] font-medium px-2 py-0.5 rounded-md text-appleGray hover:text-appleDark">Drone</button>
             </div>
           </div>
+              <div id="adminProjectList" class="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-2.5"></div>
+            </section>
 
-          <div id="adminProjectList" class="space-y-2.5"></div>
+            <div class="lg:hidden flex items-center justify-between text-xs text-appleGray gap-2 pb-2">
+              <button onclick="restoreFromDeviceCache()" class="flex items-center gap-1 text-emerald-600 font-medium cursor-pointer"><i data-lucide="cloud-upload" class="w-3.5 h-3.5"></i> Pulihkan Proyek dari Perangkat</button>
+              <button onclick="promptResetData()" class="underline cursor-pointer shrink-0">Reset Data Awal</button>
+            </div>
+          </div>
         </div>
-      </div>
-
-      <div class="border-t border-appleBorder p-4 bg-neutral-50 flex items-center justify-between text-xs text-appleGray gap-2">
-        <button onclick="restoreFromDeviceCache()" class="flex items-center gap-1 text-emerald-600 hover:text-emerald-700 font-medium transition-colors cursor-pointer">
-          <i data-lucide="cloud-upload" class="w-3.5 h-3.5"></i>
-          Pulihkan Proyek dari Perangkat
-        </button>
-        <button onclick="promptResetData()" class="hover:text-appleDark underline transition-colors cursor-pointer shrink-0">
-          Reset Data Awal
-        </button>
       </div>
     </div>
   </div>
@@ -5654,6 +5715,7 @@
         el.classList.toggle("bg-foriorBrand/10", active);
         el.classList.toggle("text-appleGray", !active);
       });
+      document.querySelectorAll("#topNav .tn").forEach(el => el.classList.toggle("is-active", el.getAttribute("data-route") === (cur === "/p" ? "/foto" : cur)));
     }
 
     window.addEventListener("resize", checkAuthStatus);
@@ -5721,6 +5783,13 @@
             </div>`).join("")}
         </div>`;
       lucide.createIcons();
+    }
+
+    // Sidebar admin: gulir ke bagian & tandai aktif
+    function admGo(id, btn) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      document.querySelectorAll(".adm-nav").forEach(b => b.classList.toggle("is-active", b === btn));
     }
 
     function toggleAdminPanel(show) {
