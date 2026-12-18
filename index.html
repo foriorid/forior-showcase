@@ -407,6 +407,10 @@
     .kp-go { width:36px; height:36px; border-radius:999px; background:#F1ECFF; color:#7C3AED; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; transition:all .2s; }
     .kp-card:hover .kp-go { background:#7C3AED; color:#fff; }
     .kp-wave { position:absolute; left:0; right:0; bottom:-40px; height:220px; background:radial-gradient(60% 100% at 20% 100%, rgba(167,139,250,.18), transparent 70%), radial-gradient(50% 90% at 85% 100%, rgba(139,92,246,.16), transparent 70%); pointer-events:none; z-index:0; }
+    /* Frame tur 360: rasio tetap, muat di layar di bawah header (64px) + bar judul (~60px) + padding. */
+    .v360-box { --v360-ar: 4/5; --v360-arn: 0.8; width: min(100%, calc((100dvh - 64px - 60px - 24px) * var(--v360-arn))); }
+    .v360-frame { aspect-ratio: var(--v360-ar); width: 100%; }
+    @media (min-width: 640px) { .v360-box { --v360-ar: 16/9; --v360-arn: 1.7778; width: min(100%, 1280px, calc((100dvh - 64px - 64px - 48px) * var(--v360-arn))); } }
   </style>
 </head>
 
@@ -1051,17 +1055,19 @@
     <div id="v360Grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"></div>
   </section>
 
-  <div id="v360Modal" class="fixed inset-x-0 bottom-0 top-16 z-[45] hidden flex-col gap-2 sm:gap-3 bg-[#F5F5F7] p-2 sm:p-4" data-html2canvas-ignore="true">
-    <div class="flex items-center justify-between gap-3 px-1">
-      <div class="min-w-0">
-        <div class="text-[10px] sm:text-[11px] font-bold tracking-[0.14em] uppercase text-violet-600">Virtual 360</div>
-        <div id="v360Title" class="text-sm sm:text-base font-semibold text-appleDark truncate"></div>
+  <div id="v360Modal" class="fixed inset-x-0 bottom-0 top-16 z-[45] hidden items-center justify-center bg-[#F5F5F7] p-3 sm:p-6" data-html2canvas-ignore="true">
+    <div class="v360-box flex flex-col gap-2 sm:gap-3">
+      <div class="flex items-center justify-between gap-3 px-1">
+        <div class="min-w-0">
+          <div class="text-[10px] sm:text-[11px] font-bold tracking-[0.14em] uppercase text-violet-600">Virtual 360</div>
+          <div id="v360Title" class="text-sm sm:text-base font-semibold text-appleDark truncate"></div>
+        </div>
+        <button type="button" onclick="closeV360()" class="shrink-0 inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full bg-white border border-appleBorder hover:bg-gray-50 text-appleDark text-sm font-medium cursor-pointer" aria-label="Tutup"><i data-lucide="x" class="w-4 h-4"></i><span class="hidden sm:inline">Tutup</span></button>
       </div>
-      <button type="button" onclick="closeV360()" class="shrink-0 inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full bg-white border border-appleBorder hover:bg-gray-50 text-appleDark text-sm font-medium cursor-pointer" aria-label="Tutup"><i data-lucide="x" class="w-4 h-4"></i><span class="hidden sm:inline">Tutup</span></button>
-    </div>
-    <div class="relative flex-1 min-h-0 rounded-xl sm:rounded-2xl overflow-hidden bg-black ring-1 ring-black/10 shadow-lg">
-      <div id="v360Stage" class="absolute inset-0"></div>
-      <div id="v360Thumbs" class="absolute bottom-0 inset-x-0 z-10 flex gap-2 overflow-x-auto no-scrollbar p-3 sm:p-4 bg-gradient-to-t from-black/70 to-transparent"></div>
+      <div class="v360-frame relative rounded-xl sm:rounded-2xl overflow-hidden bg-black ring-1 ring-black/10 shadow-lg">
+        <div id="v360Stage" class="absolute inset-0"></div>
+        <div id="v360Thumbs" class="absolute bottom-0 inset-x-0 z-10 flex gap-2 overflow-x-auto no-scrollbar p-3 sm:p-4 bg-gradient-to-t from-black/70 to-transparent"></div>
+      </div>
     </div>
   </div>
 
@@ -2273,6 +2279,8 @@
     }
 
     function applyRoute(route) {
+      // Pindah halaman (menu, logo, back) selalu menutup viewer 360.
+      if (!document.getElementById("v360Modal").classList.contains("hidden")) closeV360();
       let r = route.toLowerCase();
       if (r === "/reels") r = "/sosmed";
       // Alamat lama /p/<slug> -> /foto/<slug> (server juga me-redirect 301).
