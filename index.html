@@ -291,6 +291,8 @@
     .mv-hcard .pl { position: absolute; right: 10px; bottom: 10px; width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.92); color: #111; display: flex; align-items: center; justify-content: center; }
     .mv-hcard .pl svg { width: 14px; height: 14px; margin-left: 2px; fill: currentColor; }
     .mv-hcard p { font-size: 14px; font-weight: 700; margin-top: 9px; } .mv-hcard small { font-size: 12px; color: #86868b; }
+    .mv-pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 22px 18px; margin-top: 4px; }
+    .mv-pcard .th { aspect-ratio: 16 / 10; } .mv-pcard .mv-dur { top: auto; bottom: 10px; left: 10px; right: auto; }
     /* Sosmed: player vertikal + info */
     .ms { display: grid; gap: 22px; }
     .ms-stage { position: relative; width: min(100%, calc(76svh * 9 / 16)); aspect-ratio: 9 / 16; margin: 0 auto; border-radius: 24px; overflow: hidden; background: #000; }
@@ -594,9 +596,9 @@
   <!-- ================= HALAMAN PROYEK FOTO (/foto/<slug>) ================= -->
   <section id="section-project" class="hidden max-w-7xl mx-auto px-4 sm:px-8 pt-24 md:pt-28 pb-28 md:pb-36">
     <div class="flex items-center justify-between gap-3 pb-6 mb-6 border-b border-appleBorder">
-      <a href="/foto" onclick="handleNavRoute(event, '/foto')" class="inline-flex items-center gap-2 text-xs font-semibold text-appleGray hover:text-appleDark bg-white border border-appleBorder px-4 py-2 rounded-full shadow-2xs transition-all active:scale-95">
+      <a id="projectBackLink" href="/foto" onclick="handleNavRoute(event, this.getAttribute('href'))" class="inline-flex items-center gap-2 text-xs font-semibold text-appleGray hover:text-appleDark bg-white border border-appleBorder px-4 py-2 rounded-full shadow-2xs transition-all active:scale-95">
         <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
-        <span>Semua Foto</span>
+        <span id="projectBackLabel">Semua Foto</span>
       </a>
       <button type="button" onclick="shareCurrentPage()" class="inline-flex items-center gap-1.5 text-xs font-medium text-appleDark bg-white border border-appleBorder px-4 py-2 rounded-full shadow-2xs hover:bg-neutral-50 active:scale-95 transition-all cursor-pointer">
         <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
@@ -2008,7 +2010,7 @@
       window.addEventListener("popstate", () => {
         const path = parsePath();
         // Tombol back saat lightbox terbuka di halaman proyek: cukup tutup lightbox.
-        if (path === currentRoute && path.startsWith("/foto/") && lastRenderedRoute === path) {
+        if (path === currentRoute && (path.startsWith("/foto/") || path.startsWith("/drone/")) && lastRenderedRoute === path) {
           projectPushedState = false;
           hideLightboxModal();
           hidePhotoViewer();
@@ -2113,10 +2115,10 @@
       setMetaContent("name", "twitter:description", DEFAULT_META.twDesc);
       setMetaContent("name", "twitter:image", DEFAULT_META.twImage);
     }
-    function applyProjectMeta(project, slug) {
+    function applyProjectMeta(project, slug, path) {
       const loc = project.location || "Indonesia";
       const cats = (typeof getProjectCategories === "function" ? getProjectCategories(project) : []).join(", ");
-      const url = "https://showcase.forior.id/foto/" + slug;
+      const url = "https://showcase.forior.id" + (path || "/foto/" + slug);
       const title = project.title + " — " + loc + " | Fotografi Interior & Arsitektur FORIOR";
       const descText = "Dokumentasi fotografi profesional " + project.title + (cats ? " (" + cats + ")" : "") + " di " + loc + " oleh FORIOR — jasa foto properti, interior & arsitektur.";
       document.title = title;
@@ -2230,8 +2232,10 @@
 
       // Reset jarak-atas subhalaman; hanya section yang aktif di sub-rute yang menerimanya.
       [secFoto, secVideo, secReels, secDrone].forEach(s => s && s.classList.remove("is-subpage-first"));
-      document.getElementById("section-project").classList.toggle("hidden", !r.startsWith("/foto/"));
-      const isMediaRoute = r.startsWith("/video/") || r.startsWith("/sosmed/");
+      const droneItem = r.startsWith("/drone/") ? projects.find(p => detailKind(p) === "drone" && detailSlug(p) === r.slice(7)) : null;
+      const dronePhoto = !!droneItem && !isDroneVideo(droneItem);
+      document.getElementById("section-project").classList.toggle("hidden", !(r.startsWith("/foto/") || dronePhoto));
+      const isMediaRoute = r.startsWith("/video/") || r.startsWith("/sosmed/") || ((r === "/drone" || r.startsWith("/drone/")) && !dronePhoto);
       document.getElementById("section-media").classList.toggle("hidden", !isMediaRoute);
       if (!isMediaRoute) stopMediaPage();
 
@@ -2284,7 +2288,22 @@
         secReels.classList.add("hidden");
         secDrone.classList.add("hidden");
 
-        if (r.startsWith("/foto/")) {
+        const back = document.getElementById("projectBackLink");
+        back.setAttribute("href", dronePhoto ? "/drone" : "/foto");
+        document.getElementById("projectBackLabel").textContent = dronePhoto ? "Semua Drone" : "Semua Foto";
+
+        if (dronePhoto) {
+          renderProjectPage(droneItem);
+          applyProjectMeta(droneItem, r.slice(7), r);
+          document.title = droneItem.title + " — " + (droneItem.location || "Indonesia") + " | Foto Drone & Aerial FORIOR";
+
+        } else if (r === "/drone" || r.startsWith("/drone/")) {
+          const v = r === "/drone" ? projects.find(isDroneVideo) : droneItem;
+          renderMediaPage(isDataLoaded && r === "/drone" && !v ? { id: "drone-index", type: "drone-index" } : v, "drone");
+          if (r !== "/drone" && v) applyMediaMeta(v, r);
+          else document.title = "Portofolio Aerial & Drone Masterplan — FORIOR";
+
+        } else if (r.startsWith("/foto/")) {
           // Halaman proyek foto: grid/masonry semua foto, klik foto -> lightbox.
           const slug = r.slice(6);
           const proj = projects.find(p => isFotoProject(p) && slugifyTitle(p.title) === slug);
@@ -2337,19 +2356,6 @@
           if (igTabs) igTabs.classList.remove("hidden");
           setInstagramTab(activeInstagramTab);
 
-        } else if (r === "/drone") {
-          document.title = "Portofolio Aerial & Drone Masterplan — FORIOR";
-          badge.textContent = "Katalog Khusus Drone Aerial";
-          title.textContent = "Aerial & Masterplan Perspective";
-          desc.textContent = "Dokumentasi udara fasad bangunan, keindahan bentang lanskap kawasan, dan tata ruang megah dari sudut pandang luas.";
-          
-          secDrone.classList.remove("hidden");
-          secDrone.classList.add("is-subpage-first");
-          showLihatSemua(btnLihatSemuaDrone, false);
-          if (droneTrack) {
-            droneTrack.className = "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 py-2 px-1";
-          }
-          renderDroneSection();
         }
       }
       lastRenderedRoute = r;
@@ -3859,6 +3865,7 @@
     function handleDroneClick(id) {
       const item = projects.find(p => p.id === id);
       if (!item) return;
+      return openMediaDetail(id);
 
       if (item.link && (item.link.includes("youtube") || item.link.includes("youtu.be") || item.link.endsWith(".mp4"))) {
         openVideoModal(id);
@@ -4075,10 +4082,11 @@
       const cat = cats.find(c => CTA_HERO.includes(c)) || cats.find(c => CTA_LABEL[c]) || "";
       const label = CTA_LABEL[cat] || "properti";
       const hero = CTA_HERO.includes(cat);
-      const url = "https://showcase.forior.id/foto/" + slugifyTitle(project.title);
+      const url = "https://showcase.forior.id" + (project.type === "drone" ? detailPath(project) : "/foto/" + slugifyTitle(project.title));
+      const foto = project.type === "drone" ? "foto drone" : "foto";
       const msg = hero
-        ? `Halo FORIOR, saya lihat portofolio ${project.title} di ${url}. Saya ingin booking foto untuk ${label} saya. Bisa info jadwal & harganya?`
-        : `Halo FORIOR, saya lihat portofolio ${project.title} di ${url}. Saya ingin booking foto untuk proyek ${label}. Bisa info jadwal & harganya?`;
+        ? `Halo FORIOR, saya lihat portofolio ${project.title} di ${url}. Saya ingin booking ${foto} untuk ${label} saya. Bisa info jadwal & harganya?`
+        : `Halo FORIOR, saya lihat portofolio ${project.title} di ${url}. Saya ingin booking ${foto} untuk proyek ${label}. Bisa info jadwal & harganya?`;
       return { hero, label, link: `https://wa.me/${CTA_WA}?text=${encodeURIComponent(msg)}` };
     }
     function renderProjectCta(project) {
@@ -4089,7 +4097,7 @@
       const btn = text => `<a class="pc-btn" href="${link}" target="_blank" rel="noopener noreferrer">${CTA_WA_SVG}<span>${text}</span><i data-lucide="arrow-right" class="ar"></i></a>`;
       el.innerHTML = hero
         ? `<section class="pc pc-hero" aria-label="Booking foto">
-            <div class="pc-eyebrow">Property Photography</div>
+            <div class="pc-eyebrow">${project.type === "drone" ? "Drone &amp; Aerial Photography" : "Property Photography"}</div>
             <h2>Punya ${cap} yang Ingin Tampil Seperti <em>Hotel Bintang 5?</em></h2>
             <p class="pc-sub">Foto interior &amp; arsitektur profesional untuk listing Airbnb, Booking.com, atau promosi ${label} Anda.</p>
             <div class="pc-act">${feats([["camera", "Foto Estetik<br>&amp; Realistis"], ["trending-up", "Tingkatkan<br>Daya Tarik"], ["calendar-check", "Siap untuk<br>Listing"]])}
@@ -4097,7 +4105,7 @@
             <p class="pc-note">Balasan cepat · 0815 4204 8268</p></div>
           </section>`
         : `<section class="pc pc-min" aria-label="Booking foto">
-            <div class="pc-eyebrow">Interior &amp; Architecture Photography</div>
+            <div class="pc-eyebrow">${project.type === "drone" ? "Drone &amp; Aerial Photography" : "Interior &amp; Architecture Photography"}</div>
             <h2>Dokumentasikan Proyek ${cap} Anda</h2>
             <p class="pc-sub">Untuk pemilik, kontraktor, dan interior designer: foto profesional yang rapi untuk portofolio, presentasi klien, dan promosi.</p>
             <div class="pc-act">${btn("Chat FORIOR di WhatsApp")}
@@ -4107,7 +4115,8 @@
     }
 
     // ===== Halaman detail Video (/video/<slug>) & konten Sosmed (/sosmed/<slug>) =====
-    function detailKind(p) { return !p ? null : p.type === "video" ? "video" : p.type === "reels" ? "sosmed" : null; }
+    function detailKind(p) { return !p ? null : p.type === "video" ? "video" : p.type === "reels" ? "sosmed" : p.type === "drone" ? "drone" : null; }
+    const isDroneVideo = p => p.type === "drone" && /youtu\.?be|\.(mp4|webm|mov)(\?|$)/i.test(p.link || "");
     // Judul kembar (mis. dua feed "Intragama Villa") diberi akhiran 4 karakter id. Harus sama dengan api/p.js & api/sitemap.js.
     function detailSlug(p) {
       const k = detailKind(p), s = slugifyTitle(p.title);
@@ -4132,15 +4141,15 @@
     }
     function mediaServices(p) {
       const list = String(p.services || "").split(",").map(s => s.trim()).filter(Boolean);
-      return list.length ? list : [p.type === "video" ? "Video Production" : "Social Media Content"];
+      return list.length ? list : [p.type === "video" ? "Video Production" : p.type === "drone" ? "Drone Aerial" : "Social Media Content"];
     }
     function serviceIcon(s) {
-      return /sosmed|social|reel|konten|content|tiktok|instagram/i.test(s) ? "smartphone"
-        : /foto|photo/i.test(s) ? "camera" : /drone|aerial/i.test(s) ? "send" : "clapperboard";
+      return /drone|aerial/i.test(s) ? "plane" : /sosmed|social|reel|konten|content|tiktok|instagram/i.test(s) ? "smartphone"
+        : /foto|photo/i.test(s) ? "camera" : "clapperboard";
     }
     function mediaWaLink(p) {
       const url = "https://showcase.forior.id" + detailPath(p);
-      const what = p.type === "video" ? "video" : "konten sosial media";
+      const what = p.type === "video" ? "video" : p.type === "drone" ? "foto/video drone" : "konten sosial media";
       const msg = `Halo FORIOR, saya lihat portofolio ${what} ${p.title} di ${url}. Saya ingin booking ${what} untuk properti saya. Bisa info jadwal & harganya?`;
       return "https://wa.me/" + CTA_WA + "?text=" + encodeURIComponent(msg);
     }
@@ -4205,7 +4214,7 @@
     }
     function mediaButtons(p, secondary) {
       return `<div class="mv-btns">
-        <a class="mv-b1" href="${mediaWaLink(p)}" target="_blank" rel="noopener noreferrer">${CTA_WA_SVG}<span>${p.type === "video" ? "Booking Video Sekarang" : "Booking Konten Sekarang"}</span>${ico("arrow-right")}</a>
+        <a class="mv-b1" href="${mediaWaLink(p)}" target="_blank" rel="noopener noreferrer">${CTA_WA_SVG}<span>${p.type === "video" ? "Booking Video Sekarang" : p.type === "drone" ? "Booking Drone Sekarang" : "Booking Konten Sekarang"}</span>${ico("arrow-right")}</a>
         ${secondary}</div>`;
     }
 
@@ -4221,7 +4230,7 @@
       // Data diperbarui saat video sedang diputar: jangan render ulang (video akan berhenti).
       if (el.dataset.id === p.id && el.querySelector(".mv-embed")) return;
       el.dataset.id = p.id;
-      el.innerHTML = p.type === "video" ? videoPageHtml(p) : sosmedPageHtml(p);
+      el.innerHTML = kind === "drone" ? dronePageHtml(p.type === "drone" ? p : null) : p.type === "video" ? videoPageHtml(p) : sosmedPageHtml(p);
       if (window.lucide) lucide.createIcons();
       fillMediaDurations(el, p);
       const car = el.querySelector(".ms-car");
@@ -4235,23 +4244,8 @@
       const brandReels = projects.filter(o => isVerticalSosmed(o) && sameBrand(o, p));
       const others = projects.filter(o => o.type === "video" && o.id !== p.id)
         .sort((a, b) => sameBrand(b, p) - sameBrand(a, p)).slice(0, 3);
-      const lead = p.caption ? p.caption.trim().split(/(?<=[.!?])\s/)[0].slice(0, 160) : "";
       const link = mediaLinkLabel(p.link);
-      return `
-      <section class="mv-hero">
-        <div class="mv-top"><div class="mv-stage" data-media-id="${p.id}">
-          <img src="${optImg(p.image, 1600)}" srcset="${optSrcset(p.image)}" sizes="(min-width:1280px) 1216px, 100vw" alt="${escHtml(p.title)}" fetchpriority="high" onerror="imgFallback(this, '')">
-          <div class="mv-shade"></div>
-          <button type="button" class="mv-play" onclick="playMedia(this)" aria-label="Putar video ${escHtml(p.title)}">${MV_PLAY_SVG}</button>
-        </div>
-          <div class="mv-copy">
-            <div class="mv-eyebrow">Cinematic Video</div>
-            <h1 class="mv-title">${escHtml(p.title)}</h1>
-            <p class="mv-lead${lead ? "" : " mv-lead-loc"}">${lead ? escHtml(lead) : ico("map-pin") + "<span>" + escHtml(p.location || "Indonesia") + "</span>"}</p>
-          </div>
-        </div>
-        <div class="mv-bar">${mediaFacts(p, true)}</div>
-      </section>
+      return `${mediaHeroHtml(p, "Cinematic Video")}
       <section class="mv-about">
         <div><h2>Tentang Project</h2><p>${escHtml(p.caption || `Video sinematik ${p.title}${p.location ? " di " + p.location : ""} oleh FORIOR.`)}</p></div>
         <div><div class="mv-k">Layanan</div><div class="mv-chips">${mediaServices(p).map(s => `<span class="mv-chip">${ico(serviceIcon(s))}${escHtml(s)}</span>`).join("")}</div></div>
@@ -4265,6 +4259,54 @@
       ${others.length ? `<section class="mv-sec">
         <div class="mv-sec-h"><h2>Video Lainnya</h2><a href="/video" onclick="handleNavRoute(event, '/video')">Lihat semua ›</a></div>
         <div class="mv-row h3" style="margin-top:12px">${others.map(hCard).join("")}</div></section>` : ""}`;
+    }
+
+    function mediaHeroHtml(p, eyebrow) {
+      const lead = p.caption ? p.caption.trim().split(/(?<=[.!?])\s/)[0].slice(0, 160) : "";
+      return `
+      <section class="mv-hero">
+        <div class="mv-top"><div class="mv-stage" data-media-id="${p.id}">
+          <img src="${optImg(p.image, 1600)}" srcset="${optSrcset(p.image)}" sizes="(min-width:1280px) 1216px, 100vw" alt="${escHtml(p.title)}" fetchpriority="high" onerror="imgFallback(this, '')">
+          <div class="mv-shade"></div>
+          <button type="button" class="mv-play" onclick="playMedia(this)" aria-label="Putar video ${escHtml(p.title)}">${MV_PLAY_SVG}</button>
+        </div>
+          <div class="mv-copy">
+            <div class="mv-eyebrow">${eyebrow}</div>
+            <h1 class="mv-title">${escHtml(p.title)}</h1>
+            <p class="mv-lead${lead ? "" : " mv-lead-loc"}">${lead ? escHtml(lead) : ico("map-pin") + "<span>" + escHtml(p.location || "Indonesia") + "</span>"}</p>
+          </div>
+        </div>
+        <div class="mv-bar">${mediaFacts(p, true)}</div>
+      </section>`;
+    }
+
+    // /drone & /drone/<video>: video drone di atas, lalu project foto drone di bawahnya.
+    function dronePageHtml(v) {
+      const vids = projects.filter(isDroneVideo);
+      const photos = projects.filter(o => o.type === "drone" && !isDroneVideo(o));
+      const otherVids = vids.filter(o => !v || o.id !== v.id);
+      const link = v && mediaLinkLabel(v.link);
+      const pCard = o => {
+        const n = 1 + (Array.isArray(o.gallery) ? o.gallery.length : 0);
+        return `<a class="mv-hcard mv-pcard" href="${detailPath(o)}" onclick="handleNavRoute(event, '${detailPath(o)}')">
+          <div class="th"><img src="${optImg(o.image, 828)}" alt="${escHtml(o.title)}" loading="lazy" decoding="async" onerror="imgFallback(this, '')"><b class="mv-dur">${ico("layers", "inline w-3 h-3 -mt-0.5")} ${n} Foto</b></div>
+          <p>${escHtml(o.title)}</p><small>${escHtml([o.location, getProjectCategories(o)[0]].filter(Boolean).join(" · "))}</small></a>`;
+      };
+      return `
+      <p class="mv-sub" style="display:flex;align-items:center;gap:6px;margin-bottom:12px">${ico("plane", "w-4 h-4")}<span>Portofolio Drone & Aerial · ${vids.length} video · ${photos.length} project foto</span></p>
+      ${v ? mediaHeroHtml(v, "Aerial Video") + `
+      <section class="mv-about">
+        <div><h2>Tentang Project</h2><p>${escHtml(v.caption || `Video udara ${v.title}${v.location ? " di " + v.location : ""} oleh FORIOR.`)}</p></div>
+        <div><div class="mv-k">Layanan</div><div class="mv-chips">${mediaServices(v).map(s => `<span class="mv-chip">${ico(serviceIcon(s))}${escHtml(s)}</span>`).join("")}</div></div>
+        <div>${mediaButtons(v, link ? `<a class="mv-b2" href="${escHtml(v.link)}" target="_blank" rel="noopener noreferrer">${ico("play")}<span>${link}</span></a>` : "")}</div>
+      </section>` : ""}
+      ${otherVids.length ? `<section class="mv-sec">
+        <div class="mv-sec-h"><h2>${v ? "Video Drone Lainnya" : "Video Drone"}</h2></div>
+        <div class="mv-row h3" style="margin-top:12px">${otherVids.map(hCard).join("")}</div></section>` : ""}
+      ${photos.length ? `<section class="mv-sec">
+        <div class="mv-sec-h"><h2>Project Foto Drone</h2></div>
+        <p class="mv-sub">Foto udara fasad, kawasan, dan masterplan. Klik untuk melihat semua fotonya.</p>
+        <div class="mv-pgrid">${photos.map(pCard).join("")}</div></section>` : ""}`;
     }
 
     function sosmedPageHtml(p) {
@@ -4320,7 +4362,7 @@
     function applyMediaMeta(p, path) {
       const loc = p.location || "Indonesia";
       const url = "https://showcase.forior.id" + path;
-      const what = p.type === "video" ? "Video Sinematik" : "Konten Sosial Media";
+      const what = p.type === "video" ? "Video Sinematik" : p.type === "drone" ? "Video Drone" : "Konten Sosial Media";
       const title = p.title + " — " + loc + " | " + what + " FORIOR";
       const descText = p.caption ? p.caption.trim().replace(/\s+/g, " ").slice(0, 180)
         : what + " " + p.title + " di " + loc + " oleh FORIOR — video & konten properti, interior & arsitektur.";
@@ -5569,7 +5611,7 @@
     function updateBottomNavActive() {
       const items = document.querySelectorAll("#bottomNav .bottomnav-item");
       if (!items.length) return;
-      const sub = /^\/(foto|video|sosmed)\//.exec(currentRoute || "");
+      const sub = /^\/(foto|video|sosmed|drone)\//.exec(currentRoute || "");
       const cur = (!currentRoute || currentRoute === "/index.html") ? "/" : sub ? "/" + sub[1] : currentRoute;
       items.forEach(el => {
         const active = el.getAttribute("data-route") === cur;

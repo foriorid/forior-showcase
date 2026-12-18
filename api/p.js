@@ -1,4 +1,4 @@
-// Halaman /foto/<slug>, /video/<slug> & /sosmed/<slug> untuk crawler (WhatsApp, Discord, Google): index.html yang sama,
+// Halaman /foto/<slug>, /video/<slug>, /sosmed/<slug> & /drone/<slug> untuk crawler (WhatsApp, Discord, Google): index.html yang sama,
 // tapi judul, deskripsi & foto preview (Open Graph) diisi sesuai proyek di server.
 const fs = require("fs");
 const path = require("path");
@@ -13,7 +13,7 @@ function slugifyTitle(s) {
     .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80);
 }
 // Harus identik dengan detailKind()/detailSlug() di index.html: judul kembar diberi akhiran 4 karakter id.
-function detailKind(p) { return !p ? null : p.type === "video" ? "video" : p.type === "reels" ? "sosmed" : null; }
+function detailKind(p) { return !p ? null : p.type === "video" ? "video" : p.type === "reels" ? "sosmed" : p.type === "drone" ? "drone" : null; }
 function detailSlug(p, list) {
   const k = detailKind(p), s = slugifyTitle(p.title);
   const dup = list.some(o => o.id !== p.id && detailKind(o) === k && slugifyTitle(o.title) === s);
@@ -34,7 +34,7 @@ function render(html, p, slug, kind) {
   const count = 1 + (Array.isArray(p.gallery) ? p.gallery.length : 0);
   const url = SITE + "/" + kind + "/" + slug;
   const cap = p.caption && p.caption.trim() ? p.caption.trim().replace(/\s+/g, " ").slice(0, 180) : "";
-  const what = kind === "video" ? "Video sinematik" : "Konten sosial media";
+  const what = kind === "video" ? "Video sinematik" : kind === "drone" ? (/youtu|\.mp4/i.test(p.link || "") ? "Video drone" : "Foto drone") : "Konten sosial media";
   const title = p.title + " — " + loc + " | " + (kind === "foto" ? "" : what + " ") + "FORIOR";
   const desc = kind === "foto"
     ? (cap ? cap + " · " : "") + count + " foto " + (cats ? cats + " " : "") + "di " + loc + " oleh FORIOR — fotografi properti, interior & arsitektur."
@@ -63,7 +63,7 @@ function render(html, p, slug, kind) {
 module.exports = async function handler(req, res) {
   if (!TEMPLATE) TEMPLATE = fs.readFileSync(path.join(process.cwd(), "index.html"), "utf8");
   const slug = slugifyTitle(String(req.query.slug || ""));
-  const kind = req.query.kind === "video" || req.query.kind === "sosmed" ? req.query.kind : "foto";
+  const kind = ["video", "sosmed", "drone"].includes(req.query.kind) ? req.query.kind : "foto";
   let html = TEMPLATE;
   try {
     // Daftar ringan yang sudah di-cache CDN (lebih cepat daripada membaca Firestore langsung).

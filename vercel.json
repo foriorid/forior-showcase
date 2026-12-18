@@ -52,6 +52,10 @@
       "destination": "/api/p?kind=sosmed&slug=:slug"
     },
     {
+      "source": "/drone/:slug",
+      "destination": "/api/p?kind=drone&slug=:slug"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
