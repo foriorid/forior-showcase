@@ -44,7 +44,8 @@ module.exports = async function handler(req, res) {
     { loc: BASE + "/foto", pr: "0.9" },
     { loc: BASE + "/video", pr: "0.8" },
     { loc: BASE + "/sosmed", pr: "0.8" },
-    { loc: BASE + "/drone", pr: "0.8" }
+    { loc: BASE + "/drone", pr: "0.8" },
+    { loc: BASE + "/virtual-360", pr: "0.7" }
   ];
 
   try {
