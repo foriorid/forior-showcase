@@ -361,87 +361,87 @@
     .adm-nav:hover { background:#F6F5FB; }
     .adm-nav.is-active { background:#EFE9FF; color:#6D28D9; font-weight:600; }
     /* ===== Dashboard admin (daftar tabel) ===== */
-    .ad-side { background:linear-gradient(180deg,#1E1450 0%,#2A1B6E 60%,#3B238F 100%); color:#D9D3F5; border:0; }
-    .ad-side .adm-nav { color:#D9D3F5; }
-    .ad-side .adm-nav:hover { background:rgba(255,255,255,.08); }
-    .ad-side .adm-nav.is-active { background:#7C3AED; color:#fff; box-shadow:0 8px 18px -8px rgba(124,58,237,.9); }
-    .ad-side .ad-sub { color:#BDB4E6; }
-    .ad-side .ad-sub:hover { background:rgba(255,255,255,.08); color:#fff; }
-    .ad-mtabs { display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; }
-    .ad-mtabs::-webkit-scrollbar { display:none; }
-    @media (min-width:1024px){ .ad-mtabs { display:none; } }
-    .ad-stats.hidden, .ad-bulk.hidden, .ad-dirty.hidden, .ad-mtabs.hidden { display:none; }
-    @media (max-width:639px){ .ad-stats { display:flex; overflow-x:auto; scrollbar-width:none; margin:0 -16px; padding:0 16px; } .ad-stats::-webkit-scrollbar { display:none; } .ad-stat { flex:0 0 auto; padding:10px 14px; gap:10px; } .ad-stat .ic { width:34px; height:34px; border-radius:11px; } .ad-stat b { font-size:18px; } }
-    .ad-mtabs button { flex-shrink:0; display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; padding:8px 12px; border-radius:999px; background:#fff; border:1px solid #E9E7F2; color:#3A3A3F; }
-    .ad-mtabs button.is-active { background:#7C3AED; border-color:#7C3AED; color:#fff; }
-    .ad-btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; font-size:14px; font-weight:600; padding:10px 18px; border-radius:14px; color:#fff; background:linear-gradient(90deg,#7C3AED,#4F46E5); box-shadow:0 8px 18px -8px rgba(124,58,237,.8); cursor:pointer; white-space:nowrap; }
-    .ad-btn:hover { opacity:.92; }
-    .ad-ghost { display:inline-flex; align-items:center; justify-content:center; gap:6px; font-size:12px; font-weight:600; padding:8px 12px; border-radius:12px; border:1px solid #E9E7F2; background:#fff; color:#1D1D1F; cursor:pointer; white-space:nowrap; }
-    .ad-ghost:hover { background:#F6F5FB; }
-    .ad-ghost.danger { color:#E11D48; }
-    .ad-seg { display:inline-flex; padding:3px; gap:2px; border:1px solid #E9E7F2; background:#fff; border-radius:14px; }
-    .ad-seg button { width:38px; height:34px; border-radius:11px; display:inline-flex; align-items:center; justify-content:center; color:#6E6E73; cursor:pointer; }
-    .ad-seg button.is-active { background:#7C3AED; color:#fff; }
-    .ad-stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
-    @media (min-width:640px){ .ad-stats { grid-template-columns:repeat(3,minmax(0,1fr)); } }
-    @media (min-width:1100px){ .ad-stats { grid-template-columns:repeat(5,minmax(0,1fr)); gap:14px; } }
-    .ad-stat { display:flex; align-items:center; gap:12px; background:#fff; border:1px solid #E9E7F2; border-radius:18px; padding:14px 16px; text-align:left; cursor:pointer; transition:border-color .15s, box-shadow .15s; }
-    .ad-stat:hover, .ad-stat.is-active { border-color:#C4B5FD; box-shadow:0 6px 18px -10px rgba(91,33,182,.45); }
-    .ad-stat i, .ad-stat svg { flex-shrink:0; }
-    .ad-stat .ic { width:42px; height:42px; border-radius:13px; display:inline-flex; align-items:center; justify-content:center; }
-    .ad-stat b { display:block; font-size:22px; line-height:1.1; font-weight:700; color:#1D1D1F; }
-    .ad-stat span.l { font-size:12.5px; color:#6E6E73; }
-    .ad-filters { display:grid; grid-template-columns:1fr; gap:8px; }
-    @media (min-width:768px){ .ad-filters { grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr)) auto; } }
-    .ad-in { width:100%; font-size:13px; background:#fff; border:1px solid #E9E7F2; border-radius:12px; padding:9px 12px; color:#1D1D1F; }
-    .ad-in:focus { outline:none; border-color:#8B5CF6; box-shadow:0 0 0 3px rgba(139,92,246,.15); }
-    .ad-table { width:100%; border-collapse:separate; border-spacing:0; font-size:13px; }
-    .ad-table th { text-align:left; font-size:12px; font-weight:600; color:#6E6E73; background:#F6F5FB; padding:10px 12px; white-space:nowrap; }
-    .ad-table th:first-child { border-radius:12px 0 0 12px; } .ad-table th:last-child { border-radius:0 12px 12px 0; text-align:right; }
-    .ad-table td { padding:10px 12px; border-bottom:1px solid #F0EEF6; vertical-align:middle; }
-    .ad-table tr:hover td { background:#FBFAFE; }
-    .ad-table tr.is-sel td { background:#F5F1FF; }
-    .ad-thumb { width:72px; height:50px; border-radius:10px; object-fit:cover; background:#EEE; flex-shrink:0; }
-    .ad-title { font-weight:600; color:#1D1D1F; cursor:pointer; }
-    .ad-title:hover { color:#6D28D9; }
-    .ad-badge { display:inline-flex; align-items:center; font-size:10px; font-weight:700; letter-spacing:.02em; padding:2px 7px; border-radius:6px; text-transform:uppercase; }
-    .ad-tag { display:inline-flex; font-size:10.5px; padding:2px 7px; border-radius:6px; background:#F2F1F6; color:#6E6E73; }
-    .ad-assets { display:flex; gap:12px; color:#3A3A3F; font-weight:500; white-space:nowrap; }
-    .ad-assets span { display:inline-flex; align-items:center; gap:5px; }
-    .ad-st { font-size:11.5px; font-weight:600; }
-    .ad-st.published { color:#059669; } .ad-st.draft { color:#B45309; } .ad-st.archived { color:#6E6E73; }
-    .ad-act { width:34px; height:34px; border-radius:11px; border:1px solid #E9E7F2; background:#fff; display:inline-flex; align-items:center; justify-content:center; color:#1D1D1F; cursor:pointer; }
-    .ad-act:hover { background:#F6F5FB; }
-    .ad-chk { width:16px; height:16px; accent-color:#7C3AED; cursor:pointer; }
-    .ad-mlist { display:grid; grid-template-columns:minmax(0,1fr); gap:10px; }
-    .ad-mrow { display:flex; gap:12px; align-items:flex-start; padding:12px; background:#fff; border:1px solid #E9E7F2; border-radius:16px; }
-    .ad-mrow.is-sel { border-color:#C4B5FD; background:#F8F5FF; }
-    .ad-mrow .ad-thumb { width:56px; height:56px; }
-    .ad-mrow .ad-act { width:30px; height:30px; border-radius:9px; }
-    .ad-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
-    @media (min-width:900px){ .ad-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
-    @media (min-width:1280px){ .ad-grid { grid-template-columns:repeat(4,minmax(0,1fr)); } }
-    .ad-gcard { position:relative; background:#fff; border:1px solid #E9E7F2; border-radius:18px; overflow:hidden; }
-    .ad-gcard.is-sel { border-color:#8B5CF6; box-shadow:0 0 0 2px rgba(139,92,246,.35); }
-    .ad-gcard img { width:100%; aspect-ratio:4/3; object-fit:cover; background:#EEE; cursor:pointer; display:block; }
-    .ad-gcard .ad-chk { position:absolute; top:10px; left:10px; }
-    .ad-pager { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; font-size:13px; color:#6E6E73; }
-    .ad-pg { min-width:34px; height:34px; padding:0 6px; border-radius:10px; display:inline-flex; align-items:center; justify-content:center; font-weight:600; color:#3A3A3F; cursor:pointer; }
-    .ad-pg:hover { background:#F6F5FB; }
-    .ad-pg.is-active { background:#7C3AED; color:#fff; }
-    .ad-pg[disabled] { opacity:.35; cursor:default; }
-    .ad-bulk { display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:10px 12px; border-radius:14px; background:#F1ECFF; border:1px solid #DDD3FE; font-size:13px; color:#4C1D95; }
-    .ad-menu { position:fixed; z-index:80; min-width:170px; background:#fff; border:1px solid #E9E7F2; border-radius:14px; box-shadow:0 18px 40px -12px rgba(20,12,60,.35); padding:6px; }
-    .ad-menu button { width:100%; display:flex; align-items:center; gap:8px; padding:9px 10px; border-radius:10px; font-size:13px; color:#1D1D1F; text-align:left; cursor:pointer; }
-    .ad-menu button:hover { background:#F6F5FB; }
-    .ad-menu button.danger { color:#E11D48; }
-    .ad-dirty { display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:600; padding:3px 9px; border-radius:999px; }
-    .ad-dirty.on { background:#FEF3C7; color:#92400E; } .ad-dirty.ok { background:#D1FAE5; color:#065F46; }
-    .ad-also { display:flex; flex-wrap:wrap; gap:8px; }
-    .ad-also label { display:inline-flex; align-items:center; gap:6px; font-size:12px; padding:7px 11px; border:1px solid #E9E7F2; border-radius:11px; background:#fff; cursor:pointer; }
-    .ad-also label:has(input:checked) { border-color:#8B5CF6; background:#F5F1FF; color:#5B21B6; font-weight:600; }
-    .ad-kv { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 12px; border-radius:12px; border:1px solid #F0EEF6; font-size:13px; cursor:pointer; }
-    .ad-kv:hover { background:#F6F5FB; border-color:#E9E7F2; }
+    .pm-side { background:linear-gradient(180deg,#1E1450 0%,#2A1B6E 60%,#3B238F 100%); color:#D9D3F5; border:0; }
+    .pm-side .adm-nav { color:#D9D3F5; }
+    .pm-side .adm-nav:hover { background:rgba(255,255,255,.08); }
+    .pm-side .adm-nav.is-active { background:#7C3AED; color:#fff; box-shadow:0 8px 18px -8px rgba(124,58,237,.9); }
+    .pm-side .pm-sub { color:#BDB4E6; }
+    .pm-side .pm-sub:hover { background:rgba(255,255,255,.08); color:#fff; }
+    .pm-mtabs { display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; }
+    .pm-mtabs::-webkit-scrollbar { display:none; }
+    @media (min-width:1024px){ .pm-mtabs { display:none; } }
+    .pm-stats.hidden, .pm-bulk.hidden, .pm-dirty.hidden, .pm-mtabs.hidden { display:none; }
+    @media (max-width:639px){ .pm-stats { display:flex; overflow-x:auto; scrollbar-width:none; margin:0 -16px; padding:0 16px; } .pm-stats::-webkit-scrollbar { display:none; } .pm-stat { flex:0 0 auto; padding:10px 14px; gap:10px; } .pm-stat .ic { width:34px; height:34px; border-radius:11px; } .pm-stat b { font-size:18px; } }
+    .pm-mtabs button { flex-shrink:0; display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; padding:8px 12px; border-radius:999px; background:#fff; border:1px solid #E9E7F2; color:#3A3A3F; }
+    .pm-mtabs button.is-active { background:#7C3AED; border-color:#7C3AED; color:#fff; }
+    .pm-btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; font-size:14px; font-weight:600; padding:10px 18px; border-radius:14px; color:#fff; background:linear-gradient(90deg,#7C3AED,#4F46E5); box-shadow:0 8px 18px -8px rgba(124,58,237,.8); cursor:pointer; white-space:nowrap; }
+    .pm-btn:hover { opacity:.92; }
+    .pm-ghost { display:inline-flex; align-items:center; justify-content:center; gap:6px; font-size:12px; font-weight:600; padding:8px 12px; border-radius:12px; border:1px solid #E9E7F2; background:#fff; color:#1D1D1F; cursor:pointer; white-space:nowrap; }
+    .pm-ghost:hover { background:#F6F5FB; }
+    .pm-ghost.danger { color:#E11D48; }
+    .pm-seg { display:inline-flex; padding:3px; gap:2px; border:1px solid #E9E7F2; background:#fff; border-radius:14px; }
+    .pm-seg button { width:38px; height:34px; border-radius:11px; display:inline-flex; align-items:center; justify-content:center; color:#6E6E73; cursor:pointer; }
+    .pm-seg button.is-active { background:#7C3AED; color:#fff; }
+    .pm-stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+    @media (min-width:640px){ .pm-stats { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+    @media (min-width:1100px){ .pm-stats { grid-template-columns:repeat(5,minmax(0,1fr)); gap:14px; } }
+    .pm-stat { display:flex; align-items:center; gap:12px; background:#fff; border:1px solid #E9E7F2; border-radius:18px; padding:14px 16px; text-align:left; cursor:pointer; transition:border-color .15s, box-shadow .15s; }
+    .pm-stat:hover, .pm-stat.is-active { border-color:#C4B5FD; box-shadow:0 6px 18px -10px rgba(91,33,182,.45); }
+    .pm-stat i, .pm-stat svg { flex-shrink:0; }
+    .pm-stat .ic { width:42px; height:42px; border-radius:13px; display:inline-flex; align-items:center; justify-content:center; }
+    .pm-stat b { display:block; font-size:22px; line-height:1.1; font-weight:700; color:#1D1D1F; }
+    .pm-stat span.l { font-size:12.5px; color:#6E6E73; }
+    .pm-filters { display:grid; grid-template-columns:1fr; gap:8px; }
+    @media (min-width:768px){ .pm-filters { grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr)) auto; } }
+    .pm-in { width:100%; font-size:13px; background:#fff; border:1px solid #E9E7F2; border-radius:12px; padding:9px 12px; color:#1D1D1F; }
+    .pm-in:focus { outline:none; border-color:#8B5CF6; box-shadow:0 0 0 3px rgba(139,92,246,.15); }
+    .pm-table { width:100%; border-collapse:separate; border-spacing:0; font-size:13px; }
+    .pm-table th { text-align:left; font-size:12px; font-weight:600; color:#6E6E73; background:#F6F5FB; padding:10px 12px; white-space:nowrap; }
+    .pm-table th:first-child { border-radius:12px 0 0 12px; } .pm-table th:last-child { border-radius:0 12px 12px 0; text-align:right; }
+    .pm-table td { padding:10px 12px; border-bottom:1px solid #F0EEF6; vertical-align:middle; }
+    .pm-table tr:hover td { background:#FBFAFE; }
+    .pm-table tr.is-sel td { background:#F5F1FF; }
+    .pm-thumb { width:72px; height:50px; border-radius:10px; object-fit:cover; background:#EEE; flex-shrink:0; }
+    .pm-title { font-weight:600; color:#1D1D1F; cursor:pointer; }
+    .pm-title:hover { color:#6D28D9; }
+    .pm-badge { display:inline-flex; align-items:center; font-size:10px; font-weight:700; letter-spacing:.02em; padding:2px 7px; border-radius:6px; text-transform:uppercase; }
+    .pm-tag { display:inline-flex; font-size:10.5px; padding:2px 7px; border-radius:6px; background:#F2F1F6; color:#6E6E73; }
+    .pm-assets { display:flex; gap:12px; color:#3A3A3F; font-weight:500; white-space:nowrap; }
+    .pm-assets span { display:inline-flex; align-items:center; gap:5px; }
+    .pm-st { font-size:11.5px; font-weight:600; }
+    .pm-st.published { color:#059669; } .pm-st.draft { color:#B45309; } .pm-st.archived { color:#6E6E73; }
+    .pm-act { width:34px; height:34px; border-radius:11px; border:1px solid #E9E7F2; background:#fff; display:inline-flex; align-items:center; justify-content:center; color:#1D1D1F; cursor:pointer; }
+    .pm-act:hover { background:#F6F5FB; }
+    .pm-chk { width:16px; height:16px; accent-color:#7C3AED; cursor:pointer; }
+    .pm-mlist { display:grid; grid-template-columns:minmax(0,1fr); gap:10px; }
+    .pm-mrow { display:flex; gap:12px; align-items:flex-start; padding:12px; background:#fff; border:1px solid #E9E7F2; border-radius:16px; }
+    .pm-mrow.is-sel { border-color:#C4B5FD; background:#F8F5FF; }
+    .pm-mrow .pm-thumb { width:56px; height:56px; }
+    .pm-mrow .pm-act { width:30px; height:30px; border-radius:9px; }
+    .pm-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    @media (min-width:900px){ .pm-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+    @media (min-width:1280px){ .pm-grid { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+    .pm-gcard { position:relative; background:#fff; border:1px solid #E9E7F2; border-radius:18px; overflow:hidden; }
+    .pm-gcard.is-sel { border-color:#8B5CF6; box-shadow:0 0 0 2px rgba(139,92,246,.35); }
+    .pm-gcard img { width:100%; aspect-ratio:4/3; object-fit:cover; background:#EEE; cursor:pointer; display:block; }
+    .pm-gcard .pm-chk { position:absolute; top:10px; left:10px; }
+    .pm-pager { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; font-size:13px; color:#6E6E73; }
+    .pm-pg { min-width:34px; height:34px; padding:0 6px; border-radius:10px; display:inline-flex; align-items:center; justify-content:center; font-weight:600; color:#3A3A3F; cursor:pointer; }
+    .pm-pg:hover { background:#F6F5FB; }
+    .pm-pg.is-active { background:#7C3AED; color:#fff; }
+    .pm-pg[disabled] { opacity:.35; cursor:default; }
+    .pm-bulk { display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:10px 12px; border-radius:14px; background:#F1ECFF; border:1px solid #DDD3FE; font-size:13px; color:#4C1D95; }
+    .pm-menu { position:fixed; z-index:80; min-width:170px; background:#fff; border:1px solid #E9E7F2; border-radius:14px; box-shadow:0 18px 40px -12px rgba(20,12,60,.35); padding:6px; }
+    .pm-menu button { width:100%; display:flex; align-items:center; gap:8px; padding:9px 10px; border-radius:10px; font-size:13px; color:#1D1D1F; text-align:left; cursor:pointer; }
+    .pm-menu button:hover { background:#F6F5FB; }
+    .pm-menu button.danger { color:#E11D48; }
+    .pm-dirty { display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:600; padding:3px 9px; border-radius:999px; }
+    .pm-dirty.on { background:#FEF3C7; color:#92400E; } .pm-dirty.ok { background:#D1FAE5; color:#065F46; }
+    .pm-also { display:flex; flex-wrap:wrap; gap:8px; }
+    .pm-also label { display:inline-flex; align-items:center; gap:6px; font-size:12px; padding:7px 11px; border:1px solid #E9E7F2; border-radius:11px; background:#fff; cursor:pointer; }
+    .pm-also label:has(input:checked) { border-color:#8B5CF6; background:#F5F1FF; color:#5B21B6; font-weight:600; }
+    .pm-kv { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 12px; border-radius:12px; border:1px solid #F0EEF6; font-size:13px; cursor:pointer; }
+    .pm-kv:hover { background:#F6F5FB; border-color:#E9E7F2; }
     .adm #projectForm input[type=text], .adm #projectForm input[type=url], .adm #projectForm select, .adm #projectForm textarea { font-size:14px; border-radius:12px; }
     /* ===== Header: menu berwarna ===== */
     .tn { --c:#7C3AED; --t:rgba(124,58,237,.09); display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:600; padding:8px 14px; border-radius:999px; color:var(--c); background:var(--t); transition:all .2s; white-space:nowrap; }
@@ -1596,16 +1596,16 @@
 
       <div class="flex-1 min-h-0 flex">
         <!-- Sidebar navigasi (desktop) -->
-        <aside class="ad-side hidden lg:flex w-60 shrink-0 flex-col gap-1 p-4">
+        <aside class="pm-side hidden lg:flex w-60 shrink-0 flex-col gap-1 p-4">
           <button type="button" onclick="admBackToList()" data-view="list" class="adm-nav is-active"><i data-lucide="folder" class="w-4 h-4"></i><span>Kelola Portofolio</span></button>
           <button type="button" onclick="admNewProject()" data-view="form" class="adm-nav"><i data-lucide="plus-circle" class="w-4 h-4"></i><span>Tambah Portofolio</span></button>
           <button type="button" onclick="admOpen('tags')" data-view="tags" class="adm-nav"><i data-lucide="tag" class="w-4 h-4"></i><span>Kategori &amp; Tag</span></button>
           <button type="button" onclick="admOpen('storage')" data-view="storage" class="adm-nav"><i data-lucide="database" class="w-4 h-4"></i><span>Storage</span></button>
           <div class="mt-auto pt-4 border-t border-white/10 space-y-1">
-            <button onclick="restoreFromDeviceCache()" class="ad-sub w-full flex items-center gap-2 text-xs font-medium px-3 py-2 rounded-xl transition-colors cursor-pointer">
+            <button onclick="restoreFromDeviceCache()" class="pm-sub w-full flex items-center gap-2 text-xs font-medium px-3 py-2 rounded-xl transition-colors cursor-pointer">
               <i data-lucide="cloud-upload" class="w-3.5 h-3.5"></i> Pulihkan dari Perangkat
             </button>
-            <button onclick="promptResetData()" class="ad-sub w-full flex items-center gap-2 text-xs px-3 py-2 rounded-xl transition-colors cursor-pointer">
+            <button onclick="promptResetData()" class="pm-sub w-full flex items-center gap-2 text-xs px-3 py-2 rounded-xl transition-colors cursor-pointer">
               <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset Data Awal
             </button>
           </div>
@@ -1618,7 +1618,7 @@
             <div id="brokenImagesAlert" class="hidden"></div>
 
             <!-- Navigasi admin (HP & tablet) -->
-            <div class="ad-mtabs lg:hidden" role="tablist">
+            <div class="pm-mtabs lg:hidden" role="tablist">
               <button type="button" data-view="list" onclick="admBackToList()" class="is-active"><i data-lucide="folder" class="w-3.5 h-3.5"></i>Portofolio</button>
               <button type="button" data-view="form" onclick="admNewProject()"><i data-lucide="plus-circle" class="w-3.5 h-3.5"></i>Tambah</button>
               <button type="button" data-view="tags" onclick="admOpen('tags')"><i data-lucide="tag" class="w-3.5 h-3.5"></i>Kategori &amp; Tag</button>
@@ -1634,7 +1634,7 @@
                   <p class="text-[11px] text-appleGray">Daftar Portofolio /</p>
                   <h4 id="formHeaderTitle" class="text-lg sm:text-xl font-bold tracking-tight text-appleDark truncate">Tambah Portofolio Baru</h4>
                 </div>
-                <span id="formDirty" class="ad-dirty ml-auto hidden" aria-live="polite"></span>
+                <span id="formDirty" class="pm-dirty ml-auto hidden" aria-live="polite"></span>
               </div>
               <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
                 <div class="space-y-5 min-w-0">
@@ -1725,10 +1725,10 @@
 
             <div>
               <span class="block text-xs font-medium text-appleDark mb-1">Tampil juga di section</span>
-              <div class="ad-also" id="alsoInBox">
-                <label data-t="foto"><input type="checkbox" name="alsoIn" value="foto" class="ad-chk"> Foto</label>
-                <label data-t="video"><input type="checkbox" name="alsoIn" value="video" class="ad-chk"> Video</label>
-                <label data-t="drone"><input type="checkbox" name="alsoIn" value="drone" class="ad-chk"> Drone</label>
+              <div class="pm-also" id="alsoInBox">
+                <label data-t="foto"><input type="checkbox" name="alsoIn" value="foto" class="pm-chk"> Foto</label>
+                <label data-t="video"><input type="checkbox" name="alsoIn" value="video" class="pm-chk"> Video</label>
+                <label data-t="drone"><input type="checkbox" name="alsoIn" value="drone" class="pm-chk"> Drone</label>
               </div>
               <p class="text-[10px] text-appleGray mt-1">Proyek tetap satu, tapi muncul di beberapa section. Section Video hanya menampilkan proyek yang punya link video.</p>
             </div>
@@ -1942,51 +1942,51 @@
                 <p id="admListSummary" class="text-xs sm:text-sm text-appleGray mt-0.5"></p>
               </div>
               <div class="flex items-center gap-2">
-                <div class="ad-seg" role="group" aria-label="Tampilan">
+                <div class="pm-seg" role="group" aria-label="Tampilan">
                   <button type="button" data-layout="grid" onclick="admSetLayout('grid')" aria-label="Tampilan grid" title="Grid"><i data-lucide="layout-grid" class="w-4 h-4"></i></button>
                   <button type="button" data-layout="list" onclick="admSetLayout('list')" aria-label="Tampilan list" title="List"><i data-lucide="list" class="w-4 h-4"></i></button>
                 </div>
-                <button type="button" onclick="admNewProject()" class="ad-btn"><i data-lucide="plus" class="w-4 h-4"></i> Tambah Portofolio</button>
+                <button type="button" onclick="admNewProject()" class="pm-btn"><i data-lucide="plus" class="w-4 h-4"></i> Tambah Portofolio</button>
               </div>
             </div>
 
-            <div id="admStats" class="ad-stats"></div>
+            <div id="admStats" class="pm-stats"></div>
 
             <section id="admSecList" class="adm-card space-y-4">
-              <div class="ad-filters">
+              <div class="pm-filters">
                 <div class="relative">
                   <i data-lucide="search" class="w-4 h-4 text-appleGray absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-                  <input type="search" id="adminSearch" oninput="admSet('q', this.value)" placeholder="Cari judul, lokasi, atau tag..." aria-label="Cari portofolio" class="ad-in" style="padding-left:34px" />
+                  <input type="search" id="adminSearch" oninput="admSet('q', this.value)" placeholder="Cari judul, lokasi, atau tag..." aria-label="Cari portofolio" class="pm-in" style="padding-left:34px" />
                 </div>
-                <select id="adFType" class="ad-in" aria-label="Filter tipe" onchange="admSet('type', this.value)">
+                <select id="pmFType" class="pm-in" aria-label="Filter tipe" onchange="admSet('type', this.value)">
                   <option value="all">Semua Tipe</option><option value="foto">Foto</option><option value="video">Video</option><option value="reels">Sosmed</option><option value="drone">Drone</option><option value="v360">Tour 360</option>
                 </select>
-                <select id="adFLoc" class="ad-in" aria-label="Filter lokasi" onchange="admSet('loc', this.value)"></select>
-                <select id="adFSort" class="ad-in" aria-label="Urutkan" onchange="admSet('sort', this.value)">
+                <select id="pmFLoc" class="pm-in" aria-label="Filter lokasi" onchange="admSet('loc', this.value)"></select>
+                <select id="pmFSort" class="pm-in" aria-label="Urutkan" onchange="admSet('sort', this.value)">
                   <option value="new">Terbaru</option><option value="old">Terlama</option><option value="az">Judul A–Z</option>
                 </select>
-                <button type="button" id="adFMoreBtn" onclick="admToggleMore()" class="ad-ghost" aria-expanded="false" title="Filter tambahan"><i data-lucide="sliders-horizontal" class="w-4 h-4"></i><span class="md:hidden">Filter lainnya</span></button>
+                <button type="button" id="pmFMoreBtn" onclick="admToggleMore()" class="pm-ghost" aria-expanded="false" title="Filter tambahan"><i data-lucide="sliders-horizontal" class="w-4 h-4"></i><span class="md:hidden">Filter lainnya</span></button>
               </div>
-              <div id="adFMore" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-2">
-                <select id="adFStatus" class="ad-in" aria-label="Filter status" onchange="admSet('status', this.value)">
+              <div id="pmFMore" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <select id="pmFStatus" class="pm-in" aria-label="Filter status" onchange="admSet('status', this.value)">
                   <option value="all">Semua status</option><option value="published">Published</option><option value="draft">Draft</option><option value="archived">Arsip</option>
                 </select>
-                <select id="adFCat" class="ad-in" aria-label="Filter kategori" onchange="admSet('cat', this.value)"></select>
-                <select id="adFBrand" class="ad-in" aria-label="Filter brand" onchange="admSet('brand', this.value)"></select>
+                <select id="pmFCat" class="pm-in" aria-label="Filter kategori" onchange="admSet('cat', this.value)"></select>
+                <select id="pmFBrand" class="pm-in" aria-label="Filter brand" onchange="admSet('brand', this.value)"></select>
               </div>
-              <div id="adBulk" class="ad-bulk hidden"></div>
+              <div id="pmBulk" class="pm-bulk hidden"></div>
               <div id="adminProjectList"></div>
-              <div id="adPager" class="ad-pager"></div>
+              <div id="pmPager" class="pm-pager"></div>
             </section>
 
             <section id="admViewTags" class="hidden space-y-4">
               <div><h4 class="text-xl sm:text-2xl font-bold tracking-tight text-appleDark">Kategori &amp; Tag</h4><p class="text-xs sm:text-sm text-appleGray mt-0.5">Klik salah satu untuk melihat proyeknya di daftar.</p></div>
-              <div class="grid grid-cols-1 lg:grid-cols-3 gap-4" id="adTagsBody"></div>
+              <div class="grid grid-cols-1 lg:grid-cols-3 gap-4" id="pmTagsBody"></div>
             </section>
 
             <section id="admViewStorage" class="hidden space-y-4">
               <div><h4 class="text-xl sm:text-2xl font-bold tracking-tight text-appleDark">Storage</h4><p class="text-xs sm:text-sm text-appleGray mt-0.5">Ringkasan foto yang dipakai portofolio.</p></div>
-              <div id="adStorageBody" class="space-y-4"></div>
+              <div id="pmStorageBody" class="space-y-4"></div>
             </section>
 
             <div id="admListFoot" class="lg:hidden flex items-center justify-between text-xs text-appleGray gap-2 pb-2">
@@ -1999,7 +1999,7 @@
     </div>
   </div>
 
-  <div id="adMenu" class="ad-menu hidden" role="menu"></div>
+  <div id="pmMenu" class="pm-menu hidden" role="menu"></div>
 
   <!-- Modal Konfirmasi Hapus Proyek -->
   <div id="confirmModal" class="fixed inset-0 z-50 invisible opacity-0 transition-all duration-200 flex items-center justify-center p-4">
@@ -5533,12 +5533,12 @@
 
     function admSet(key, val) {
       adm[key] = val; adm.page = 1;
-      if (key === "type") document.querySelectorAll("#admStats .ad-stat").forEach(b => b.classList.toggle("is-active", b.dataset.t === val));
+      if (key === "type") document.querySelectorAll("#admStats .pm-stat").forEach(b => b.classList.toggle("is-active", b.dataset.t === val));
       renderAdminList();
     }
     function admSetLayout(l) { adm.layout = l; admSavePrefs(); renderAdminList(); }
     function admToggleMore() {
-      const box = document.getElementById("adFMore"), btn = document.getElementById("adFMoreBtn");
+      const box = document.getElementById("pmFMore"), btn = document.getElementById("pmFMoreBtn");
       const open = box.classList.toggle("hidden") === false;
       btn.setAttribute("aria-expanded", String(open));
     }
@@ -5575,14 +5575,14 @@
 
       document.getElementById("admListSummary").textContent =
         `${all.length} proyek · ${cnt("foto")} foto · ${cnt("video")} video · ${cnt("reels")} sosmed · ${cnt("drone")} drone · ${cnt("v360")} tour 360`;
-      const stat = (t, n, label, bg, fg, icon) => `<button type="button" class="ad-stat${adm.type === t ? " is-active" : ""}" data-t="${t}" onclick="admSet('type','${t}'); document.getElementById('adFType').value='${t}'">
+      const stat = (t, n, label, bg, fg, icon) => `<button type="button" class="pm-stat${adm.type === t ? " is-active" : ""}" data-t="${t}" onclick="admSet('type','${t}'); document.getElementById('pmFType').value='${t}'">
           <span class="ic" style="background:${bg};color:${fg}"><i data-lucide="${icon}" class="w-5 h-5"></i></span><span><b>${n}</b><span class="l">${label}</span></span></button>`;
       document.getElementById("admStats").innerHTML = stat("all", all.length, "Total Proyek", "#F5F3FF", "#7C3AED", "folder") +
         ["foto", "video", "drone", "v360"].map(t => stat(t, cnt(t), ADM_TYPES[t][0], ADM_TYPES[t][1], ADM_TYPES[t][2], ADM_TYPES[t][3])).join("");
 
-      admFillSelect("adFLoc", "Semua Lokasi", [...new Set(all.map(regionOf))].sort((a, b) => a.localeCompare(b, "id")), adm.loc);
-      admFillSelect("adFCat", "Semua kategori", [...new Set(all.flatMap(getProjectCategories))].sort(), adm.cat);
-      admFillSelect("adFBrand", "Semua brand", [...new Set(all.map(p => p.brand).filter(Boolean))].sort(), adm.brand);
+      admFillSelect("pmFLoc", "Semua Lokasi", [...new Set(all.map(regionOf))].sort((a, b) => a.localeCompare(b, "id")), adm.loc);
+      admFillSelect("pmFCat", "Semua kategori", [...new Set(all.flatMap(getProjectCategories))].sort(), adm.cat);
+      admFillSelect("pmFBrand", "Semua brand", [...new Set(all.map(p => p.brand).filter(Boolean))].sort(), adm.brand);
       document.querySelectorAll("[data-layout]").forEach(b => b.classList.toggle("is-active", b.dataset.layout === adm.layout));
 
       const ids = new Set(all.map(p => p.id));
@@ -5597,38 +5597,38 @@
       if (!rows.length) {
         container.innerHTML = `<p class="text-sm text-appleGray py-10 text-center">Tidak ada portofolio yang cocok dengan filter ini.</p>`;
       } else if (adm.layout === "grid") {
-        container.innerHTML = `<div class="ad-grid">${pageRows.map(admGridCard).join("")}</div>`;
+        container.innerHTML = `<div class="pm-grid">${pageRows.map(admGridCard).join("")}</div>`;
       } else {
         const allSel = pageRows.every(p => adm.sel.has(p.id));
         container.innerHTML = `
           <div class="hidden md:block overflow-x-auto">
-            <table class="ad-table">
+            <table class="pm-table">
               <thead><tr>
-                <th style="width:36px"><input type="checkbox" class="ad-chk" aria-label="Pilih semua di halaman ini" ${allSel ? "checked" : ""} onchange="admSelectPage(this.checked)"></th>
+                <th style="width:36px"><input type="checkbox" class="pm-chk" aria-label="Pilih semua di halaman ini" ${allSel ? "checked" : ""} onchange="admSelectPage(this.checked)"></th>
                 <th>Proyek</th><th>Tipe Konten</th><th>Lokasi</th><th>Tanggal</th><th>Aksi</th>
               </tr></thead>
               <tbody>${pageRows.map(admRow).join("")}</tbody>
             </table>
           </div>
-          <div class="md:hidden ad-mlist">${pageRows.map(admMobileRow).join("")}</div>`;
+          <div class="md:hidden pm-mlist">${pageRows.map(admMobileRow).join("")}</div>`;
       }
 
-      const pg = n => `<button type="button" class="ad-pg${n === adm.page ? " is-active" : ""}" onclick="admGoPage(${n})">${n}</button>`;
+      const pg = n => `<button type="button" class="pm-pg${n === adm.page ? " is-active" : ""}" onclick="admGoPage(${n})">${n}</button>`;
       const nums = [];
       for (let n = 1; n <= pages; n++) {
         if (n === 1 || n === pages || Math.abs(n - adm.page) <= 1) nums.push(pg(n));
         else if (nums[nums.length - 1] !== "…") nums.push("…");
       }
-      document.getElementById("adPager").innerHTML = rows.length ? `
+      document.getElementById("pmPager").innerHTML = rows.length ? `
         <label class="flex items-center gap-2">Tampilkan
-          <select class="ad-in" style="width:auto;padding:6px 10px" onchange="adm.per=+this.value; adm.page=1; admSavePrefs(); renderAdminList()">
+          <select class="pm-in" style="width:auto;padding:6px 10px" onchange="adm.per=+this.value; adm.page=1; admSavePrefs(); renderAdminList()">
             ${[10, 25, 50].map(n => `<option${n === adm.per ? " selected" : ""}>${n}</option>`).join("")}
           </select> per halaman</label>
         <div class="flex items-center gap-1 flex-wrap">
           <span class="mr-2">${start + 1}–${Math.min(start + adm.per, rows.length)} dari ${rows.length}</span>
-          <button type="button" class="ad-pg" aria-label="Halaman sebelumnya" ${adm.page === 1 ? "disabled" : ""} onclick="admGoPage(${adm.page - 1})"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+          <button type="button" class="pm-pg" aria-label="Halaman sebelumnya" ${adm.page === 1 ? "disabled" : ""} onclick="admGoPage(${adm.page - 1})"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
           ${nums.map(x => x === "…" ? `<span class="px-1">…</span>` : x).join("")}
-          <button type="button" class="ad-pg" aria-label="Halaman berikutnya" ${adm.page === pages ? "disabled" : ""} onclick="admGoPage(${adm.page + 1})"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+          <button type="button" class="pm-pg" aria-label="Halaman berikutnya" ${adm.page === pages ? "disabled" : ""} onclick="admGoPage(${adm.page + 1})"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
         </div>` : "";
 
       admRenderBulk();
@@ -5638,10 +5638,10 @@
 
     function admTypeChips(p) {
       const t = typeOf(p), [label, bg, fg] = ADM_TYPES[t] || ADM_TYPES.foto;
-      const also = (Array.isArray(p.alsoIn) ? p.alsoIn : []).filter(x => ADM_TYPES[x]).map(x => `<span class="ad-badge" style="background:${ADM_TYPES[x][1]};color:${ADM_TYPES[x][2]}" title="Tampil juga di section ${ADM_TYPES[x][0]}">+${ADM_TYPES[x][0]}</span>`).join("");
-      const cats = getProjectCategories(p).slice(0, 2).map(c => `<span class="ad-tag">${escHtml(c)}</span>`).join("");
+      const also = (Array.isArray(p.alsoIn) ? p.alsoIn : []).filter(x => ADM_TYPES[x]).map(x => `<span class="pm-badge" style="background:${ADM_TYPES[x][1]};color:${ADM_TYPES[x][2]}" title="Tampil juga di section ${ADM_TYPES[x][0]}">+${ADM_TYPES[x][0]}</span>`).join("");
+      const cats = getProjectCategories(p).slice(0, 2).map(c => `<span class="pm-tag">${escHtml(c)}</span>`).join("");
       const broken = brokenItemsFor(p.id).length;
-      return `<span class="ad-badge" style="background:${bg};color:${fg}">${t === "reels" && p.subtype === "feed" ? "Feed" : label}</span>${also}${cats}${broken ? `<span class="ad-badge" style="background:#FEF3C7;color:#92400E">${broken} foto kosong</span>` : ""}`;
+      return `<span class="pm-badge" style="background:${bg};color:${fg}">${t === "reels" && p.subtype === "feed" ? "Feed" : label}</span>${also}${cats}${broken ? `<span class="pm-badge" style="background:#FEF3C7;color:#92400E">${broken} foto kosong</span>` : ""}`;
     }
     function admAssets(p) {
       const a = assetsOf(p);
@@ -5650,38 +5650,38 @@
         a.tour ? `<span title="Tour 360"><i data-lucide="rotate-3d" class="w-4 h-4" style="color:#7C3AED"></i>${a.tour}</span>` : ""].join("") || `<span class="text-appleGray">—</span>`;
     }
     const admThumb = (p, cls) => `<img src="${optImg(p.image, 256)}" data-orig="${escHtml(p.image || "")}" alt="" loading="lazy" decoding="async" class="${cls}" onclick="editProject('${p.id}')" onerror="imgFallback(this, '')">`;
-    const admStatus = p => `<span class="ad-st ${statusOf(p)}">${ADM_STATUS[statusOf(p)]}</span>`;
+    const admStatus = p => `<span class="pm-st ${statusOf(p)}">${ADM_STATUS[statusOf(p)]}</span>`;
     const admActions = p => `<div class="flex items-center justify-end gap-1.5">
-        <a class="ad-act" href="${previewUrlOf(p)}" target="_blank" rel="noopener" title="Lihat di website" aria-label="Lihat ${escHtml(p.title)} di website"><i data-lucide="external-link" class="w-4 h-4"></i></a>
-        <button type="button" class="ad-act" onclick="editProject('${p.id}')" title="Edit" aria-label="Edit ${escHtml(p.title)}"><i data-lucide="pencil" class="w-4 h-4"></i></button>
-        <button type="button" class="ad-act" onclick="admOpenMenu(event, '${p.id}')" title="Lainnya" aria-label="Menu lainnya untuk ${escHtml(p.title)}" aria-haspopup="menu"><i data-lucide="more-horizontal" class="w-4 h-4"></i></button></div>`;
-    const admChk = p => `<input type="checkbox" class="ad-chk" aria-label="Pilih ${escHtml(p.title)}" ${adm.sel.has(p.id) ? "checked" : ""} onchange="admToggleSel('${p.id}', this.checked)">`;
+        <a class="pm-act" href="${previewUrlOf(p)}" target="_blank" rel="noopener" title="Lihat di website" aria-label="Lihat ${escHtml(p.title)} di website"><i data-lucide="external-link" class="w-4 h-4"></i></a>
+        <button type="button" class="pm-act" onclick="editProject('${p.id}')" title="Edit" aria-label="Edit ${escHtml(p.title)}"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+        <button type="button" class="pm-act" onclick="admOpenMenu(event, '${p.id}')" title="Lainnya" aria-label="Menu lainnya untuk ${escHtml(p.title)}" aria-haspopup="menu"><i data-lucide="more-horizontal" class="w-4 h-4"></i></button></div>`;
+    const admChk = p => `<input type="checkbox" class="pm-chk" aria-label="Pilih ${escHtml(p.title)}" ${adm.sel.has(p.id) ? "checked" : ""} onchange="admToggleSel('${p.id}', this.checked)">`;
 
     function admRow(p) {
       return `<tr class="${adm.sel.has(p.id) ? "is-sel" : ""}">
         <td>${admChk(p)}</td>
-        <td><div class="flex items-center gap-3 min-w-[260px]">${admThumb(p, "ad-thumb cursor-pointer")}
-          <div class="min-w-0"><div class="ad-title truncate max-w-[280px]" onclick="editProject('${p.id}')">${escHtml(p.title)}</div>
+        <td><div class="flex items-center gap-3 min-w-[260px]">${admThumb(p, "pm-thumb cursor-pointer")}
+          <div class="min-w-0"><div class="pm-title truncate max-w-[280px]" onclick="editProject('${p.id}')">${escHtml(p.title)}</div>
           <div class="flex flex-wrap gap-1 mt-1">${admTypeChips(p)}</div></div></div></td>
-        <td><div class="ad-assets">${admAssets(p)}</div></td>
+        <td><div class="pm-assets">${admAssets(p)}</div></td>
         <td><span class="inline-flex items-center gap-1.5 text-appleDark"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-appleGray shrink-0"></i>${escHtml(p.location || "—")}</span></td>
         <td class="whitespace-nowrap"><div class="text-appleDark">${fmtDate(p.timestamp)}</div>${admStatus(p)}</td>
         <td>${admActions(p)}</td></tr>`;
     }
     function admMobileRow(p) {
-      return `<div class="ad-mrow${adm.sel.has(p.id) ? " is-sel" : ""}">
+      return `<div class="pm-mrow${adm.sel.has(p.id) ? " is-sel" : ""}">
         <div class="pt-1">${admChk(p)}</div>
-        ${admThumb(p, "ad-thumb cursor-pointer")}
+        ${admThumb(p, "pm-thumb cursor-pointer")}
         <div class="min-w-0 flex-1">
-          <div class="ad-title truncate" onclick="editProject('${p.id}')">${escHtml(p.title)}</div>
+          <div class="pm-title truncate" onclick="editProject('${p.id}')">${escHtml(p.title)}</div>
           <div class="flex flex-wrap gap-1 mt-1">${admTypeChips(p)}</div>
           <div class="text-[11.5px] text-appleGray mt-1 truncate">${escHtml(p.location || "—")}</div>
           <div class="flex items-center justify-between gap-2 mt-2"><div class="text-[11.5px]">${fmtDate(p.timestamp)} · ${admStatus(p)}</div>${admActions(p)}</div>
         </div></div>`;
     }
     function admGridCard(p) {
-      return `<div class="ad-gcard${adm.sel.has(p.id) ? " is-sel" : ""}">${admThumb(p, "")}${admChk(p)}
-        <div class="p-3"><div class="ad-title truncate text-sm" onclick="editProject('${p.id}')">${escHtml(p.title)}</div>
+      return `<div class="pm-gcard${adm.sel.has(p.id) ? " is-sel" : ""}">${admThumb(p, "")}${admChk(p)}
+        <div class="p-3"><div class="pm-title truncate text-sm" onclick="editProject('${p.id}')">${escHtml(p.title)}</div>
           <div class="flex flex-wrap gap-1 mt-1">${admTypeChips(p)}</div>
           <div class="flex items-center justify-between gap-2 mt-2"><div class="text-[11.5px] leading-tight"><div>${fmtDate(p.timestamp)}</div>${admStatus(p)}</div>${admActions(p)}</div>
         </div></div>`;
@@ -5695,19 +5695,19 @@
       renderAdminList();
     }
     function admRenderBulk() {
-      const el = document.getElementById("adBulk");
+      const el = document.getElementById("pmBulk");
       if (!el) return;
       const n = adm.sel.size;
       el.classList.toggle("hidden", !n);
       if (!n) { el.innerHTML = ""; return; }
       const cats = CATEGORIES.filter(c => c !== "Semua" && c !== "Komersial");
       el.innerHTML = `<b>${n} dipilih</b>
-        <button type="button" class="ad-ghost" onclick="admBulkStatus('published')"><i data-lucide="eye" class="w-3.5 h-3.5"></i>Publikasikan</button>
-        <button type="button" class="ad-ghost" onclick="admBulkStatus('draft')"><i data-lucide="file-pen-line" class="w-3.5 h-3.5"></i>Jadikan Draft</button>
-        <button type="button" class="ad-ghost" onclick="admBulkStatus('archived')"><i data-lucide="archive" class="w-3.5 h-3.5"></i>Arsipkan</button>
-        <select class="ad-in" style="width:auto;padding:7px 10px" aria-label="Tambah kategori ke proyek terpilih" onchange="if (this.value) admBulkAddCat(this.value); this.value=''">
+        <button type="button" class="pm-ghost" onclick="admBulkStatus('published')"><i data-lucide="eye" class="w-3.5 h-3.5"></i>Publikasikan</button>
+        <button type="button" class="pm-ghost" onclick="admBulkStatus('draft')"><i data-lucide="file-pen-line" class="w-3.5 h-3.5"></i>Jadikan Draft</button>
+        <button type="button" class="pm-ghost" onclick="admBulkStatus('archived')"><i data-lucide="archive" class="w-3.5 h-3.5"></i>Arsipkan</button>
+        <select class="pm-in" style="width:auto;padding:7px 10px" aria-label="Tambah kategori ke proyek terpilih" onchange="if (this.value) admBulkAddCat(this.value); this.value=''">
           <option value="">+ Tambah kategori…</option>${cats.map(c => `<option>${escHtml(c)}</option>`).join("")}</select>
-        <button type="button" class="ad-ghost danger" onclick="admBulkDelete()"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i>Hapus</button>
+        <button type="button" class="pm-ghost danger" onclick="admBulkDelete()"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i>Hapus</button>
         <button type="button" class="ml-auto text-xs font-semibold underline cursor-pointer" onclick="adm.sel.clear(); renderAdminList()">Batal pilih</button>`;
     }
 
@@ -5767,7 +5767,7 @@
     function admOpenMenu(ev, id) {
       ev.stopPropagation();
       const p = projects.find(x => x.id === id);
-      const menu = document.getElementById("adMenu");
+      const menu = document.getElementById("pmMenu");
       if (!p || !menu) return;
       const st = statusOf(p);
       menu.innerHTML = `
@@ -5782,8 +5782,8 @@
       menu.style.left = Math.max(8, Math.min(window.innerWidth - mw - 8, r.right - mw)) + "px";
       menu.style.top = (r.bottom + mh + 8 > window.innerHeight ? r.top - mh - 6 : r.bottom + 6) + "px";
     }
-    function admCloseMenu() { document.getElementById("adMenu")?.classList.add("hidden"); }
-    document.addEventListener("click", e => { if (!e.target.closest || !e.target.closest("#adMenu")) admCloseMenu(); });
+    function admCloseMenu() { document.getElementById("pmMenu")?.classList.add("hidden"); }
+    document.addEventListener("click", e => { if (!e.target.closest || !e.target.closest("#pmMenu")) admCloseMenu(); });
     document.addEventListener("keydown", e => { if (e.key === "Escape") admCloseMenu(); });
     document.addEventListener("scroll", admCloseMenu, true);
 
@@ -5807,8 +5807,8 @@
       const card = (title, icon, entries, key) => `<div class="adm-card">
           <div class="adm-card-h"><span class="adm-ic"><i data-lucide="${icon}" class="w-4 h-4"></i></span><div><h4>${title}</h4><p>${entries.length} item</p></div></div>
           <div class="space-y-1.5 max-h-[60vh] overflow-y-auto">${entries.map(([k, n]) =>
-            `<div class="ad-kv" role="button" tabindex="0" onclick="admFilterFromTags('${key}', '${escHtml(k).replace(/'/g, "\\'")}')"><span class="truncate">${escHtml(k)}</span><b class="text-appleGray text-xs">${n}</b></div>`).join("") || `<p class="text-xs text-appleGray">Belum ada.</p>`}</div></div>`;
-      document.getElementById("adTagsBody").innerHTML =
+            `<div class="pm-kv" role="button" tabindex="0" onclick="admFilterFromTags('${key}', '${escHtml(k).replace(/'/g, "\\'")}')"><span class="truncate">${escHtml(k)}</span><b class="text-appleGray text-xs">${n}</b></div>`).join("") || `<p class="text-xs text-appleGray">Belum ada.</p>`}</div></div>`;
+      document.getElementById("pmTagsBody").innerHTML =
         card("Kategori", "tag", count(all.flatMap(getProjectCategories)), "cat") +
         card("Lokasi", "map-pin", count(all.map(regionOf)), "loc") +
         card("Brand / Klien", "briefcase", count(all.map(p => p.brand)), "brand");
@@ -5818,9 +5818,9 @@
       Object.assign(adm, { q: "", type: "all", loc: "all", status: "all", cat: "all", brand: "all", page: 1 });
       adm[key] = val;
       document.getElementById("adminSearch").value = "";
-      document.getElementById("adFType").value = "all";
-      document.getElementById("adFStatus").value = "all";
-      if (key !== "loc") document.getElementById("adFMore").classList.remove("hidden");
+      document.getElementById("pmFType").value = "all";
+      document.getElementById("pmFStatus").value = "all";
+      if (key !== "loc") document.getElementById("pmFMore").classList.remove("hidden");
       admShow("list"); renderAdminList();
     }
 
@@ -5831,18 +5831,18 @@
       const fb = urls.filter(u => u.includes("firebasestorage.googleapis.com")).length;
       const legacy = urls.filter(u => u.startsWith("data:") || u.startsWith("/api/img")).length;
       const broken = all.reduce((n, p) => n + brokenItemsFor(p.id).length, 0);
-      const box = (n, l, bg, fg, icon) => `<div class="ad-stat" style="cursor:default"><span class="ic" style="background:${bg};color:${fg}"><i data-lucide="${icon}" class="w-5 h-5"></i></span><span><b>${n}</b><span class="l">${l}</span></span></div>`;
-      document.getElementById("adStorageBody").innerHTML = `
-        <div class="ad-stats">${box(urls.length, "Foto dipakai", "#F5F3FF", "#7C3AED", "images")}${box(fb, "Di Firebase Storage", "#ECFDF5", "#059669", "cloud")}${box(urls.length - fb - legacy, "Link luar (YouTube dll.)", "#EFF6FF", "#2563EB", "link")}${box(legacy, "Format lama", "#FFF7ED", "#C2410C", "history")}${box(broken, "Foto kosong", "#FEF3C7", "#92400E", "image-off")}</div>
+      const box = (n, l, bg, fg, icon) => `<div class="pm-stat" style="cursor:default"><span class="ic" style="background:${bg};color:${fg}"><i data-lucide="${icon}" class="w-5 h-5"></i></span><span><b>${n}</b><span class="l">${l}</span></span></div>`;
+      document.getElementById("pmStorageBody").innerHTML = `
+        <div class="pm-stats">${box(urls.length, "Foto dipakai", "#F5F3FF", "#7C3AED", "images")}${box(fb, "Di Firebase Storage", "#ECFDF5", "#059669", "cloud")}${box(urls.length - fb - legacy, "Link luar (YouTube dll.)", "#EFF6FF", "#2563EB", "link")}${box(legacy, "Format lama", "#FFF7ED", "#C2410C", "history")}${box(broken, "Foto kosong", "#FEF3C7", "#92400E", "image-off")}</div>
         <div class="adm-card">
           <div class="adm-card-h"><span class="adm-ic"><i data-lucide="hard-drive" class="w-4 h-4"></i></span><div><h4>Ukuran file di Storage</h4><p>Menghitung semua file di folder covers/ dan galleries/. Bisa butuh beberapa detik.</p></div></div>
-          <div id="adStorageSize" class="text-sm text-appleDark mb-3"></div>
-          <button type="button" class="ad-ghost" onclick="admCountStorage(this)"><i data-lucide="calculator" class="w-4 h-4"></i>Hitung ukuran</button>
+          <div id="pmStorageSize" class="text-sm text-appleDark mb-3"></div>
+          <button type="button" class="pm-ghost" onclick="admCountStorage(this)"><i data-lucide="calculator" class="w-4 h-4"></i>Hitung ukuran</button>
         </div>`;
       lucide.createIcons();
     }
     async function admCountStorage(btn) {
-      const out = document.getElementById("adStorageSize");
+      const out = document.getElementById("pmStorageSize");
       if (!storageInstance) { out.textContent = "Storage belum terhubung."; return; }
       btn.disabled = true; out.textContent = "Menghitung…";
       try {
@@ -6509,7 +6509,7 @@
       const el = document.getElementById("formDirty");
       if (!el) return;
       el.classList.toggle("hidden", !on && !saved);
-      el.className = "ad-dirty ml-auto" + (on ? " on" : saved ? " ok" : " hidden");
+      el.className = "pm-dirty ml-auto" + (on ? " on" : saved ? " ok" : " hidden");
       el.textContent = on ? "● Belum disimpan" : saved ? "✓ Tersimpan" : "";
     }
     document.addEventListener("input", e => { if (e.target.closest && e.target.closest("#projectForm")) admSetDirty(true); });
