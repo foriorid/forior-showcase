@@ -414,6 +414,11 @@
       .v360-box { height: auto; width: min(100%, 1280px, calc((100dvh - 64px - 64px - 48px) * 1.7778)); }
       .v360-frame { flex: none; aspect-ratio: 16/9; width: 100%; }
     }
+    /* Bottom nav mobile: menempel di bawah (gaya Workspace), ikon & teks hitam, tab aktif pill ungu. */
+    #bottomNav { background: #fff; border-top: 1px solid rgba(0,0,0,.06); border-radius: 24px 24px 0 0; box-shadow: 0 -6px 24px rgba(17,12,46,.08); }
+    #bottomNav .bottomnav-item { color: #111; border-radius: 9999px; }
+    #bottomNav .bottomnav-item span { font-size: 11px; font-weight: 600; }
+    #bottomNav .bottomnav-item.is-active { color: #fff; background: linear-gradient(180deg,#8B5CF6,#5B3FD6); box-shadow: 0 6px 16px rgba(91,63,214,.35); }
   </style>
 </head>
 
@@ -1895,25 +1900,25 @@
   </a>
 
   <!-- ================= BOTTOM NAVIGATION (MOBILE, APP-STYLE) ================= -->
-  <nav id="bottomNav" class="md:hidden fixed inset-x-0 bottom-0 z-40 px-3 pb-[max(0.6rem,env(safe-area-inset-bottom))] pointer-events-none" data-html2canvas-ignore="true">
-    <div class="pointer-events-auto mx-auto max-w-md flex items-stretch justify-around gap-0.5 bg-white/90 backdrop-blur-xl border border-black/[0.06] rounded-full shadow-[0_8px_30px_rgba(0,0,0,0.14)] px-2.5 py-2.5">
-      <a href="#" data-route="/" onclick="handleNavRoute(event, '/')" class="bottomnav-item flex-1 flex flex-col items-center justify-center gap-1 py-2.5 rounded-full text-appleGray transition-colors">
+  <nav id="bottomNav" class="md:hidden fixed inset-x-0 bottom-0 z-40 px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]" data-html2canvas-ignore="true">
+    <div class="mx-auto max-w-md flex items-stretch justify-around gap-1">
+      <a href="#" data-route="/" onclick="handleNavRoute(event, '/')" class="bottomnav-item flex-1 flex flex-col items-center justify-center gap-1 py-2.5 transition-colors">
         <i data-lucide="home" class="w-5 h-5"></i>
         <span class="text-[10px] font-medium leading-none">Beranda</span>
       </a>
-      <a href="#/foto" data-route="/foto" onclick="handleNavRoute(event, '/foto')" class="bottomnav-item flex-1 flex flex-col items-center justify-center gap-1 py-2.5 rounded-full text-appleGray transition-colors">
+      <a href="#/foto" data-route="/foto" onclick="handleNavRoute(event, '/foto')" class="bottomnav-item flex-1 flex flex-col items-center justify-center gap-1 py-2.5 transition-colors">
         <i data-lucide="image" class="w-5 h-5"></i>
         <span class="text-[10px] font-medium leading-none">Foto</span>
       </a>
-      <a href="#/video" data-route="/video" onclick="handleNavRoute(event, '/video')" class="bottomnav-item flex-1 flex flex-col items-center justify-center gap-1 py-2.5 rounded-full text-appleGray transition-colors">
+      <a href="#/video" data-route="/video" onclick="handleNavRoute(event, '/video')" class="bottomnav-item flex-1 flex flex-col items-center justify-center gap-1 py-2.5 transition-colors">
         <i data-lucide="play" class="w-5 h-5"></i>
         <span class="text-[10px] font-medium leading-none">Video</span>
       </a>
-      <a href="#/sosmed" data-route="/sosmed" onclick="handleNavRoute(event, '/sosmed')" class="bottomnav-item flex-1 flex flex-col items-center justify-center gap-1 py-2.5 rounded-full text-appleGray transition-colors">
+      <a href="#/sosmed" data-route="/sosmed" onclick="handleNavRoute(event, '/sosmed')" class="bottomnav-item flex-1 flex flex-col items-center justify-center gap-1 py-2.5 transition-colors">
         <i data-lucide="smartphone" class="w-5 h-5"></i>
         <span class="text-[10px] font-medium leading-none">Reels</span>
       </a>
-      <a href="#/drone" data-route="/drone" onclick="handleNavRoute(event, '/drone')" class="bottomnav-item flex-1 flex flex-col items-center justify-center gap-1 py-2.5 rounded-full text-appleGray transition-colors">
+      <a href="#/drone" data-route="/drone" onclick="handleNavRoute(event, '/drone')" class="bottomnav-item flex-1 flex flex-col items-center justify-center gap-1 py-2.5 transition-colors">
         <i data-lucide="plane" class="w-5 h-5"></i>
         <span class="text-[10px] font-medium leading-none">Drone</span>
       </a>
@@ -5945,9 +5950,7 @@
       const cur = (!currentRoute || currentRoute === "/index.html") ? "/" : sub ? "/" + sub[1] : currentRoute;
       items.forEach(el => {
         const active = el.getAttribute("data-route") === cur;
-        el.classList.toggle("text-foriorBrand", active);
-        el.classList.toggle("bg-foriorBrand/10", active);
-        el.classList.toggle("text-appleGray", !active);
+        el.classList.toggle("is-active", active);
       });
       document.querySelectorAll("#topNav a").forEach(el => el.classList.toggle("is-active", el.getAttribute("data-route") === (cur === "/p" ? "/foto" : cur)));
     }
