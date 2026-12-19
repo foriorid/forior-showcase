@@ -215,15 +215,15 @@
     .pc-hero .pc-btn { background: linear-gradient(90deg, #3ee07f, #7ef0a6); color: #0b3a1f; margin: 0 auto; box-shadow: 0 10px 30px rgba(62,224,127,.25); }
     .pc-note { text-align: center; font-size: 12.5px; color: rgba(255,255,255,.7); margin-top: 14px; }
     /* Versi minimal (apartemen, office, komersial) */
-    .pc-min { padding-top: 32px; border-top: 1px solid #e5e5ea; }
+    .pc-min { background: #f4f0ff; border: 1px solid #e6defd; border-radius: 28px; padding: 32px 24px 26px; }
     .pc-min .pc-eyebrow { color: #6b3fd4; }
     @media (max-width: 767px) { .pc-min .pc-eyebrow { letter-spacing: .16em; } .pc-min .pc-eyebrow::after { display: none; } }
     .pc-min h2 { font-size: 30px; color: #1d1d1f; } .pc-min .pc-sub { color: #515154; }
     .pc-min .pc-btn { background: linear-gradient(90deg, #6b3fd4, #4a2aa8); color: #fff; margin-top: 22px; box-shadow: 0 10px 28px rgba(74,42,168,.25); }
     .pc-min .pc-feats { gap: 10px; margin-bottom: 0; }
-    .pc-min .pc-feat { background: #f1eefb; border-radius: 16px; padding: 16px 6px; color: #3a3a3c; } .pc-min .pc-feat svg { color: #6b3fd4; }
+    .pc-min .pc-feat { background: #fff; border-radius: 16px; padding: 16px 6px; color: #3a3a3c; } .pc-min .pc-feat svg { color: #6b3fd4; }
     @media (min-width: 768px) {
-      .pc-hero { padding: 48px 48px 40px; } .pc-hero h2, .pc-min h2 { font-size: 40px; max-width: 40rem; }
+      .pc-hero, .pc-min { padding: 48px 48px 40px; } .pc-hero h2, .pc-min h2 { font-size: 40px; max-width: 40rem; }
       .pc-sub { font-size: 15px; } .pc-feats { max-width: 36rem; }
       .pc-hero .pc-feats { margin-left: 0; }
     }
@@ -4394,6 +4394,7 @@
     }
     function renderProjectCta(project, el = document.getElementById("projectCta")) {
       const { hero, label, link } = projectCtaContent(project);
+      const villa = getProjectCategories(project).includes("Vila");
       const cap = label.charAt(0).toUpperCase() + label.slice(1);
       const drone = project.type === "drone";
       const feats = list => '<div class="pc-feats">' + list.map(([ic, t]) => `<div class="pc-feat">${ctaIcon(ic)}<span>${t}</span></div>`).join("") + "</div>";
@@ -4401,9 +4402,9 @@
       el.innerHTML = hero
         ? `<section class="pc pc-hero" aria-label="Booking foto">
             <div class="pc-eyebrow">${project.type === "drone" ? "Drone &amp; Aerial Photography" : "Property Photography"}</div>
-            <h2>Punya ${cap} yang Ingin Tampil Seperti <em>Hotel Bintang 5?</em></h2>
-            <p class="pc-sub">Foto interior &amp; arsitektur profesional untuk listing Airbnb, Booking.com, atau promosi ${label} Anda.</p>
-            <div class="pc-act">${feats([["camera", "Foto Estetik<br>&amp; Realistis"], ["trending-up", "Tingkatkan<br>Daya Tarik"], ["calendar-check", "Siap untuk<br>Listing"]])}
+            <h2>${villa ? "Villa Tampil ala <em>Hotel Bintang 5</em>, Tamu Langsung Ingin Booking &amp; Menginap" : `Punya ${cap} yang Ingin Tampil Seperti <em>Hotel Bintang 5?</em>`}</h2>
+            <p class="pc-sub">${villa ? "Foto interior &amp; arsitektur yang bikin listing Airbnb, Booking.com, dan Instagram villa Anda lebih memikat, sehingga calon tamu cepat yakin untuk booking." : `Foto interior &amp; arsitektur profesional untuk listing Airbnb, Booking.com, atau promosi ${label} Anda.`}</p>
+            <div class="pc-act">${feats([["camera", "Foto Estetik<br>&amp; Realistis"], villa ? ["calendar-heart", "Lebih Banyak<br>Booking"] : ["trending-up", "Tingkatkan<br>Daya Tarik"], ["calendar-check", "Siap untuk<br>Listing"]])}
             ${btn("Booking Foto via WhatsApp")}
             <p class="pc-note">Balasan cepat · 0815 4204 8268</p></div>
           </section>`
