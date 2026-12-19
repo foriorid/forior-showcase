@@ -360,6 +360,38 @@
     .adm-nav { width:100%; display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:14px; font-size:13px; font-weight:500; color:#3A3A3F; text-align:left; cursor:pointer; transition:background .15s,color .15s; }
     .adm-nav:hover { background:#F6F5FB; }
     .adm-nav.is-active { background:#EFE9FF; color:#6D28D9; font-weight:600; }
+    /* ===== Form portofolio: 4 section bernomor + pratinjau ===== */
+    .pf-layout { display:grid; grid-template-columns:minmax(0,1fr); gap:20px; align-items:start; }
+    .pf-prev { display:none; }
+    @media (min-width:1280px){ .pf-layout { grid-template-columns:minmax(0,1fr) 320px; } .pf-prev { display:block; position:sticky; top:0; } }
+    .pf-sec { background:#fff; border:1px solid #E9E7F2; border-radius:18px; box-shadow:0 1px 2px rgba(20,12,60,.04); }
+    .pf-sec-h { width:100%; display:flex; align-items:center; gap:10px; padding:14px 18px; text-align:left; cursor:pointer; border-radius:18px; }
+    .pf-sec-h:hover { background:#FBFAFE; }
+    .pf-num { width:26px; height:26px; border-radius:999px; background:#7C3AED; color:#fff; font-size:13px; font-weight:700; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
+    #pfSecMore .pf-num { background:#F1ECFF; color:#7C3AED; }
+    .pf-sec-t { font-size:15px; font-weight:700; color:#1D1D1F; white-space:nowrap; }
+    .pf-sec-t small { font-size:11px; font-weight:500; color:#6E6E73; }
+    .pf-sec-s { font-size:12px; color:#6E6E73; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; }
+    @media (max-width:639px){ .pf-sec-s { display:none; } }
+    .pf-chev { margin-left:auto; color:#6E6E73; transition:transform .2s; transform:rotate(180deg); flex-shrink:0; }
+    .pf-sec.is-closed .pf-chev { transform:none; }
+    .pf-sec-b { padding:2px 18px 18px; }
+    .pf-sec.is-closed .pf-sec-b { display:none; }
+    .pf-types label > div { padding:12px 10px; font-size:13px; border-radius:14px; }
+    .pf-req { color:#E11D48; font-weight:700; }
+    @media (max-width:639px){ .adm-bar .pm-btn { padding:10px 14px; font-size:13px; } .adm-bar .pm-ghost { padding:9px 10px; } #cancelEditBtn { display:none; } }
+    .pf-auto { display:inline-flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:12px; color:#6E6E73; }
+    .pf-auto.ok { color:#047857; } .pf-auto.warn { color:#92400E; }
+    .pf-auto button { font-weight:600; text-decoration:underline; cursor:pointer; }
+    .pf-prev h5 { font-size:15px; font-weight:700; color:#1D1D1F; margin:4px 2px 10px; }
+    .pf-prev-card { background:#fff; border:1px solid #E9E7F2; border-radius:18px; overflow:hidden; }
+    .pf-prev-img { position:relative; aspect-ratio:16/10; background:#F2F1F6; display:flex; align-items:center; justify-content:center; color:#A1A1AA; font-size:12px; }
+    .pf-prev-img img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+    .pf-prev-img b { position:absolute; top:10px; left:10px; font-size:11px; font-weight:700; padding:3px 9px; border-radius:999px; background:#fff; color:#1D1D1F; }
+    .pf-prev-title { font-size:17px; font-weight:700; color:#1D1D1F; line-height:1.3; word-break:break-word; }
+    .pf-prev-loc { font-size:12.5px; color:#6E6E73; margin-top:4px; }
+    .pf-prev-cats span { font-size:11px; font-weight:600; padding:3px 9px; border-radius:999px; background:#F1ECFF; color:#6D28D9; }
+    .pf-prev-meta { display:flex; flex-wrap:wrap; gap:6px 12px; font-size:12px; color:#3A3A3F; border-top:1px solid #F0EEF6; margin-top:12px; padding-top:10px; }
     /* ===== Dashboard admin (daftar tabel) ===== */
     .pm-side { background:linear-gradient(180deg,#1E1450 0%,#2A1B6E 60%,#3B238F 100%); color:#D9D3F5; border:0; }
     .pm-side .adm-nav { color:#D9D3F5; }
@@ -1636,14 +1668,58 @@
                 </div>
                 <span id="formDirty" class="pm-dirty ml-auto hidden" aria-live="polite"></span>
               </div>
-              <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
-                <div class="space-y-5 min-w-0">
-          <section id="admSecInfo" class="adm-card scroll-mt-4">
-            <div class="adm-card-h"><span class="adm-ic"><i data-lucide="file-text" class="w-4 h-4"></i></span><div><h4>Informasi Umum</h4><p>Data dasar portofolio yang tampil di website.</p></div></div>
-            <div class="space-y-4">
+              <div class="pf-layout">
+                <div class="space-y-3 min-w-0">
+              <section class="pf-sec" id="pfSecInfo">
+                <button type="button" class="pf-sec-h" onclick="pfToggle(this)" aria-expanded="true">
+                  <span class="pf-num">1</span><span class="pf-sec-t">Informasi Proyek</span><span class="pf-sec-s">Judul, tanggal, status, dan deskripsi</span><i data-lucide="chevron-down" class="pf-chev w-4 h-4"></i>
+                </button>
+                <div class="pf-sec-b space-y-4">
             <div>
-              <label class="block text-xs font-medium text-appleDark mb-1">Tipe Portofolio</label>
-              <div class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-2">
+              <label class="block text-xs font-medium text-appleDark mb-1">Judul Portofolio <b class="pf-req">*</b></label>
+              <input 
+                type="text" 
+                id="inputTitle" 
+                required 
+                placeholder="Contoh: Deluxe Ocean Suite Room"
+                class="w-full text-xs sm:text-sm bg-white border border-appleBorder rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-foriorBrand/20 focus:border-foriorBrand transition-all"
+              />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="inputPublishDate" class="block text-xs font-medium text-appleDark mb-1">Tanggal Publikasi <b class="pf-req">*</b></label>
+                <input type="date" id="inputPublishDate" required class="w-full text-xs sm:text-sm bg-white border border-appleBorder rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-foriorBrand/20 focus:border-foriorBrand transition-all" />
+              </div>
+              <div>
+                <label for="inputStatus" class="block text-xs font-medium text-appleDark mb-1">Status</label>
+                <select id="inputStatus" class="w-full text-xs sm:text-sm bg-white border border-appleBorder rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-foriorBrand/20 focus:border-foriorBrand transition-all cursor-pointer">
+                  <option value="published">Published — tampil di website</option>
+                  <option value="draft">Draft — disembunyikan</option>
+                  <option value="archived">Arsip — disembunyikan</option>
+                </select>
+              </div>
+              <p class="sm:col-span-2 text-[10px] text-appleGray -mt-1">Tanggal publish menentukan urutan (terbaru paling atas). Menyimpan perubahan tidak mengubah urutan, kecuali tanggalnya diganti.</p>
+            </div>
+            <!-- INPUT CAPTION INSTAGRAM (KHUSUS SOSMED FEED) -->
+            <div id="captionFieldWrapper" class="hidden">
+              <label class="block text-xs font-medium text-appleDark mb-1 flex items-center justify-between">
+                <span id="captionFieldLabel">Caption Postingan Instagram (Opsional)</span>
+                <span class="text-[10px] text-appleGray" id="captionFieldHint">Tampil di halaman detail</span>
+              </label>
+              <textarea 
+                id="inputCaption" 
+                rows="4"
+                placeholder="Tulis caption lengkap, narasi arsitektur, hingga hashtag Instagram di sini..."
+                class="w-full text-xs bg-white border border-appleBorder rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-purple-600/20 focus:border-purple-600 transition-all leading-relaxed"></textarea>
+            </div>
+                </div>
+              </section>
+              <section class="pf-sec" id="pfSecType">
+                <button type="button" class="pf-sec-h" onclick="pfToggle(this)" aria-expanded="true">
+                  <span class="pf-num">2</span><span class="pf-sec-t">Tipe Konten</span><span class="pf-sec-s">Tipe menentukan isian media yang muncul</span><i data-lucide="chevron-down" class="pf-chev w-4 h-4"></i>
+                </button>
+                <div class="pf-sec-b space-y-4">
+              <div class="pf-types grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-2">
                 <label class="cursor-pointer">
                   <input type="radio" name="projectType" value="foto" checked onchange="toggleFormTypeFields()" class="hidden peer">
                   <div class="text-center py-2 px-2 rounded-xl border border-appleBorder bg-white text-xs font-medium peer-checked:border-foriorBrand peer-checked:bg-foriorBrand peer-checked:text-white transition-all flex items-center justify-center gap-1">
@@ -1675,8 +1751,6 @@
                   </div>
                 </label>
               </div>
-            </div>
-
             <!-- SUB-PILIHAN TIPE SOSMED -->
             <div id="sosmedSubtypeWrapper" class="hidden p-3 rounded-xl bg-purple-50/70 border border-purple-100 space-y-1.5">
               <label class="block text-[11px] font-semibold text-purple-900">Format Konten Sosial Media:</label>
@@ -1695,44 +1769,30 @@
                 </label>
               </div>
             </div>
-
+                </div>
+              </section>
+              <section class="pf-sec" id="pfSecLoc">
+                <button type="button" class="pf-sec-h" onclick="pfToggle(this)" aria-expanded="true">
+                  <span class="pf-num">3</span><span class="pf-sec-t">Lokasi &amp; Kategori</span><span class="pf-sec-s">Lokasi, kategori, dan brand/klien</span><i data-lucide="chevron-down" class="pf-chev w-4 h-4"></i>
+                </button>
+                <div class="pf-sec-b space-y-4">
             <div>
-              <label class="block text-xs font-medium text-appleDark mb-1">Judul Portofolio</label>
+              <label class="block text-xs font-medium text-appleDark mb-1">Lokasi Proyek <b class="pf-req">*</b></label>
               <input 
                 type="text" 
-                id="inputTitle" 
+                id="inputLocation" 
                 required 
-                placeholder="Contoh: Deluxe Ocean Suite Room"
+                placeholder="Contoh: Tanjung Binga, Belitung"
                 class="w-full text-xs sm:text-sm bg-white border border-appleBorder rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-foriorBrand/20 focus:border-foriorBrand transition-all"
               />
             </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label for="inputPublishDate" class="block text-xs font-medium text-appleDark mb-1">Tanggal Publish</label>
-                <input type="date" id="inputPublishDate" required class="w-full text-xs sm:text-sm bg-white border border-appleBorder rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-foriorBrand/20 focus:border-foriorBrand transition-all" />
-              </div>
-              <div>
-                <label for="inputStatus" class="block text-xs font-medium text-appleDark mb-1">Status</label>
-                <select id="inputStatus" class="w-full text-xs sm:text-sm bg-white border border-appleBorder rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-foriorBrand/20 focus:border-foriorBrand transition-all cursor-pointer">
-                  <option value="published">Published — tampil di website</option>
-                  <option value="draft">Draft — disembunyikan</option>
-                  <option value="archived">Arsip — disembunyikan</option>
-                </select>
-              </div>
-              <p class="sm:col-span-2 text-[10px] text-appleGray -mt-1">Tanggal publish menentukan urutan (terbaru paling atas). Menyimpan perubahan tidak mengubah urutan, kecuali tanggalnya diganti.</p>
-            </div>
-
             <div>
-              <span class="block text-xs font-medium text-appleDark mb-1">Tampil juga di section</span>
-              <div class="pm-also" id="alsoInBox">
-                <label data-t="foto"><input type="checkbox" name="alsoIn" value="foto" class="pm-chk"> Foto</label>
-                <label data-t="video"><input type="checkbox" name="alsoIn" value="video" class="pm-chk"> Video</label>
-                <label data-t="drone"><input type="checkbox" name="alsoIn" value="drone" class="pm-chk"> Drone</label>
+              <div class="flex items-center justify-between mb-1.5">
+                <label class="block text-xs font-medium text-appleDark">Kategori (Bisa pilih lebih dari satu)</label>
+                <span class="text-[10px] text-appleGray">Klik untuk memilih</span>
               </div>
-              <p class="text-[10px] text-appleGray mt-1">Proyek tetap satu, tapi muncul di beberapa section. Section Video hanya menampilkan proyek yang punya link video.</p>
+              <div id="formCategoryPillsContainer" class="flex flex-wrap gap-1.5 p-2 bg-white rounded-xl border border-appleBorder min-h-[44px]"></div>
             </div>
-
             <!-- DROPDOWN PILIHAN BRAND / TAMBAH BRAND BARU -->
             <div>
               <label class="block text-xs font-medium text-appleDark mb-1 flex items-center justify-between">
@@ -1754,94 +1814,13 @@
                 />
               </div>
             </div>
-
-            <!-- INPUT CAPTION INSTAGRAM (KHUSUS SOSMED FEED) -->
-            <div id="captionFieldWrapper" class="hidden">
-              <label class="block text-xs font-medium text-appleDark mb-1 flex items-center justify-between">
-                <span id="captionFieldLabel">Caption Postingan Instagram (Opsional)</span>
-                <span class="text-[10px] text-appleGray" id="captionFieldHint">Tampil di halaman detail</span>
-              </label>
-              <textarea 
-                id="inputCaption" 
-                rows="4"
-                placeholder="Tulis caption lengkap, narasi arsitektur, hingga hashtag Instagram di sini..."
-                class="w-full text-xs bg-white border border-appleBorder rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-purple-600/20 focus:border-purple-600 transition-all leading-relaxed"></textarea>
-            </div>
-
-            <!-- INFO PROJECT VIDEO / SOSMED (OPSIONAL, kosong = tidak ditampilkan) -->
-            <div id="mediaMetaWrapper" class="hidden p-3 rounded-xl bg-neutral-50 border border-appleBorder space-y-2">
-              <div class="text-xs font-medium text-appleDark">Info Project <span class="text-[10px] text-appleGray font-normal">(opsional — kosong = tidak ditampilkan)</span></div>
-              <div id="droneVideoField" class="hidden">
-                <label class="block text-[11px] font-medium text-appleDark mb-1">Link Video Drone (YouTube, opsional)</label>
-                <input type="url" id="inputVideoLink" placeholder="https://youtu.be/..." class="w-full text-xs bg-white border border-appleBorder rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-foriorBrand/20 focus:border-foriorBrand transition-all" />
-                <p class="text-[10px] text-appleGray mt-1">Tampil di atas grid foto pada halaman detail drone.</p>
-              </div>
-              <div class="grid grid-cols-2 gap-2">
-                <div>
-                  <label class="block text-[11px] font-medium text-appleDark mb-1">Durasi</label>
-                  <input type="text" id="inputDuration" placeholder="2 menit 38 detik" class="w-full text-xs bg-white border border-appleBorder rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-foriorBrand/20 focus:border-foriorBrand transition-all" />
                 </div>
-                <div>
-                  <label class="block text-[11px] font-medium text-appleDark mb-1">Tahun</label>
-                  <input type="text" id="inputYear" placeholder="2026" class="w-full text-xs bg-white border border-appleBorder rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-foriorBrand/20 focus:border-foriorBrand transition-all" />
-                </div>
-                <div>
-                  <label class="block text-[11px] font-medium text-appleDark mb-1">Output</label>
-                  <input type="text" id="inputOutput" placeholder="Video Utama · Reels · Shorts" class="w-full text-xs bg-white border border-appleBorder rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-foriorBrand/20 focus:border-foriorBrand transition-all" />
-                </div>
-                <div>
-                  <label class="block text-[11px] font-medium text-appleDark mb-1">Layanan (pisah koma)</label>
-                  <input type="text" id="inputServices" placeholder="Video Production, Social Media Content" class="w-full text-xs bg-white border border-appleBorder rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-foriorBrand/20 focus:border-foriorBrand transition-all" />
-                </div>
-              </div>
-            </div>
-
-            </div>
-          </section>
-          <section id="admSecLoc" class="adm-card scroll-mt-4">
-            <div class="adm-card-h"><span class="adm-ic"><i data-lucide="map-pin" class="w-4 h-4"></i></span><div><h4>Lokasi & Kategori</h4><p>Kategori, kota, dan tautan album/video.</p></div></div>
-            <div class="space-y-4">
-            <div>
-              <div class="flex items-center justify-between mb-1.5">
-                <label class="block text-xs font-medium text-appleDark">Kategori (Bisa pilih lebih dari satu)</label>
-                <span class="text-[10px] text-appleGray">Klik untuk memilih</span>
-              </div>
-              <div id="formCategoryPillsContainer" class="flex flex-wrap gap-1.5 p-2 bg-white rounded-xl border border-appleBorder min-h-[44px]"></div>
-            </div>
-
-            <div>
-              <label class="block text-xs font-medium text-appleDark mb-1">Tag Lokasi Kota</label>
-              <input 
-                type="text" 
-                id="inputLocation" 
-                required 
-                placeholder="Contoh: Tanjung Binga, Belitung"
-                class="w-full text-xs sm:text-sm bg-white border border-appleBorder rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-foriorBrand/20 focus:border-foriorBrand transition-all"
-              />
-            </div>
-
-            <!-- TAUTAN LINK OPSIONAL UNTUK FOTO/DRONE/FEED -->
-            <div>
-              <label class="block text-xs font-medium text-appleDark mb-1 flex items-center justify-between">
-                <span id="linkFieldLabel">Tautan Album Google Photos (Opsional)</span>
-                <span class="text-[10px] text-appleGray" id="linkFieldHint">Bisa dikosongkan jika foto terbatas</span>
-              </label>
-              <input 
-                type="url" 
-                id="inputLink" 
-                placeholder="https://photos.app.goo.gl/... atau https://youtube.com/..."
-                class="w-full text-xs sm:text-sm bg-white border border-appleBorder rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-foriorBrand/20 focus:border-foriorBrand transition-all"
-                onchange="handleVideoLinkChange(this.value)"
-              />
-            </div>
-
-            </div>
-          </section>
-                </div>
-                <div class="min-w-0 lg:sticky lg:top-0">
-          <section id="admSecMedia" class="adm-card scroll-mt-4">
-            <div class="adm-card-h"><span class="adm-ic"><i data-lucide="image" class="w-4 h-4"></i></span><div><h4>Media (Foto & Video)</h4><p>Foto cover/thumbnail dan galeri foto.</p></div></div>
-            <div class="space-y-4">
+              </section>
+              <section class="pf-sec" id="pfSecMedia">
+                <button type="button" class="pf-sec-h" onclick="pfToggle(this)" aria-expanded="true">
+                  <span class="pf-num">4</span><span class="pf-sec-t">Media &amp; Cover</span><span class="pf-sec-s">Cover, galeri, dan tautan sesuai tipe</span><i data-lucide="chevron-down" class="pf-chev w-4 h-4"></i>
+                </button>
+                <div class="pf-sec-b space-y-4">
             <div>
               <div class="flex items-center justify-between mb-1.5">
                 <label class="block text-xs font-medium text-appleDark">Foto Cover (Thumbnail Proyek)</label>
@@ -1891,7 +1870,25 @@
                 </button>
               </div>
             </div>
-
+            <!-- TAUTAN LINK OPSIONAL UNTUK FOTO/DRONE/FEED -->
+            <div>
+              <label class="block text-xs font-medium text-appleDark mb-1 flex items-center justify-between">
+                <span id="linkFieldLabel">Tautan Album Google Photos (Opsional)</span>
+                <span class="text-[10px] text-appleGray" id="linkFieldHint">Bisa dikosongkan jika foto terbatas</span>
+              </label>
+              <input 
+                type="url" 
+                id="inputLink" 
+                placeholder="https://photos.app.goo.gl/... atau https://youtube.com/..."
+                class="w-full text-xs sm:text-sm bg-white border border-appleBorder rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-foriorBrand/20 focus:border-foriorBrand transition-all"
+                onchange="handleVideoLinkChange(this.value)"
+              />
+            </div>
+              <div id="droneVideoField" class="hidden">
+                <label class="block text-[11px] font-medium text-appleDark mb-1">Video Aerial (YouTube, opsional)</label>
+                <input type="url" id="inputVideoLink" placeholder="https://youtu.be/..." class="w-full text-xs bg-white border border-appleBorder rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-foriorBrand/20 focus:border-foriorBrand transition-all" />
+                <p class="text-[10px] text-appleGray mt-1">Tampil di atas grid foto pada halaman detail drone.</p>
+              </div>
             <!-- Galeri Tambahan -->
             <div id="formGalleryWrapper">
               <div class="flex items-center justify-between mb-1">
@@ -1910,10 +1907,59 @@
 
               <div id="formGalleryPreviewContainer" class="mt-2.5 grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-4 xl:grid-cols-5 gap-2 max-h-72 overflow-y-auto p-1.5 rounded-xl bg-white border border-appleBorder empty:hidden"></div>
             </div>
-
-            </div>
-          </section>
                 </div>
+              </section>
+              <section class="pf-sec is-closed" id="pfSecMore">
+                <button type="button" class="pf-sec-h" onclick="pfToggle(this)" aria-expanded="false">
+                  <span class="pf-num"><i data-lucide="settings-2" class="w-3.5 h-3.5"></i></span><span class="pf-sec-t">Pengaturan Tambahan <small>(opsional)</small></span><span class="pf-sec-s">Tampil di section lain, info video</span><i data-lucide="chevron-down" class="pf-chev w-4 h-4"></i>
+                </button>
+                <div class="pf-sec-b space-y-4">
+            <div>
+              <span class="block text-xs font-medium text-appleDark mb-1">Tampil juga di section</span>
+              <div class="pm-also" id="alsoInBox">
+                <label data-t="foto"><input type="checkbox" name="alsoIn" value="foto" class="pm-chk"> Foto</label>
+                <label data-t="video"><input type="checkbox" name="alsoIn" value="video" class="pm-chk"> Video</label>
+                <label data-t="drone"><input type="checkbox" name="alsoIn" value="drone" class="pm-chk"> Drone</label>
+              </div>
+              <p class="text-[10px] text-appleGray mt-1">Proyek tetap satu, tapi muncul di beberapa section. Section Video hanya menampilkan proyek yang punya link video.</p>
+            </div>
+            <!-- INFO PROJECT VIDEO / SOSMED (OPSIONAL, kosong = tidak ditampilkan) -->
+            <div id="mediaMetaWrapper" class="hidden p-3 rounded-xl bg-neutral-50 border border-appleBorder space-y-2">
+              <div class="text-xs font-medium text-appleDark">Info Project Video/Sosmed <span class="text-[10px] text-appleGray font-normal">(opsional — kosong = tidak ditampilkan)</span></div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[11px] font-medium text-appleDark mb-1">Durasi</label>
+                  <input type="text" id="inputDuration" placeholder="2 menit 38 detik" class="w-full text-xs bg-white border border-appleBorder rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-foriorBrand/20 focus:border-foriorBrand transition-all" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-medium text-appleDark mb-1">Tahun</label>
+                  <input type="text" id="inputYear" placeholder="2026" class="w-full text-xs bg-white border border-appleBorder rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-foriorBrand/20 focus:border-foriorBrand transition-all" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-medium text-appleDark mb-1">Output</label>
+                  <input type="text" id="inputOutput" placeholder="Video Utama · Reels · Shorts" class="w-full text-xs bg-white border border-appleBorder rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-foriorBrand/20 focus:border-foriorBrand transition-all" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-medium text-appleDark mb-1">Layanan (pisah koma)</label>
+                  <input type="text" id="inputServices" placeholder="Video Production, Social Media Content" class="w-full text-xs bg-white border border-appleBorder rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-foriorBrand/20 focus:border-foriorBrand transition-all" />
+                </div>
+              </div>
+            </div>
+                </div>
+              </section>
+                </div>
+                <aside class="pf-prev" aria-label="Pratinjau portofolio">
+                  <h5>Pratinjau Portofolio</h5>
+                  <div class="pf-prev-card">
+                    <div class="pf-prev-img"><img id="pfPrevImg" alt="" hidden><span id="pfPrevNoImg">Belum ada cover</span><b id="pfPrevType">Foto</b></div>
+                    <div class="p-4">
+                      <div id="pfPrevTitle" class="pf-prev-title">Judul portofolio</div>
+                      <div id="pfPrevLoc" class="pf-prev-loc"></div>
+                      <div id="pfPrevCats" class="pf-prev-cats flex flex-wrap gap-1.5 mt-2"></div>
+                      <div id="pfPrevMeta" class="pf-prev-meta"></div>
+                    </div>
+                  </div>
+                </aside>
               </div>
 
               <!-- Action bar -->
@@ -1925,13 +1971,16 @@
               </svg>
               <span id="uploadProgressText">Memproses & mengunggah file...</span>
             </div>
-
-                <div class="flex items-center justify-end gap-2">
-                  <button type="button" id="cancelEditBtn" onclick="admBackToList()" class="whitespace-nowrap text-xs font-semibold text-appleDark border border-appleBorder bg-white px-4 py-2.5 rounded-xl hover:bg-neutral-50 transition-colors cursor-pointer">Batal</button>
-                  <button type="submit" id="submitBtn" class="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-violet-600 to-indigo-700 text-white text-sm font-semibold py-2.5 px-6 rounded-xl hover:opacity-90 transition-all shadow-md shadow-violet-600/25 cursor-pointer w-full sm:w-auto">
-                    <i data-lucide="check" class="w-4 h-4"></i>
-                    <span id="btnSubmitText">Simpan & Publikasikan</span>
-                  </button>
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <span id="pfAutosave" class="pf-auto" aria-live="polite"></span>
+                  <div class="flex items-center gap-2 ml-auto">
+                    <button type="button" id="cancelEditBtn" onclick="admBackToList()" class="pm-ghost">Batal</button>
+                    <button type="button" id="saveDraftBtn" onclick="pfSubmit('draft')" class="pm-ghost"><i data-lucide="file" class="w-4 h-4"></i>Simpan Draft</button>
+                    <button type="submit" id="submitBtn" onclick="document.getElementById('inputStatus').value = 'published'" class="pm-btn">
+                      <i data-lucide="send" class="w-4 h-4"></i>
+                      <span id="btnSubmitText">Simpan & Publikasikan</span>
+                    </button>
+                  </div>
                 </div>
               </div>
             </form>
@@ -5188,6 +5237,7 @@
     }
 
     function clearCoverImage() {
+      setTimeout(() => typeof pfPreview === "function" && pfPreview(), 0);
       pendingCoverFile = null;
       document.getElementById("coverFileNameDisplay").textContent = "";
       document.getElementById("inputImageUrl").value = "";
@@ -5444,6 +5494,7 @@
     }
 
     function toggleFormTypeFields() {
+      setTimeout(pfPreview, 0);
       const selectedType = document.querySelector('input[name="projectType"]:checked')?.value || 'foto';
       const sosmedSubtypeBox = document.getElementById("sosmedSubtypeWrapper");
       const galleryWrapper = document.getElementById("formGalleryWrapper");
@@ -5455,6 +5506,7 @@
       document.getElementById("droneVideoField").classList.toggle("hidden", selectedType !== 'drone');
       document.querySelectorAll("#alsoInBox label").forEach(l => { const own = l.dataset.t === selectedType; l.classList.toggle("hidden", own); if (own) l.querySelector("input").checked = false; });
       document.getElementById("mediaMetaWrapper").classList.toggle("hidden", !isMedia);
+      document.getElementById("videoThumbExtractBox").classList.toggle("hidden", !isMedia);
       document.getElementById("captionFieldLabel").textContent = selectedType === 'video' ? "Deskripsi / Tentang Project (Opsional)" : "Caption / Deskripsi (Opsional)";
 
       if (selectedType === 'reels') {
@@ -5961,6 +6013,7 @@
           const docId = editId || (type + "-" + Date.now());
           await dbInstance.collection("showcase_projects").doc(docId).set(projectData, { merge: true });
           showToast(editId ? "Portofolio diperbarui di Cloud!" : "Portofolio tersimpan di Firebase Storage & Cloud!");
+          pfClearDraft(editId);
           admSetDirty(false);
           admBackToList(true);
           setTimeout(checkBrokenImages, 1500);
@@ -5978,6 +6031,7 @@
     }
 
     function saveLocally(editId, projectData) {
+      pfClearDraft(editId);
       if (editId) {
         const idx = projects.findIndex(p => p.id === editId);
         if (idx !== -1) projects[idx] = { id: editId, ...projectData };
@@ -6049,9 +6103,11 @@
       renderFormGalleryPreview();
 
       document.getElementById("formHeaderTitle").textContent = "Edit Portofolio";
-      document.getElementById("btnSubmitText").textContent = "Simpan Perubahan";
+      document.getElementById("btnSubmitText").textContent = "Simpan & Publikasikan";
       admShow("form");
       admSetDirty(false);
+      pfPreview();
+      pfCheckDraft();
       const emptyItems = brokenItemsFor(item.id);
       if (emptyItems.length) {
         showToast(`${emptyItems.length} foto kosong ditandai merah. Hapus & upload ulang.`, "error");
@@ -6086,6 +6142,7 @@
     }
 
     function previewImageUrl(url) {
+      setTimeout(() => typeof pfPreview === "function" && pfPreview(), 0);
       const box = document.getElementById("imagePreviewContainer");
       const img = document.getElementById("imagePreview");
       if (url && (url.startsWith("http") || url.startsWith("data:image") || url.startsWith("blob:"))) {
@@ -6496,9 +6553,10 @@
       lucide.createIcons();
     }
     function admLeaveForm() {
+      if (pfAutoTimer) { clearTimeout(pfAutoTimer); pfAutoTimer = null; if (admDirty) pfAutosave(); }
       return !admDirty || confirm("Ada perubahan yang belum disimpan. Tinggalkan halaman ini?");
     }
-    function admNewProject() { if (!document.getElementById("projectForm").classList.contains("hidden") && !admLeaveForm()) return; resetForm(); admSetDirty(false); admShow("form"); }
+    function admNewProject() { if (!document.getElementById("projectForm").classList.contains("hidden") && !admLeaveForm()) return; resetForm(); admSetDirty(false); admShow("form"); pfPreview(); pfCheckDraft(); }
     function admBackToList(force) { if (!force && !document.getElementById("projectForm").classList.contains("hidden") && !admLeaveForm()) return; resetForm(); admSetDirty(false); admShow("list"); renderAdminList(); }
     function admOpen(view) { if (!document.getElementById("projectForm").classList.contains("hidden") && !admLeaveForm()) return; resetForm(); admSetDirty(false); admShow(view); view === "tags" ? renderAdminTags() : renderAdminStorage(); }
 
@@ -6512,8 +6570,99 @@
       el.className = "pm-dirty ml-auto" + (on ? " on" : saved ? " ok" : " hidden");
       el.textContent = on ? "● Belum disimpan" : saved ? "✓ Tersimpan" : "";
     }
-    document.addEventListener("input", e => { if (e.target.closest && e.target.closest("#projectForm")) admSetDirty(true); });
-    document.addEventListener("change", e => { if (e.target.closest && e.target.closest("#projectForm")) admSetDirty(true); });
+    document.addEventListener("input", e => { if (e.target.closest && e.target.closest("#projectForm")) { admSetDirty(true); pfQueueAutosave(); pfPreview(); } });
+    document.addEventListener("change", e => { if (e.target.closest && e.target.closest("#projectForm")) { admSetDirty(true); pfQueueAutosave(); pfPreview(); } });
+    document.addEventListener("click", e => { if (e.target.closest && e.target.closest("#formCategoryPillsContainer, #formGalleryPreviewContainer, #imagePreviewContainer")) setTimeout(() => { admSetDirty(true); pfQueueAutosave(); pfPreview(); }, 0); });
+
+    function pfToggle(btn) {
+      const sec = btn.closest(".pf-sec");
+      const closed = sec.classList.toggle("is-closed");
+      btn.setAttribute("aria-expanded", String(!closed));
+    }
+    function pfSubmit(status) {
+      document.getElementById("inputStatus").value = status;
+      document.getElementById("projectForm").requestSubmit();
+    }
+
+    // Pratinjau kartu portofolio, mengikuti isian form.
+    function pfPreview() {
+      const $ = id => document.getElementById(id);
+      if (!$("pfPrevTitle")) return;
+      const type = document.querySelector('input[name="projectType"]:checked')?.value || "foto";
+      const box = $("imagePreviewContainer"), src = box && !box.classList.contains("hidden") ? $("imagePreview").src : "";
+      $("pfPrevImg").hidden = !src; if (src) $("pfPrevImg").src = src;
+      $("pfPrevNoImg").hidden = !!src;
+      $("pfPrevType").textContent = (ADM_TYPES[type] || ADM_TYPES.foto)[0];
+      $("pfPrevTitle").textContent = $("inputTitle").value.trim() || "Judul portofolio";
+      $("pfPrevLoc").textContent = $("inputLocation").value.trim() ? "📍 " + $("inputLocation").value.trim() : "";
+      $("pfPrevCats").innerHTML = selectedFormCategories.map(c => `<span>${escHtml(c)}</span>`).join("");
+      const d = $("inputPublishDate").value;
+      $("pfPrevMeta").innerHTML = [(ADM_TYPES[type] || ADM_TYPES.foto)[0], ADM_STATUS[$("inputStatus").value] || "", d ? fmtDate(new Date(d + "T12:00:00").getTime()) : ""]
+        .filter(Boolean).map(x => `<span>${escHtml(x)}</span>`).join("<span>•</span>");
+    }
+
+    // Autosave: isian form disimpan otomatis di perangkat ini (bukan ke website) supaya tidak hilang.
+    // Website baru berubah saat klik Simpan Draft / Simpan & Publikasikan.
+    const pfDraftKey = id => "forior_pf_draft:" + (id || "new");
+    let pfAutoTimer = null;
+    function pfQueueAutosave() { clearTimeout(pfAutoTimer); pfAutoTimer = setTimeout(pfAutosave, 700); }
+    function pfAutosave() {
+      pfAutoTimer = null;
+      const form = document.getElementById("projectForm");
+      if (!form || form.classList.contains("hidden")) return;
+      const v = {};
+      form.querySelectorAll("input[id], select[id], textarea[id]").forEach(el => {
+        if (el.type !== "file" && el.type !== "hidden" && el.type !== "radio" && el.type !== "checkbox") v[el.id] = el.value;
+      });
+      const draft = {
+        t: Date.now(), v,
+        type: document.querySelector('input[name="projectType"]:checked')?.value || "foto",
+        subtype: document.querySelector('input[name="sosmedSubtype"]:checked')?.value || "feed",
+        alsoIn: [...document.querySelectorAll('input[name="alsoIn"]:checked')].map(c => c.value),
+        cats: [...selectedFormCategories],
+        gallery: pendingGalleryItems.filter(g => g.type === "url" && g.url && !g.url.startsWith("blob:")).map(g => g.url)
+      };
+      const unsavedFiles = (pendingCoverFile ? 1 : 0) + pendingGalleryItems.filter(g => g.type === "file").length;
+      try { localStorage.setItem(pfDraftKey(document.getElementById("editProjectId").value), JSON.stringify(draft)); } catch (_) { return pfAutoStatus("warn", "Autosave tidak tersedia di browser ini"); }
+      const time = new Date(draft.t).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+      pfAutoStatus("ok", `✓ Tersimpan otomatis di perangkat ini · ${time}${unsavedFiles ? ` <span class="text-appleGray">(${unsavedFiles} file baru belum ikut — klik Simpan untuk mengunggah)</span>` : ""}`);
+    }
+    function pfAutoStatus(kind, html) {
+      const el = document.getElementById("pfAutosave");
+      if (!el) return;
+      el.className = "pf-auto" + (kind ? " " + kind : "");
+      el.innerHTML = html || "";
+    }
+    function pfClearDraft(id) { try { localStorage.removeItem(pfDraftKey(id)); } catch (_) {} }
+    function pfCheckDraft() {
+      const id = document.getElementById("editProjectId").value;
+      let d = null;
+      try { d = JSON.parse(localStorage.getItem(pfDraftKey(id)) || "null"); } catch (_) {}
+      if (!d || !d.v) return pfAutoStatus("", "");
+      const when = new Date(d.t).toLocaleString("id-ID", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+      pfAutoStatus("warn", `Ada isian yang belum disimpan dari ${when}. <button type="button" onclick="pfRestoreDraft()">Pulihkan</button><button type="button" onclick="pfClearDraft(document.getElementById('editProjectId').value); pfAutoStatus('', '')">Buang</button>`);
+    }
+    function pfRestoreDraft() {
+      const id = document.getElementById("editProjectId").value;
+      let d = null;
+      try { d = JSON.parse(localStorage.getItem(pfDraftKey(id)) || "null"); } catch (_) {}
+      if (!d) return;
+      const set = (sel, val) => { const el = document.querySelector(sel); if (el) el.checked = val; };
+      set(`input[name="projectType"][value="${d.type}"]`, true);
+      toggleFormTypeFields();
+      if (d.type === "reels") { set(`input[name="sosmedSubtype"][value="${d.subtype}"]`, true); handleSosmedSubtypeChange(); }
+      Object.entries(d.v).forEach(([k, val]) => { const el = document.getElementById(k); if (el && k !== "editProjectId" && k !== "editOrigTs") el.value = val; });
+      if (d.v.selectBrand) handleBrandSelectChange(d.v.selectBrand);
+      document.querySelectorAll('input[name="alsoIn"]').forEach(c => { c.checked = (d.alsoIn || []).includes(c.value); });
+      selectedFormCategories = Array.isArray(d.cats) ? d.cats : selectedFormCategories;
+      renderFormCategoryPills();
+      previewImageUrl(d.v.inputImageUrl || "");
+      pendingGalleryItems = (d.gallery || []).map((u, i) => ({ id: "draft-" + i + "-" + Date.now(), type: "url", url: u, preview: u }));
+      renderFormGalleryPreview();
+      admSetDirty(true);
+      pfPreview();
+      pfAutoStatus("ok", "✓ Isian dipulihkan. Klik Simpan untuk menerapkannya ke website.");
+    }
 
     // Tanggal publish = urutan tampil. Tanggal tidak diubah -> timestamp lama dipertahankan;
     // diubah -> tanggal itu + jam sekarang (pilih hari ini = paling atas).
