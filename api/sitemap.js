@@ -49,7 +49,8 @@ module.exports = async function handler(req, res) {
   ];
 
   try {
-    const docs = await fetchAllProjects();
+    // Draft & Arsip tidak masuk sitemap.
+    const docs = (await fetchAllProjects()).filter(d => { const st = d && d.fields && d.fields.status && d.fields.status.stringValue; return !st || st === "published"; });
     const seen = new Set();
     // Video & sosmed: /video/<slug>, /sosmed/<slug> (slug sama dengan detailSlug() di api/p.js).
     const media = docs.map(d => {
