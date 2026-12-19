@@ -7,7 +7,8 @@ function isDataUrl(s) { return typeof s === "string" && s.startsWith("data:"); }
 
 module.exports = async function handler(req, res) {
   try {
-    const docs = await fetchAllProjects();
+    // Draft & Arsip disembunyikan dari pengunjung (admin membaca semua lewat Firestore langsung).
+    const docs = (await fetchAllProjects()).filter(p => !p.status || p.status === "published");
     const light = docs.map(p => {
       const v = p.timestamp || 0;
       const q = "id=" + encodeURIComponent(p.id) + "&v=" + v;

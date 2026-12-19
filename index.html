@@ -360,6 +360,88 @@
     .adm-nav { width:100%; display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:14px; font-size:13px; font-weight:500; color:#3A3A3F; text-align:left; cursor:pointer; transition:background .15s,color .15s; }
     .adm-nav:hover { background:#F6F5FB; }
     .adm-nav.is-active { background:#EFE9FF; color:#6D28D9; font-weight:600; }
+    /* ===== Dashboard admin (daftar tabel) ===== */
+    .ad-side { background:linear-gradient(180deg,#1E1450 0%,#2A1B6E 60%,#3B238F 100%); color:#D9D3F5; border:0; }
+    .ad-side .adm-nav { color:#D9D3F5; }
+    .ad-side .adm-nav:hover { background:rgba(255,255,255,.08); }
+    .ad-side .adm-nav.is-active { background:#7C3AED; color:#fff; box-shadow:0 8px 18px -8px rgba(124,58,237,.9); }
+    .ad-side .ad-sub { color:#BDB4E6; }
+    .ad-side .ad-sub:hover { background:rgba(255,255,255,.08); color:#fff; }
+    .ad-mtabs { display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; }
+    .ad-mtabs::-webkit-scrollbar { display:none; }
+    @media (min-width:1024px){ .ad-mtabs { display:none; } }
+    .ad-stats.hidden, .ad-bulk.hidden, .ad-dirty.hidden, .ad-mtabs.hidden { display:none; }
+    @media (max-width:639px){ .ad-stats { display:flex; overflow-x:auto; scrollbar-width:none; margin:0 -16px; padding:0 16px; } .ad-stats::-webkit-scrollbar { display:none; } .ad-stat { flex:0 0 auto; padding:10px 14px; gap:10px; } .ad-stat .ic { width:34px; height:34px; border-radius:11px; } .ad-stat b { font-size:18px; } }
+    .ad-mtabs button { flex-shrink:0; display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; padding:8px 12px; border-radius:999px; background:#fff; border:1px solid #E9E7F2; color:#3A3A3F; }
+    .ad-mtabs button.is-active { background:#7C3AED; border-color:#7C3AED; color:#fff; }
+    .ad-btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; font-size:14px; font-weight:600; padding:10px 18px; border-radius:14px; color:#fff; background:linear-gradient(90deg,#7C3AED,#4F46E5); box-shadow:0 8px 18px -8px rgba(124,58,237,.8); cursor:pointer; white-space:nowrap; }
+    .ad-btn:hover { opacity:.92; }
+    .ad-ghost { display:inline-flex; align-items:center; justify-content:center; gap:6px; font-size:12px; font-weight:600; padding:8px 12px; border-radius:12px; border:1px solid #E9E7F2; background:#fff; color:#1D1D1F; cursor:pointer; white-space:nowrap; }
+    .ad-ghost:hover { background:#F6F5FB; }
+    .ad-ghost.danger { color:#E11D48; }
+    .ad-seg { display:inline-flex; padding:3px; gap:2px; border:1px solid #E9E7F2; background:#fff; border-radius:14px; }
+    .ad-seg button { width:38px; height:34px; border-radius:11px; display:inline-flex; align-items:center; justify-content:center; color:#6E6E73; cursor:pointer; }
+    .ad-seg button.is-active { background:#7C3AED; color:#fff; }
+    .ad-stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+    @media (min-width:640px){ .ad-stats { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+    @media (min-width:1100px){ .ad-stats { grid-template-columns:repeat(5,minmax(0,1fr)); gap:14px; } }
+    .ad-stat { display:flex; align-items:center; gap:12px; background:#fff; border:1px solid #E9E7F2; border-radius:18px; padding:14px 16px; text-align:left; cursor:pointer; transition:border-color .15s, box-shadow .15s; }
+    .ad-stat:hover, .ad-stat.is-active { border-color:#C4B5FD; box-shadow:0 6px 18px -10px rgba(91,33,182,.45); }
+    .ad-stat i, .ad-stat svg { flex-shrink:0; }
+    .ad-stat .ic { width:42px; height:42px; border-radius:13px; display:inline-flex; align-items:center; justify-content:center; }
+    .ad-stat b { display:block; font-size:22px; line-height:1.1; font-weight:700; color:#1D1D1F; }
+    .ad-stat span.l { font-size:12.5px; color:#6E6E73; }
+    .ad-filters { display:grid; grid-template-columns:1fr; gap:8px; }
+    @media (min-width:768px){ .ad-filters { grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr)) auto; } }
+    .ad-in { width:100%; font-size:13px; background:#fff; border:1px solid #E9E7F2; border-radius:12px; padding:9px 12px; color:#1D1D1F; }
+    .ad-in:focus { outline:none; border-color:#8B5CF6; box-shadow:0 0 0 3px rgba(139,92,246,.15); }
+    .ad-table { width:100%; border-collapse:separate; border-spacing:0; font-size:13px; }
+    .ad-table th { text-align:left; font-size:12px; font-weight:600; color:#6E6E73; background:#F6F5FB; padding:10px 12px; white-space:nowrap; }
+    .ad-table th:first-child { border-radius:12px 0 0 12px; } .ad-table th:last-child { border-radius:0 12px 12px 0; text-align:right; }
+    .ad-table td { padding:10px 12px; border-bottom:1px solid #F0EEF6; vertical-align:middle; }
+    .ad-table tr:hover td { background:#FBFAFE; }
+    .ad-table tr.is-sel td { background:#F5F1FF; }
+    .ad-thumb { width:72px; height:50px; border-radius:10px; object-fit:cover; background:#EEE; flex-shrink:0; }
+    .ad-title { font-weight:600; color:#1D1D1F; cursor:pointer; }
+    .ad-title:hover { color:#6D28D9; }
+    .ad-badge { display:inline-flex; align-items:center; font-size:10px; font-weight:700; letter-spacing:.02em; padding:2px 7px; border-radius:6px; text-transform:uppercase; }
+    .ad-tag { display:inline-flex; font-size:10.5px; padding:2px 7px; border-radius:6px; background:#F2F1F6; color:#6E6E73; }
+    .ad-assets { display:flex; gap:12px; color:#3A3A3F; font-weight:500; white-space:nowrap; }
+    .ad-assets span { display:inline-flex; align-items:center; gap:5px; }
+    .ad-st { font-size:11.5px; font-weight:600; }
+    .ad-st.published { color:#059669; } .ad-st.draft { color:#B45309; } .ad-st.archived { color:#6E6E73; }
+    .ad-act { width:34px; height:34px; border-radius:11px; border:1px solid #E9E7F2; background:#fff; display:inline-flex; align-items:center; justify-content:center; color:#1D1D1F; cursor:pointer; }
+    .ad-act:hover { background:#F6F5FB; }
+    .ad-chk { width:16px; height:16px; accent-color:#7C3AED; cursor:pointer; }
+    .ad-mlist { display:grid; grid-template-columns:minmax(0,1fr); gap:10px; }
+    .ad-mrow { display:flex; gap:12px; align-items:flex-start; padding:12px; background:#fff; border:1px solid #E9E7F2; border-radius:16px; }
+    .ad-mrow.is-sel { border-color:#C4B5FD; background:#F8F5FF; }
+    .ad-mrow .ad-thumb { width:56px; height:56px; }
+    .ad-mrow .ad-act { width:30px; height:30px; border-radius:9px; }
+    .ad-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    @media (min-width:900px){ .ad-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+    @media (min-width:1280px){ .ad-grid { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+    .ad-gcard { position:relative; background:#fff; border:1px solid #E9E7F2; border-radius:18px; overflow:hidden; }
+    .ad-gcard.is-sel { border-color:#8B5CF6; box-shadow:0 0 0 2px rgba(139,92,246,.35); }
+    .ad-gcard img { width:100%; aspect-ratio:4/3; object-fit:cover; background:#EEE; cursor:pointer; display:block; }
+    .ad-gcard .ad-chk { position:absolute; top:10px; left:10px; }
+    .ad-pager { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; font-size:13px; color:#6E6E73; }
+    .ad-pg { min-width:34px; height:34px; padding:0 6px; border-radius:10px; display:inline-flex; align-items:center; justify-content:center; font-weight:600; color:#3A3A3F; cursor:pointer; }
+    .ad-pg:hover { background:#F6F5FB; }
+    .ad-pg.is-active { background:#7C3AED; color:#fff; }
+    .ad-pg[disabled] { opacity:.35; cursor:default; }
+    .ad-bulk { display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:10px 12px; border-radius:14px; background:#F1ECFF; border:1px solid #DDD3FE; font-size:13px; color:#4C1D95; }
+    .ad-menu { position:fixed; z-index:80; min-width:170px; background:#fff; border:1px solid #E9E7F2; border-radius:14px; box-shadow:0 18px 40px -12px rgba(20,12,60,.35); padding:6px; }
+    .ad-menu button { width:100%; display:flex; align-items:center; gap:8px; padding:9px 10px; border-radius:10px; font-size:13px; color:#1D1D1F; text-align:left; cursor:pointer; }
+    .ad-menu button:hover { background:#F6F5FB; }
+    .ad-menu button.danger { color:#E11D48; }
+    .ad-dirty { display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:600; padding:3px 9px; border-radius:999px; }
+    .ad-dirty.on { background:#FEF3C7; color:#92400E; } .ad-dirty.ok { background:#D1FAE5; color:#065F46; }
+    .ad-also { display:flex; flex-wrap:wrap; gap:8px; }
+    .ad-also label { display:inline-flex; align-items:center; gap:6px; font-size:12px; padding:7px 11px; border:1px solid #E9E7F2; border-radius:11px; background:#fff; cursor:pointer; }
+    .ad-also label:has(input:checked) { border-color:#8B5CF6; background:#F5F1FF; color:#5B21B6; font-weight:600; }
+    .ad-kv { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 12px; border-radius:12px; border:1px solid #F0EEF6; font-size:13px; cursor:pointer; }
+    .ad-kv:hover { background:#F6F5FB; border-color:#E9E7F2; }
     .adm #projectForm input[type=text], .adm #projectForm input[type=url], .adm #projectForm select, .adm #projectForm textarea { font-size:14px; border-radius:12px; }
     /* ===== Header: menu berwarna ===== */
     .tn { --c:#7C3AED; --t:rgba(124,58,237,.09); display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:600; padding:8px 14px; border-radius:999px; color:var(--c); background:var(--t); transition:all .2s; white-space:nowrap; }
@@ -1514,14 +1596,16 @@
 
       <div class="flex-1 min-h-0 flex">
         <!-- Sidebar navigasi (desktop) -->
-        <aside class="hidden lg:flex w-60 shrink-0 flex-col gap-1 bg-white border-r border-appleBorder p-4">
-          <button type="button" onclick="admBackToList()" data-view="list" class="adm-nav is-active"><i data-lucide="layout-grid" class="w-4 h-4"></i><span>Daftar Portofolio</span></button>
+        <aside class="ad-side hidden lg:flex w-60 shrink-0 flex-col gap-1 p-4">
+          <button type="button" onclick="admBackToList()" data-view="list" class="adm-nav is-active"><i data-lucide="folder" class="w-4 h-4"></i><span>Kelola Portofolio</span></button>
           <button type="button" onclick="admNewProject()" data-view="form" class="adm-nav"><i data-lucide="plus-circle" class="w-4 h-4"></i><span>Tambah Portofolio</span></button>
-          <div class="mt-auto pt-4 border-t border-appleBorder space-y-1">
-            <button onclick="restoreFromDeviceCache()" class="w-full flex items-center gap-2 text-xs text-emerald-700 hover:bg-emerald-50 font-medium px-3 py-2 rounded-xl transition-colors cursor-pointer">
+          <button type="button" onclick="admOpen('tags')" data-view="tags" class="adm-nav"><i data-lucide="tag" class="w-4 h-4"></i><span>Kategori &amp; Tag</span></button>
+          <button type="button" onclick="admOpen('storage')" data-view="storage" class="adm-nav"><i data-lucide="database" class="w-4 h-4"></i><span>Storage</span></button>
+          <div class="mt-auto pt-4 border-t border-white/10 space-y-1">
+            <button onclick="restoreFromDeviceCache()" class="ad-sub w-full flex items-center gap-2 text-xs font-medium px-3 py-2 rounded-xl transition-colors cursor-pointer">
               <i data-lucide="cloud-upload" class="w-3.5 h-3.5"></i> Pulihkan dari Perangkat
             </button>
-            <button onclick="promptResetData()" class="w-full flex items-center gap-2 text-xs text-appleGray hover:text-appleDark hover:bg-neutral-50 px-3 py-2 rounded-xl transition-colors cursor-pointer">
+            <button onclick="promptResetData()" class="ad-sub w-full flex items-center gap-2 text-xs px-3 py-2 rounded-xl transition-colors cursor-pointer">
               <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset Data Awal
             </button>
           </div>
@@ -1533,6 +1617,14 @@
             <!-- Notifikasi foto kosong yang perlu di-upload ulang (diisi oleh checkBrokenImages) -->
             <div id="brokenImagesAlert" class="hidden"></div>
 
+            <!-- Navigasi admin (HP & tablet) -->
+            <div class="ad-mtabs lg:hidden" role="tablist">
+              <button type="button" data-view="list" onclick="admBackToList()" class="is-active"><i data-lucide="folder" class="w-3.5 h-3.5"></i>Portofolio</button>
+              <button type="button" data-view="form" onclick="admNewProject()"><i data-lucide="plus-circle" class="w-3.5 h-3.5"></i>Tambah</button>
+              <button type="button" data-view="tags" onclick="admOpen('tags')"><i data-lucide="tag" class="w-3.5 h-3.5"></i>Kategori &amp; Tag</button>
+              <button type="button" data-view="storage" onclick="admOpen('storage')"><i data-lucide="database" class="w-3.5 h-3.5"></i>Storage</button>
+            </div>
+
             <form id="projectForm" onsubmit="handleSaveProject(event)" class="hidden">
               <input type="hidden" id="editProjectId" value="">
               <input type="hidden" id="editOrigTs" value="">
@@ -1542,6 +1634,7 @@
                   <p class="text-[11px] text-appleGray">Daftar Portofolio /</p>
                   <h4 id="formHeaderTitle" class="text-lg sm:text-xl font-bold tracking-tight text-appleDark truncate">Tambah Portofolio Baru</h4>
                 </div>
+                <span id="formDirty" class="ad-dirty ml-auto hidden" aria-live="polite"></span>
               </div>
               <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
                 <div class="space-y-5 min-w-0">
@@ -1614,10 +1707,30 @@
               />
             </div>
 
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="inputPublishDate" class="block text-xs font-medium text-appleDark mb-1">Tanggal Publish</label>
+                <input type="date" id="inputPublishDate" required class="w-full text-xs sm:text-sm bg-white border border-appleBorder rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-foriorBrand/20 focus:border-foriorBrand transition-all" />
+              </div>
+              <div>
+                <label for="inputStatus" class="block text-xs font-medium text-appleDark mb-1">Status</label>
+                <select id="inputStatus" class="w-full text-xs sm:text-sm bg-white border border-appleBorder rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-foriorBrand/20 focus:border-foriorBrand transition-all cursor-pointer">
+                  <option value="published">Published — tampil di website</option>
+                  <option value="draft">Draft — disembunyikan</option>
+                  <option value="archived">Arsip — disembunyikan</option>
+                </select>
+              </div>
+              <p class="sm:col-span-2 text-[10px] text-appleGray -mt-1">Tanggal publish menentukan urutan (terbaru paling atas). Menyimpan perubahan tidak mengubah urutan, kecuali tanggalnya diganti.</p>
+            </div>
+
             <div>
-              <label for="inputPublishDate" class="block text-xs font-medium text-appleDark mb-1">Tanggal Publish</label>
-              <input type="date" id="inputPublishDate" required class="w-full text-xs sm:text-sm bg-white border border-appleBorder rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-foriorBrand/20 focus:border-foriorBrand transition-all" />
-              <p class="text-[10px] text-appleGray mt-1">Menentukan urutan di website (terbaru tampil paling atas). Menyimpan perubahan tidak mengubah urutan, kecuali tanggal ini diganti.</p>
+              <span class="block text-xs font-medium text-appleDark mb-1">Tampil juga di section</span>
+              <div class="ad-also" id="alsoInBox">
+                <label data-t="foto"><input type="checkbox" name="alsoIn" value="foto" class="ad-chk"> Foto</label>
+                <label data-t="video"><input type="checkbox" name="alsoIn" value="video" class="ad-chk"> Video</label>
+                <label data-t="drone"><input type="checkbox" name="alsoIn" value="drone" class="ad-chk"> Drone</label>
+              </div>
+              <p class="text-[10px] text-appleGray mt-1">Proyek tetap satu, tapi muncul di beberapa section. Section Video hanya menampilkan proyek yang punya link video.</p>
             </div>
 
             <!-- DROPDOWN PILIHAN BRAND / TAMBAH BRAND BARU -->
@@ -1825,27 +1938,55 @@
 
             <div id="admListHead" class="flex items-center justify-between gap-3 flex-wrap">
               <div>
-                <h4 class="text-lg sm:text-xl font-bold tracking-tight text-appleDark">Daftar Portofolio</h4>
-                <p id="admListSummary" class="text-xs text-appleGray mt-0.5"></p>
+                <h4 class="text-xl sm:text-2xl font-bold tracking-tight text-appleDark">Daftar Portofolio</h4>
+                <p id="admListSummary" class="text-xs sm:text-sm text-appleGray mt-0.5"></p>
               </div>
-              <button type="button" onclick="admNewProject()" class="inline-flex items-center gap-2 bg-gradient-to-r from-violet-600 to-indigo-700 text-white text-sm font-semibold py-2.5 px-4 rounded-xl hover:opacity-90 shadow-md shadow-violet-600/25 cursor-pointer"><i data-lucide="plus" class="w-4 h-4"></i> Tambah Portofolio</button>
-            </div>
-            <section id="admSecList" class="adm-card scroll-mt-4">
-              <div class="flex items-center justify-between gap-3 flex-wrap mb-4">
-                <div class="relative flex-1 min-w-[180px] max-w-sm">
-                  <i data-lucide="search" class="w-3.5 h-3.5 text-appleGray absolute left-3 top-1/2 -translate-y-1/2"></i>
-                  <input type="search" id="adminSearch" oninput="renderAdminList()" placeholder="Cari judul, lokasi, brand..." aria-label="Cari portofolio" class="w-full text-xs bg-white border border-appleBorder rounded-xl pl-8 pr-3 py-2 focus:outline-none focus:ring-2 focus:ring-foriorBrand/20 focus:border-foriorBrand" />
+              <div class="flex items-center gap-2">
+                <div class="ad-seg" role="group" aria-label="Tampilan">
+                  <button type="button" data-layout="grid" onclick="admSetLayout('grid')" aria-label="Tampilan grid" title="Grid"><i data-lucide="layout-grid" class="w-4 h-4"></i></button>
+                  <button type="button" data-layout="list" onclick="admSetLayout('list')" aria-label="Tampilan list" title="List"><i data-lucide="list" class="w-4 h-4"></i></button>
                 </div>
-            <div class="flex items-center gap-1 bg-neutral-100 p-0.5 rounded-lg border border-appleBorder flex-wrap">
-              <button type="button" onclick="setAdminListFilter('all', this)" class="admin-tab-btn text-[10px] font-medium px-2 py-0.5 rounded-md bg-white shadow-xs text-appleDark">Semua</button>
-              <button type="button" onclick="setAdminListFilter('foto', this)" class="admin-tab-btn text-[10px] font-medium px-2 py-0.5 rounded-md text-appleGray hover:text-appleDark">Foto</button>
-              <button type="button" onclick="setAdminListFilter('video', this)" class="admin-tab-btn text-[10px] font-medium px-2 py-0.5 rounded-md text-appleGray hover:text-appleDark">Video</button>
-              <button type="button" onclick="setAdminListFilter('reels', this)" class="admin-tab-btn text-[10px] font-medium px-2 py-0.5 rounded-md text-appleGray hover:text-appleDark">Sosmed</button>
-              <button type="button" onclick="setAdminListFilter('drone', this)" class="admin-tab-btn text-[10px] font-medium px-2 py-0.5 rounded-md text-appleGray hover:text-appleDark">Drone</button>
-              <button type="button" onclick="setAdminListFilter('v360', this)" class="admin-tab-btn text-[10px] font-medium px-2 py-0.5 rounded-md text-appleGray hover:text-appleDark">360</button>
+                <button type="button" onclick="admNewProject()" class="ad-btn"><i data-lucide="plus" class="w-4 h-4"></i> Tambah Portofolio</button>
+              </div>
             </div>
-          </div>
-              <div id="adminProjectList" class="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-2.5"></div>
+
+            <div id="admStats" class="ad-stats"></div>
+
+            <section id="admSecList" class="adm-card space-y-4">
+              <div class="ad-filters">
+                <div class="relative">
+                  <i data-lucide="search" class="w-4 h-4 text-appleGray absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                  <input type="search" id="adminSearch" oninput="admSet('q', this.value)" placeholder="Cari judul, lokasi, atau tag..." aria-label="Cari portofolio" class="ad-in" style="padding-left:34px" />
+                </div>
+                <select id="adFType" class="ad-in" aria-label="Filter tipe" onchange="admSet('type', this.value)">
+                  <option value="all">Semua Tipe</option><option value="foto">Foto</option><option value="video">Video</option><option value="reels">Sosmed</option><option value="drone">Drone</option><option value="v360">Tour 360</option>
+                </select>
+                <select id="adFLoc" class="ad-in" aria-label="Filter lokasi" onchange="admSet('loc', this.value)"></select>
+                <select id="adFSort" class="ad-in" aria-label="Urutkan" onchange="admSet('sort', this.value)">
+                  <option value="new">Terbaru</option><option value="old">Terlama</option><option value="az">Judul A–Z</option>
+                </select>
+                <button type="button" id="adFMoreBtn" onclick="admToggleMore()" class="ad-ghost" aria-expanded="false" title="Filter tambahan"><i data-lucide="sliders-horizontal" class="w-4 h-4"></i><span class="md:hidden">Filter lainnya</span></button>
+              </div>
+              <div id="adFMore" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <select id="adFStatus" class="ad-in" aria-label="Filter status" onchange="admSet('status', this.value)">
+                  <option value="all">Semua status</option><option value="published">Published</option><option value="draft">Draft</option><option value="archived">Arsip</option>
+                </select>
+                <select id="adFCat" class="ad-in" aria-label="Filter kategori" onchange="admSet('cat', this.value)"></select>
+                <select id="adFBrand" class="ad-in" aria-label="Filter brand" onchange="admSet('brand', this.value)"></select>
+              </div>
+              <div id="adBulk" class="ad-bulk hidden"></div>
+              <div id="adminProjectList"></div>
+              <div id="adPager" class="ad-pager"></div>
+            </section>
+
+            <section id="admViewTags" class="hidden space-y-4">
+              <div><h4 class="text-xl sm:text-2xl font-bold tracking-tight text-appleDark">Kategori &amp; Tag</h4><p class="text-xs sm:text-sm text-appleGray mt-0.5">Klik salah satu untuk melihat proyeknya di daftar.</p></div>
+              <div class="grid grid-cols-1 lg:grid-cols-3 gap-4" id="adTagsBody"></div>
+            </section>
+
+            <section id="admViewStorage" class="hidden space-y-4">
+              <div><h4 class="text-xl sm:text-2xl font-bold tracking-tight text-appleDark">Storage</h4><p class="text-xs sm:text-sm text-appleGray mt-0.5">Ringkasan foto yang dipakai portofolio.</p></div>
+              <div id="adStorageBody" class="space-y-4"></div>
             </section>
 
             <div id="admListFoot" class="lg:hidden flex items-center justify-between text-xs text-appleGray gap-2 pb-2">
@@ -1857,6 +1998,8 @@
       </div>
     </div>
   </div>
+
+  <div id="adMenu" class="ad-menu hidden" role="menu"></div>
 
   <!-- Modal Konfirmasi Hapus Proyek -->
   <div id="confirmModal" class="fixed inset-0 z-50 invisible opacity-0 transition-all duration-200 flex items-center justify-center p-4">
@@ -2253,6 +2396,10 @@
         .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80);
     }
     function isFotoProject(p) { return !!p && (!p.type || p.type === "foto"); }
+    // Draft/Arsip disembunyikan dari website. alsoIn = section tambahan (Foto/Video/Drone) untuk proyek yang sama.
+    const isLive = p => !!p && (!p.status || p.status === "published");
+    const inSection = (p, t) => isLive(p) && ((p.type || "foto") === t || (Array.isArray(p.alsoIn) && p.alsoIn.includes(t)));
+    const videoUrlOf = p => p.type === "video" ? (p.link || "") : droneVideoLink(p);
 
     function qMeta(attr, name) { return document.querySelector('meta[' + attr + '="' + name + '"]'); }
     function setMetaContent(attr, name, val) { const m = qMeta(attr, name); if (m) m.setAttribute("content", val); }
@@ -2929,7 +3076,7 @@
 
     function getProjectsForBrand(brandConfig) {
       if (!brandConfig) return [];
-      return projects.filter(p => {
+      return projects.filter(p => isLive(p)).filter(p => {
         if (p.brand && createSlug(p.brand) === brandConfig.slug) return true;
         const fullText = `${p.title || ''} ${p.location || ''} ${p.brand || ''}`.toLowerCase();
         return (brandConfig.keywords || []).some(k => fullText.includes(k.toLowerCase()));
@@ -3200,7 +3347,7 @@
       const container = document.getElementById("categoryFilterContainer");
       if (!container) return;
 
-      const photoProjects = projects.filter(p => (!p.type || p.type === 'foto'));
+      const photoProjects = projects.filter(p => inSection(p, 'foto'));
 
       const categoryCounts = {};
       photoProjects.forEach(p => {
@@ -3324,7 +3471,7 @@
       const grid = document.getElementById("v360Grid");
       if (!grid || !isDataLoaded) return;
       if (!v360Remote) loadV360Remote();
-      const list = projects.filter(p => p.type === "v360");
+      const list = projects.filter(p => p.type === "v360" && isLive(p));
       const remote = v360Remote || [];
       const total = list.length + remote.length;
       document.getElementById("v360Count").textContent = total ? total + " Tur 360°" : v360Remote ? "Segera hadir" : "Memuat...";
@@ -3411,7 +3558,7 @@
       if (!grid || !isDataLoaded) return;
       document.querySelectorAll("#karyaPills .kp-pill").forEach(b => b.classList.toggle("is-active", b.dataset.kp === karyaFilter));
       const want = KARYA_GROUPS[karyaFilter];
-      const list = projects.filter(p => p.image && p.type !== "reels" && !deadImageUrls.has(p.image)
+      const list = projects.filter(p => isLive(p) && p.image && p.type !== "reels" && !deadImageUrls.has(p.image)
         && (!want || getProjectCategories(p).some(c => want.includes(c)))).slice(0, 6);
       grid.innerHTML = list.length ? list.map(p => `
         <button type="button" onclick="handleBrandItemClick('${p.id}')" class="kp-card group text-left">
@@ -3574,7 +3721,7 @@
 
       renderCategoryFilters();
 
-      const photoProjects = projects.filter(p => (!p.type || p.type === 'foto'));
+      const photoProjects = projects.filter(p => inSection(p, 'foto'));
       const filtered = photoProjects.filter(p => projectMatchesCategory(p, activeCategory));
 
       document.getElementById("photoProjectCount").textContent = filtered.length;
@@ -3599,11 +3746,12 @@
         `).join("");
 
         const slug = slugifyTitle(item.title);
+        const href = isFotoProject(item) ? "/foto/" + slug : (detailKind(item) ? detailPath(item) : "/foto/" + slug);
 
         return `
         <a
-          href="/foto/${slug}"
-          onclick="event.preventDefault(); navigateTo('/foto/${slug}')"
+          href="${href}"
+          onclick="event.preventDefault(); ${isFotoProject(item) ? `navigateTo('/foto/${slug}')` : `handleBrandItemClick('${item.id}')`}"
           aria-label="${item.title} — ${item.location || 'Indonesia'}"
           class="project-card group block cursor-pointer bg-appleCard rounded-[26px] p-3 border border-black/[0.04] shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 outline-none">
           
@@ -3678,7 +3826,7 @@
 
       if (!isDataLoaded) return;
 
-      const videoProjects = projects.filter(p => p.type === 'video');
+      const videoProjects = projects.filter(p => inSection(p, 'video') && videoUrlOf(p));
       document.getElementById("videoProjectCount").textContent = videoProjects.length;
 
       if (videoProjects.length === 0) {
@@ -3703,10 +3851,10 @@
         <div 
           role="button"
           tabindex="0"
-          onclick="openMediaDetail('${item.id}')"
+          onclick="handleBrandItemClick('${item.id}')"
           class="project-card group block cursor-pointer bg-appleCard rounded-[26px] p-3 border border-black/[0.04] shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 outline-none">
           
-          <div class="project-img-container relative w-full aspect-video rounded-[20px] overflow-hidden bg-neutral-900" data-yt-link="${escHtml(item.link || "")}">
+          <div class="project-img-container relative w-full aspect-video rounded-[20px] overflow-hidden bg-neutral-900" data-yt-link="${escHtml(videoUrlOf(item))}">
             <img 
               src="${optImg(item.image, 828)}" 
               srcset="${optSrcset(item.image)}" 
@@ -3807,7 +3955,7 @@
       if (!isDataLoaded) return;
 
       const isSubpage = currentRoute === "/sosmed";
-      let allSosmedProjects = projects.filter(p => p.type === 'reels');
+      let allSosmedProjects = projects.filter(p => p.type === 'reels' && isLive(p));
 
       document.getElementById("reelsProjectCount").textContent = allSosmedProjects.length;
 
@@ -4080,7 +4228,7 @@
 
       if (!isDataLoaded) return;
 
-      const droneProjects = projects.filter(p => p.type === 'drone');
+      const droneProjects = projects.filter(p => inSection(p, 'drone'));
       document.getElementById("droneProjectCount").textContent = droneProjects.length;
 
       if (droneProjects.length === 0) {
@@ -4185,7 +4333,7 @@
     function handleDroneClick(id) {
       const item = projects.find(p => p.id === id);
       if (!item) return;
-      return openMediaDetail(id);
+      return handleBrandItemClick(id);
 
       if (item.link && (item.link.includes("youtube") || item.link.includes("youtu.be") || item.link.endsWith(".mp4"))) {
         openVideoModal(id);
@@ -4624,7 +4772,7 @@
     function dronePageHtml(p) {
       const video = droneVideoLink(p);
       const photos = isDroneVideo(p) ? [] : [p.image, ...(Array.isArray(p.gallery) ? p.gallery : [])].filter((u, i, a) => u && a.indexOf(u) === i);
-      const related = projects.filter(o => o.type === "drone" && o.id !== p.id).slice(0, 6);
+      const related = projects.filter(o => inSection(o, "drone") && o.id !== p.id).slice(0, 6);
       const link = mediaLinkLabel(video);
       return `${mediaHeroHtml(p, video ? "Aerial Video" : "Drone & Aerial", video || "")}
       <section class="mv-about">
@@ -5305,6 +5453,7 @@
       const captionWrapper = document.getElementById("captionFieldWrapper");
       const isMedia = selectedType === 'video' || selectedType === 'reels' || selectedType === 'drone';
       document.getElementById("droneVideoField").classList.toggle("hidden", selectedType !== 'drone');
+      document.querySelectorAll("#alsoInBox label").forEach(l => { const own = l.dataset.t === selectedType; l.classList.toggle("hidden", own); if (own) l.querySelector("input").checked = false; });
       document.getElementById("mediaMetaWrapper").classList.toggle("hidden", !isMedia);
       document.getElementById("captionFieldLabel").textContent = selectedType === 'video' ? "Deskripsi / Tentang Project (Opsional)" : "Caption / Deskripsi (Opsional)";
 
@@ -5359,82 +5508,357 @@
       }
     }
 
-    function setAdminListFilter(type, btnEl) {
-      adminFilterType = type;
-      document.querySelectorAll(".admin-tab-btn").forEach(btn => {
-        btn.classList.remove("bg-white", "shadow-xs", "text-appleDark");
-        btn.classList.add("text-appleGray");
-      });
-      if (btnEl) {
-        btnEl.classList.add("bg-white", "shadow-xs", "text-appleDark");
-        btnEl.classList.remove("text-appleGray");
-      }
+    // ===== Dashboard admin: daftar portofolio (tabel/grid, filter, pagination, aksi massal) =====
+    const adm = { q: "", type: "all", loc: "all", sort: "new", status: "all", cat: "all", brand: "all", page: 1, per: 10, layout: "list", sel: new Set() };
+    try { const sv = JSON.parse(localStorage.getItem("forior_adm_prefs") || "{}"); if ([10, 25, 50].includes(sv.per)) adm.per = sv.per; if (sv.layout === "grid") adm.layout = "grid"; } catch (_) {}
+    const admSavePrefs = () => { try { localStorage.setItem("forior_adm_prefs", JSON.stringify({ per: adm.per, layout: adm.layout })); } catch (_) {} };
+    const ADM_TYPES = { foto: ["Foto", "#EFF6FF", "#2563EB", "image"], video: ["Video", "#FFF1F2", "#E11D48", "circle-play"], reels: ["Sosmed", "#FAF5FF", "#9333EA", "smartphone"], drone: ["Drone", "#ECFDF5", "#059669", "plane"], v360: ["Tour 360", "#F5F3FF", "#7C3AED", "rotate-3d"] };
+    const ADM_STATUS = { published: "Dipublikasikan", draft: "Draft", archived: "Diarsipkan" };
+    const statusOf = p => p.status === "draft" || p.status === "archived" ? p.status : "published";
+    const regionOf = p => { const parts = String(p.location || "").split(",").map(x => x.trim()).filter(Boolean); return parts.length ? parts[parts.length - 1] : "Tanpa lokasi"; };
+    const typeOf = p => p.type || "foto";
+    function assetsOf(p) {
+      const t = typeOf(p);
+      const photos = (t === "foto" || t === "drone" || t === "v360" || (t === "reels" && p.subtype === "feed"))
+        ? new Set([p.image, ...(Array.isArray(p.gallery) ? p.gallery : [])].filter(Boolean)).size : 0;
+      const videos = (t === "video" || (t === "reels" && p.subtype !== "feed") ? !!p.link : t === "drone" && !!droneVideoLink(p)) ? 1 : 0;
+      return { photos: t === "drone" && isDroneVideo(p) ? 0 : photos, videos, tour: t === "v360" ? 1 : 0 };
+    }
+    function previewUrlOf(p) {
+      if (detailKind(p)) return detailPath(p);
+      if (typeOf(p) === "v360") return "/virtual-360";
+      return "/foto/" + slugifyTitle(p.title);
+    }
+    const fmtDate = ts => ts ? new Date(ts).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" }) : "-";
+
+    function admSet(key, val) {
+      adm[key] = val; adm.page = 1;
+      if (key === "type") document.querySelectorAll("#admStats .ad-stat").forEach(b => b.classList.toggle("is-active", b.dataset.t === val));
       renderAdminList();
+    }
+    function admSetLayout(l) { adm.layout = l; admSavePrefs(); renderAdminList(); }
+    function admToggleMore() {
+      const box = document.getElementById("adFMore"), btn = document.getElementById("adFMoreBtn");
+      const open = box.classList.toggle("hidden") === false;
+      btn.setAttribute("aria-expanded", String(open));
+    }
+    function setAdminListFilter(type) { admSet("type", type); } // kompatibel dengan pemanggil lama
+
+    function admFiltered() {
+      const list = Array.isArray(projects) ? projects : [];
+      const q = adm.q.trim().toLowerCase();
+      const out = list.filter(p =>
+        (adm.type === "all" || typeOf(p) === adm.type || (Array.isArray(p.alsoIn) && p.alsoIn.includes(adm.type))) &&
+        (adm.loc === "all" || regionOf(p) === adm.loc) &&
+        (adm.status === "all" || statusOf(p) === adm.status) &&
+        (adm.cat === "all" || getProjectCategories(p).includes(adm.cat)) &&
+        (adm.brand === "all" || (p.brand || "") === adm.brand) &&
+        (!q || [p.title, p.location, p.brand, ...getProjectCategories(p)].some(v => String(v || "").toLowerCase().includes(q))));
+      const ts = p => p.timestamp || 0;
+      return out.sort(adm.sort === "old" ? (a, b) => ts(a) - ts(b) : adm.sort === "az" ? (a, b) => String(a.title).localeCompare(String(b.title), "id") : (a, b) => ts(b) - ts(a));
+    }
+
+    function admFillSelect(id, label, values, current) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const html = `<option value="all">${label}</option>` + values.map(v => `<option value="${escHtml(v)}"${v === current ? " selected" : ""}>${escHtml(v)}</option>`).join("");
+      if (el.dataset.h !== html) { el.innerHTML = html; el.dataset.h = html; }
+      el.value = values.includes(current) ? current : "all";
     }
 
     function renderAdminList() {
       const container = document.getElementById("adminProjectList");
       if (!container) return;
       if (!sessionStorage.getItem("forior_admin_logged")) { container.innerHTML = ""; return; }
+      const all = Array.isArray(projects) ? projects : [];
+      const cnt = t => all.filter(p => typeOf(p) === t).length;
 
-      const listProjects = Array.isArray(projects) ? projects : [];
-      const q = (document.getElementById("adminSearch")?.value || "").trim().toLowerCase();
-      const summary = document.getElementById("admListSummary");
-      if (summary) {
-        const n = t => listProjects.filter(p => (p.type || 'foto') === t).length;
-        summary.textContent = `${listProjects.length} proyek · Foto ${n('foto')} · Video ${n('video')} · Sosmed ${n('reels')} · Drone ${n('drone')} · 360 ${n('v360')}`;
-      }
-      const filtered = listProjects
-        .filter(p => adminFilterType === "all" || (p.type || 'foto') === adminFilterType)
-        .filter(p => !q || [p.title, p.location, p.brand].some(v => String(v || "").toLowerCase().includes(q)));
+      document.getElementById("admListSummary").textContent =
+        `${all.length} proyek · ${cnt("foto")} foto · ${cnt("video")} video · ${cnt("reels")} sosmed · ${cnt("drone")} drone · ${cnt("v360")} tour 360`;
+      const stat = (t, n, label, bg, fg, icon) => `<button type="button" class="ad-stat${adm.type === t ? " is-active" : ""}" data-t="${t}" onclick="admSet('type','${t}'); document.getElementById('adFType').value='${t}'">
+          <span class="ic" style="background:${bg};color:${fg}"><i data-lucide="${icon}" class="w-5 h-5"></i></span><span><b>${n}</b><span class="l">${label}</span></span></button>`;
+      document.getElementById("admStats").innerHTML = stat("all", all.length, "Total Proyek", "#F5F3FF", "#7C3AED", "folder") +
+        ["foto", "video", "drone", "v360"].map(t => stat(t, cnt(t), ADM_TYPES[t][0], ADM_TYPES[t][1], ADM_TYPES[t][2], ADM_TYPES[t][3])).join("");
 
-      if (filtered.length === 0) {
-        container.innerHTML = `<p class="text-xs text-appleGray py-4 text-center">${q ? "Tidak ada portofolio yang cocok." : "Belum ada portofolio tersimpan untuk tipe ini."}</p>`;
-        return;
-      }
+      admFillSelect("adFLoc", "Semua Lokasi", [...new Set(all.map(regionOf))].sort((a, b) => a.localeCompare(b, "id")), adm.loc);
+      admFillSelect("adFCat", "Semua kategori", [...new Set(all.flatMap(getProjectCategories))].sort(), adm.cat);
+      admFillSelect("adFBrand", "Semua brand", [...new Set(all.map(p => p.brand).filter(Boolean))].sort(), adm.brand);
+      document.querySelectorAll("[data-layout]").forEach(b => b.classList.toggle("is-active", b.dataset.layout === adm.layout));
 
-      container.innerHTML = filtered.map(item => {
-        let typeBadgeColor = 'bg-neutral-100 text-appleGray';
-        if (item.type === 'video') typeBadgeColor = 'bg-rose-100 text-rose-700';
-        else if (item.type === 'reels') typeBadgeColor = 'bg-purple-100 text-purple-700';
-        else if (item.type === 'drone') typeBadgeColor = 'bg-sky-100 text-sky-700';
+      const ids = new Set(all.map(p => p.id));
+      adm.sel.forEach(id => { if (!ids.has(id)) adm.sel.delete(id); });
 
-        let typeLabel = (item.type || 'foto').toUpperCase();
-        if (item.type === 'reels' && (item.subtype === 'feed' || item.subtype === 'carousel')) typeLabel = 'FEED';
-        const cats = getProjectCategories(item).join(", ");
+      const rows = admFiltered();
+      const pages = Math.max(1, Math.ceil(rows.length / adm.per));
+      if (adm.page > pages) adm.page = pages;
+      const start = (adm.page - 1) * adm.per;
+      const pageRows = rows.slice(start, start + adm.per);
 
-        return `
-        <div class="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-white border border-appleBorder hover:border-neutral-300 transition-all">
-          <div class="flex items-center gap-3 min-w-0 flex-1 cursor-pointer" onclick="editProject('${item.id}')" title="Edit">
-            <img src="${optImg(item.image, 256)}" data-orig="${item.image}" loading="lazy" decoding="async" alt="${item.title}" class="w-12 h-12 rounded-lg object-cover bg-neutral-200 shrink-0" onerror="imgFallback(this, 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=200&auto=format&fit=crop')">
-            <div class="min-w-0">
-              <p class="text-xs font-semibold text-appleDark truncate">${item.title}</p>
-              <p class="text-[10px] text-appleGray">Publish ${item.timestamp ? new Date(item.timestamp).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" }) : "-"}</p>
-              <div class="flex items-center gap-1.5 mt-0.5 flex-wrap">
-                <span class="text-[9px] px-1.5 py-0.5 rounded font-bold ${typeBadgeColor}">${typeLabel}</span>
-                ${brokenItemsFor(item.id).length ? `<span class="text-[9px] px-1.5 py-0.5 rounded font-bold bg-amber-100 text-amber-800">${brokenItemsFor(item.id).length} foto kosong</span>` : ''}
-                ${item.brand ? `<span class="text-[9px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-bold truncate max-w-[120px]">${item.brand}</span>` : ''}
-                <span class="text-[10px] px-1.5 py-0.5 rounded-md bg-neutral-100 text-appleGray font-medium truncate max-w-[150px]">${cats}</span>
-                <span class="text-[10px] text-neutral-400 flex items-center gap-0.5 truncate">
-                  <i data-lucide="map-pin" class="w-2.5 h-2.5"></i> ${item.location || 'Indonesia'}
-                </span>
-              </div>
-            </div>
+      if (!rows.length) {
+        container.innerHTML = `<p class="text-sm text-appleGray py-10 text-center">Tidak ada portofolio yang cocok dengan filter ini.</p>`;
+      } else if (adm.layout === "grid") {
+        container.innerHTML = `<div class="ad-grid">${pageRows.map(admGridCard).join("")}</div>`;
+      } else {
+        const allSel = pageRows.every(p => adm.sel.has(p.id));
+        container.innerHTML = `
+          <div class="hidden md:block overflow-x-auto">
+            <table class="ad-table">
+              <thead><tr>
+                <th style="width:36px"><input type="checkbox" class="ad-chk" aria-label="Pilih semua di halaman ini" ${allSel ? "checked" : ""} onchange="admSelectPage(this.checked)"></th>
+                <th>Proyek</th><th>Tipe Konten</th><th>Lokasi</th><th>Tanggal</th><th>Aksi</th>
+              </tr></thead>
+              <tbody>${pageRows.map(admRow).join("")}</tbody>
+            </table>
           </div>
+          <div class="md:hidden ad-mlist">${pageRows.map(admMobileRow).join("")}</div>`;
+      }
 
-          <div class="flex items-center gap-1 shrink-0">
-            <button type="button" onclick="editProject('${item.id}')" title="Edit Portofolio" class="p-1.5 rounded-lg text-appleGray hover:text-appleDark hover:bg-neutral-100 transition-colors cursor-pointer">
-              <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
-            </button>
-            <button type="button" onclick="promptDeleteProject('${item.id}')" title="Hapus Portofolio" class="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50 transition-colors cursor-pointer">
-              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-            </button>
-          </div>
-        </div>
-      `;
-      }).join("");
+      const pg = n => `<button type="button" class="ad-pg${n === adm.page ? " is-active" : ""}" onclick="admGoPage(${n})">${n}</button>`;
+      const nums = [];
+      for (let n = 1; n <= pages; n++) {
+        if (n === 1 || n === pages || Math.abs(n - adm.page) <= 1) nums.push(pg(n));
+        else if (nums[nums.length - 1] !== "…") nums.push("…");
+      }
+      document.getElementById("adPager").innerHTML = rows.length ? `
+        <label class="flex items-center gap-2">Tampilkan
+          <select class="ad-in" style="width:auto;padding:6px 10px" onchange="adm.per=+this.value; adm.page=1; admSavePrefs(); renderAdminList()">
+            ${[10, 25, 50].map(n => `<option${n === adm.per ? " selected" : ""}>${n}</option>`).join("")}
+          </select> per halaman</label>
+        <div class="flex items-center gap-1 flex-wrap">
+          <span class="mr-2">${start + 1}–${Math.min(start + adm.per, rows.length)} dari ${rows.length}</span>
+          <button type="button" class="ad-pg" aria-label="Halaman sebelumnya" ${adm.page === 1 ? "disabled" : ""} onclick="admGoPage(${adm.page - 1})"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+          ${nums.map(x => x === "…" ? `<span class="px-1">…</span>` : x).join("")}
+          <button type="button" class="ad-pg" aria-label="Halaman berikutnya" ${adm.page === pages ? "disabled" : ""} onclick="admGoPage(${adm.page + 1})"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+        </div>` : "";
 
+      admRenderBulk();
       lucide.createIcons();
+    }
+    function admGoPage(n) { adm.page = n; renderAdminList(); document.getElementById("admSecList").scrollIntoView({ block: "start" }); }
+
+    function admTypeChips(p) {
+      const t = typeOf(p), [label, bg, fg] = ADM_TYPES[t] || ADM_TYPES.foto;
+      const also = (Array.isArray(p.alsoIn) ? p.alsoIn : []).filter(x => ADM_TYPES[x]).map(x => `<span class="ad-badge" style="background:${ADM_TYPES[x][1]};color:${ADM_TYPES[x][2]}" title="Tampil juga di section ${ADM_TYPES[x][0]}">+${ADM_TYPES[x][0]}</span>`).join("");
+      const cats = getProjectCategories(p).slice(0, 2).map(c => `<span class="ad-tag">${escHtml(c)}</span>`).join("");
+      const broken = brokenItemsFor(p.id).length;
+      return `<span class="ad-badge" style="background:${bg};color:${fg}">${t === "reels" && p.subtype === "feed" ? "Feed" : label}</span>${also}${cats}${broken ? `<span class="ad-badge" style="background:#FEF3C7;color:#92400E">${broken} foto kosong</span>` : ""}`;
+    }
+    function admAssets(p) {
+      const a = assetsOf(p);
+      return [a.photos ? `<span title="${a.photos} foto"><i data-lucide="image" class="w-4 h-4" style="color:#2563EB"></i>${a.photos}</span>` : "",
+        a.videos ? `<span title="${a.videos} video"><i data-lucide="circle-play" class="w-4 h-4" style="color:#E11D48"></i>${a.videos}</span>` : "",
+        a.tour ? `<span title="Tour 360"><i data-lucide="rotate-3d" class="w-4 h-4" style="color:#7C3AED"></i>${a.tour}</span>` : ""].join("") || `<span class="text-appleGray">—</span>`;
+    }
+    const admThumb = (p, cls) => `<img src="${optImg(p.image, 256)}" data-orig="${escHtml(p.image || "")}" alt="" loading="lazy" decoding="async" class="${cls}" onclick="editProject('${p.id}')" onerror="imgFallback(this, '')">`;
+    const admStatus = p => `<span class="ad-st ${statusOf(p)}">${ADM_STATUS[statusOf(p)]}</span>`;
+    const admActions = p => `<div class="flex items-center justify-end gap-1.5">
+        <a class="ad-act" href="${previewUrlOf(p)}" target="_blank" rel="noopener" title="Lihat di website" aria-label="Lihat ${escHtml(p.title)} di website"><i data-lucide="external-link" class="w-4 h-4"></i></a>
+        <button type="button" class="ad-act" onclick="editProject('${p.id}')" title="Edit" aria-label="Edit ${escHtml(p.title)}"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+        <button type="button" class="ad-act" onclick="admOpenMenu(event, '${p.id}')" title="Lainnya" aria-label="Menu lainnya untuk ${escHtml(p.title)}" aria-haspopup="menu"><i data-lucide="more-horizontal" class="w-4 h-4"></i></button></div>`;
+    const admChk = p => `<input type="checkbox" class="ad-chk" aria-label="Pilih ${escHtml(p.title)}" ${adm.sel.has(p.id) ? "checked" : ""} onchange="admToggleSel('${p.id}', this.checked)">`;
+
+    function admRow(p) {
+      return `<tr class="${adm.sel.has(p.id) ? "is-sel" : ""}">
+        <td>${admChk(p)}</td>
+        <td><div class="flex items-center gap-3 min-w-[260px]">${admThumb(p, "ad-thumb cursor-pointer")}
+          <div class="min-w-0"><div class="ad-title truncate max-w-[280px]" onclick="editProject('${p.id}')">${escHtml(p.title)}</div>
+          <div class="flex flex-wrap gap-1 mt-1">${admTypeChips(p)}</div></div></div></td>
+        <td><div class="ad-assets">${admAssets(p)}</div></td>
+        <td><span class="inline-flex items-center gap-1.5 text-appleDark"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-appleGray shrink-0"></i>${escHtml(p.location || "—")}</span></td>
+        <td class="whitespace-nowrap"><div class="text-appleDark">${fmtDate(p.timestamp)}</div>${admStatus(p)}</td>
+        <td>${admActions(p)}</td></tr>`;
+    }
+    function admMobileRow(p) {
+      return `<div class="ad-mrow${adm.sel.has(p.id) ? " is-sel" : ""}">
+        <div class="pt-1">${admChk(p)}</div>
+        ${admThumb(p, "ad-thumb cursor-pointer")}
+        <div class="min-w-0 flex-1">
+          <div class="ad-title truncate" onclick="editProject('${p.id}')">${escHtml(p.title)}</div>
+          <div class="flex flex-wrap gap-1 mt-1">${admTypeChips(p)}</div>
+          <div class="text-[11.5px] text-appleGray mt-1 truncate">${escHtml(p.location || "—")}</div>
+          <div class="flex items-center justify-between gap-2 mt-2"><div class="text-[11.5px]">${fmtDate(p.timestamp)} · ${admStatus(p)}</div>${admActions(p)}</div>
+        </div></div>`;
+    }
+    function admGridCard(p) {
+      return `<div class="ad-gcard${adm.sel.has(p.id) ? " is-sel" : ""}">${admThumb(p, "")}${admChk(p)}
+        <div class="p-3"><div class="ad-title truncate text-sm" onclick="editProject('${p.id}')">${escHtml(p.title)}</div>
+          <div class="flex flex-wrap gap-1 mt-1">${admTypeChips(p)}</div>
+          <div class="flex items-center justify-between gap-2 mt-2"><div class="text-[11.5px] leading-tight"><div>${fmtDate(p.timestamp)}</div>${admStatus(p)}</div>${admActions(p)}</div>
+        </div></div>`;
+    }
+
+    // ----- Pilihan & aksi massal -----
+    function admToggleSel(id, on) { on ? adm.sel.add(id) : adm.sel.delete(id); renderAdminList(); }
+    function admSelectPage(on) {
+      const rows = admFiltered().slice((adm.page - 1) * adm.per, adm.page * adm.per);
+      rows.forEach(p => on ? adm.sel.add(p.id) : adm.sel.delete(p.id));
+      renderAdminList();
+    }
+    function admRenderBulk() {
+      const el = document.getElementById("adBulk");
+      if (!el) return;
+      const n = adm.sel.size;
+      el.classList.toggle("hidden", !n);
+      if (!n) { el.innerHTML = ""; return; }
+      const cats = CATEGORIES.filter(c => c !== "Semua" && c !== "Komersial");
+      el.innerHTML = `<b>${n} dipilih</b>
+        <button type="button" class="ad-ghost" onclick="admBulkStatus('published')"><i data-lucide="eye" class="w-3.5 h-3.5"></i>Publikasikan</button>
+        <button type="button" class="ad-ghost" onclick="admBulkStatus('draft')"><i data-lucide="file-pen-line" class="w-3.5 h-3.5"></i>Jadikan Draft</button>
+        <button type="button" class="ad-ghost" onclick="admBulkStatus('archived')"><i data-lucide="archive" class="w-3.5 h-3.5"></i>Arsipkan</button>
+        <select class="ad-in" style="width:auto;padding:7px 10px" aria-label="Tambah kategori ke proyek terpilih" onchange="if (this.value) admBulkAddCat(this.value); this.value=''">
+          <option value="">+ Tambah kategori…</option>${cats.map(c => `<option>${escHtml(c)}</option>`).join("")}</select>
+        <button type="button" class="ad-ghost danger" onclick="admBulkDelete()"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i>Hapus</button>
+        <button type="button" class="ml-auto text-xs font-semibold underline cursor-pointer" onclick="adm.sel.clear(); renderAdminList()">Batal pilih</button>`;
+    }
+
+    // Tulis perubahan ke Firestore (atau lokal saat cloud offline). changes: [{ id, data } | { id, del: true } | { id, set: data }]
+    async function admCommit(changes, okMsg) {
+      try {
+        if (isCloudConnected && dbInstance) {
+          for (let i = 0; i < changes.length; i += 400) {
+            const batch = dbInstance.batch();
+            changes.slice(i, i + 400).forEach(c => {
+              const ref = dbInstance.collection("showcase_projects").doc(c.id);
+              if (c.del) batch.delete(ref); else if (c.set) batch.set(ref, c.set); else batch.set(ref, c.data, { merge: true });
+            });
+            await batch.commit();
+          }
+        } else {
+          changes.forEach(c => {
+            const i = projects.findIndex(p => p.id === c.id);
+            if (c.del) { if (i !== -1) projects.splice(i, 1); }
+            else if (c.set) projects.unshift({ id: c.id, ...c.set });
+            else if (i !== -1) projects[i] = { ...projects[i], ...c.data };
+          });
+          projects.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+          cacheProjectsSafely(projects);
+          applyRoute(currentRoute);
+          renderAdminList();
+        }
+        showToast(okMsg);
+      } catch (err) {
+        console.error("Aksi admin gagal:", err);
+        showToast("Gagal menyimpan: " + (err.message || "periksa koneksi"), "error");
+      }
+    }
+    const admLabelStatus = s => s === "published" ? "dipublikasikan" : s === "draft" ? "dijadikan draft" : "diarsipkan";
+    async function admBulkStatus(status) {
+      const ids = [...adm.sel];
+      await admCommit(ids.map(id => ({ id, data: { status } })), `${ids.length} proyek ${admLabelStatus(status)}`);
+      adm.sel.clear(); renderAdminList();
+    }
+    async function admBulkAddCat(cat) {
+      const ids = [...adm.sel];
+      await admCommit(ids.map(id => {
+        const p = projects.find(x => x.id === id);
+        const cats = [...new Set([...getProjectCategories(p), cat])];
+        return { id, data: { categories: cats, category: cats.join(", ") } };
+      }), `Kategori "${cat}" ditambahkan ke ${ids.length} proyek`);
+      adm.sel.clear(); renderAdminList();
+    }
+    async function admBulkDelete() {
+      const ids = [...adm.sel];
+      if (!confirm(`Hapus ${ids.length} proyek secara permanen? Tindakan ini tidak bisa dibatalkan.\n\nTips: pilih "Arsipkan" kalau hanya ingin menyembunyikan dari website.`)) return;
+      await admCommit(ids.map(id => ({ id, del: true })), `${ids.length} proyek dihapus`);
+      adm.sel.clear(); renderAdminList();
+    }
+
+    // ----- Menu ⋯ per proyek -----
+    function admOpenMenu(ev, id) {
+      ev.stopPropagation();
+      const p = projects.find(x => x.id === id);
+      const menu = document.getElementById("adMenu");
+      if (!p || !menu) return;
+      const st = statusOf(p);
+      menu.innerHTML = `
+        <button type="button" role="menuitem" onclick="admDuplicate('${id}')"><i data-lucide="copy" class="w-4 h-4"></i>Duplikat</button>
+        ${st !== "published" ? `<button type="button" role="menuitem" onclick="admSetStatus('${id}','published')"><i data-lucide="eye" class="w-4 h-4"></i>Publikasikan</button>` : ""}
+        ${st !== "draft" ? `<button type="button" role="menuitem" onclick="admSetStatus('${id}','draft')"><i data-lucide="file-pen-line" class="w-4 h-4"></i>Jadikan Draft</button>` : ""}
+        ${st !== "archived" ? `<button type="button" role="menuitem" onclick="admSetStatus('${id}','archived')"><i data-lucide="archive" class="w-4 h-4"></i>Arsipkan</button>` : ""}
+        <button type="button" role="menuitem" class="danger" onclick="admCloseMenu(); promptDeleteProject('${id}')"><i data-lucide="trash-2" class="w-4 h-4"></i>Hapus</button>`;
+      menu.classList.remove("hidden");
+      lucide.createIcons();
+      const r = ev.currentTarget.getBoundingClientRect(), mw = menu.offsetWidth, mh = menu.offsetHeight;
+      menu.style.left = Math.max(8, Math.min(window.innerWidth - mw - 8, r.right - mw)) + "px";
+      menu.style.top = (r.bottom + mh + 8 > window.innerHeight ? r.top - mh - 6 : r.bottom + 6) + "px";
+    }
+    function admCloseMenu() { document.getElementById("adMenu")?.classList.add("hidden"); }
+    document.addEventListener("click", e => { if (!e.target.closest || !e.target.closest("#adMenu")) admCloseMenu(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") admCloseMenu(); });
+    document.addEventListener("scroll", admCloseMenu, true);
+
+    async function admSetStatus(id, status) {
+      admCloseMenu();
+      await admCommit([{ id, data: { status } }], `Proyek ${admLabelStatus(status)}`);
+    }
+    async function admDuplicate(id) {
+      admCloseMenu();
+      const p = projects.find(x => x.id === id);
+      if (!p) return;
+      const { id: _old, ...data } = p;
+      const copy = { ...data, title: p.title + " (Salinan)", status: "draft", timestamp: Date.now() };
+      await admCommit([{ id: typeOf(p) + "-" + Date.now(), set: copy }], "Proyek diduplikat sebagai Draft");
+    }
+
+    // ----- Kategori & Tag -----
+    function renderAdminTags() {
+      const all = Array.isArray(projects) ? projects : [];
+      const count = (vals) => { const m = {}; vals.forEach(v => { if (v) m[v] = (m[v] || 0) + 1; }); return Object.entries(m).sort((a, b) => b[1] - a[1]); };
+      const card = (title, icon, entries, key) => `<div class="adm-card">
+          <div class="adm-card-h"><span class="adm-ic"><i data-lucide="${icon}" class="w-4 h-4"></i></span><div><h4>${title}</h4><p>${entries.length} item</p></div></div>
+          <div class="space-y-1.5 max-h-[60vh] overflow-y-auto">${entries.map(([k, n]) =>
+            `<div class="ad-kv" role="button" tabindex="0" onclick="admFilterFromTags('${key}', '${escHtml(k).replace(/'/g, "\\'")}')"><span class="truncate">${escHtml(k)}</span><b class="text-appleGray text-xs">${n}</b></div>`).join("") || `<p class="text-xs text-appleGray">Belum ada.</p>`}</div></div>`;
+      document.getElementById("adTagsBody").innerHTML =
+        card("Kategori", "tag", count(all.flatMap(getProjectCategories)), "cat") +
+        card("Lokasi", "map-pin", count(all.map(regionOf)), "loc") +
+        card("Brand / Klien", "briefcase", count(all.map(p => p.brand)), "brand");
+      lucide.createIcons();
+    }
+    function admFilterFromTags(key, val) {
+      Object.assign(adm, { q: "", type: "all", loc: "all", status: "all", cat: "all", brand: "all", page: 1 });
+      adm[key] = val;
+      document.getElementById("adminSearch").value = "";
+      document.getElementById("adFType").value = "all";
+      document.getElementById("adFStatus").value = "all";
+      if (key !== "loc") document.getElementById("adFMore").classList.remove("hidden");
+      admShow("list"); renderAdminList();
+    }
+
+    // ----- Storage -----
+    function renderAdminStorage() {
+      const all = Array.isArray(projects) ? projects : [];
+      const urls = all.flatMap(p => [p.image, ...(Array.isArray(p.gallery) ? p.gallery : [])]).filter(u => typeof u === "string" && u);
+      const fb = urls.filter(u => u.includes("firebasestorage.googleapis.com")).length;
+      const legacy = urls.filter(u => u.startsWith("data:") || u.startsWith("/api/img")).length;
+      const broken = all.reduce((n, p) => n + brokenItemsFor(p.id).length, 0);
+      const box = (n, l, bg, fg, icon) => `<div class="ad-stat" style="cursor:default"><span class="ic" style="background:${bg};color:${fg}"><i data-lucide="${icon}" class="w-5 h-5"></i></span><span><b>${n}</b><span class="l">${l}</span></span></div>`;
+      document.getElementById("adStorageBody").innerHTML = `
+        <div class="ad-stats">${box(urls.length, "Foto dipakai", "#F5F3FF", "#7C3AED", "images")}${box(fb, "Di Firebase Storage", "#ECFDF5", "#059669", "cloud")}${box(urls.length - fb - legacy, "Link luar (YouTube dll.)", "#EFF6FF", "#2563EB", "link")}${box(legacy, "Format lama", "#FFF7ED", "#C2410C", "history")}${box(broken, "Foto kosong", "#FEF3C7", "#92400E", "image-off")}</div>
+        <div class="adm-card">
+          <div class="adm-card-h"><span class="adm-ic"><i data-lucide="hard-drive" class="w-4 h-4"></i></span><div><h4>Ukuran file di Storage</h4><p>Menghitung semua file di folder covers/ dan galleries/. Bisa butuh beberapa detik.</p></div></div>
+          <div id="adStorageSize" class="text-sm text-appleDark mb-3"></div>
+          <button type="button" class="ad-ghost" onclick="admCountStorage(this)"><i data-lucide="calculator" class="w-4 h-4"></i>Hitung ukuran</button>
+        </div>`;
+      lucide.createIcons();
+    }
+    async function admCountStorage(btn) {
+      const out = document.getElementById("adStorageSize");
+      if (!storageInstance) { out.textContent = "Storage belum terhubung."; return; }
+      btn.disabled = true; out.textContent = "Menghitung…";
+      try {
+        let files = [], bytes = 0;
+        for (const folder of ["covers", "galleries"]) files = files.concat((await storageInstance.ref(folder).listAll()).items);
+        for (let i = 0; i < files.length; i += 20) {
+          const metas = await Promise.all(files.slice(i, i + 20).map(f => f.getMetadata().catch(() => ({ size: 0 }))));
+          metas.forEach(m => { bytes += m.size || 0; });
+          out.textContent = `Menghitung… ${Math.min(i + 20, files.length)}/${files.length} file`;
+        }
+        const size = bytes >= 1e9 ? (bytes / 1e9).toFixed(2) + " GB" : (bytes / 1e6).toFixed(1) + " MB";
+        out.innerHTML = `<b>${size}</b> dalam ${files.length} file`;
+      } catch (err) {
+        console.error(err);
+        out.textContent = "Tidak bisa membaca daftar file Storage (" + (err.code || err.message) + ").";
+      } finally { btn.disabled = false; }
     }
 
     // SIMPAN PROYEK KE FIREBASE STORAGE & FIRESTORE
@@ -5528,6 +5952,8 @@
           output: metaVal("inputOutput"),
           services: metaVal("inputServices"),
           videoLink: type === 'drone' ? document.getElementById("inputVideoLink").value.trim() : "",
+          status: document.getElementById("inputStatus").value || "published",
+          alsoIn: [...document.querySelectorAll('input[name="alsoIn"]:checked')].map(c => c.value).filter(t => t !== type),
           timestamp: publishTimestamp(document.getElementById("inputPublishDate").value, Number(document.getElementById("editOrigTs").value) || 0)
         };
 
@@ -5535,7 +5961,8 @@
           const docId = editId || (type + "-" + Date.now());
           await dbInstance.collection("showcase_projects").doc(docId).set(projectData, { merge: true });
           showToast(editId ? "Portofolio diperbarui di Cloud!" : "Portofolio tersimpan di Firebase Storage & Cloud!");
-          admBackToList();
+          admSetDirty(false);
+          admBackToList(true);
           setTimeout(checkBrokenImages, 1500);
         } else {
           saveLocally(editId, projectData);
@@ -5562,7 +5989,8 @@
       populateBrandDropdown();
       applyRoute(currentRoute);
       renderAdminList();
-      admBackToList();
+      admSetDirty(false);
+      admBackToList(true);
       showToast("Cloud offline — tersimpan LOKAL di perangkat.", "error");
     }
 
@@ -5588,6 +6016,8 @@
       document.getElementById("inputTitle").value = item.title;
       document.getElementById("editOrigTs").value = item.timestamp || "";
       document.getElementById("inputPublishDate").value = dateInputValue(item.timestamp || Date.now());
+      document.getElementById("inputStatus").value = statusOf(item);
+      document.querySelectorAll('input[name="alsoIn"]').forEach(c => { c.checked = Array.isArray(item.alsoIn) && item.alsoIn.includes(c.value); });
 
       populateBrandDropdown(item.brand || "");
 
@@ -5621,6 +6051,7 @@
       document.getElementById("formHeaderTitle").textContent = "Edit Portofolio";
       document.getElementById("btnSubmitText").textContent = "Simpan Perubahan";
       admShow("form");
+      admSetDirty(false);
       const emptyItems = brokenItemsFor(item.id);
       if (emptyItems.length) {
         showToast(`${emptyItems.length} foto kosong ditandai merah. Hapus & upload ulang.`, "error");
@@ -5632,6 +6063,7 @@
       document.getElementById("editProjectId").value = "";
       document.getElementById("editOrigTs").value = "";
       document.getElementById("inputPublishDate").value = dateInputValue(Date.now());
+      document.getElementById("inputStatus").value = "published";
       const defaultTypeRadio = document.querySelector('input[name="projectType"][value="foto"]');
       if (defaultTypeRadio) defaultTypeRadio.checked = true;
       toggleFormTypeFields();
@@ -6053,17 +6485,35 @@
       lucide.createIcons();
     }
 
-    // Admin: dua halaman terpisah — daftar (default) dan form tambah/edit.
+    // Admin: halaman terpisah — daftar (default), form tambah/edit, kategori & tag, storage.
     function admShow(view) {
-      const form = view === "form";
-      document.getElementById("projectForm").classList.toggle("hidden", !form);
-      ["admListHead", "admSecList", "admListFoot"].forEach(id => document.getElementById(id)?.classList.toggle("hidden", form));
-      document.querySelectorAll(".adm-nav[data-view]").forEach(b => b.classList.toggle("is-active", b.dataset.view === view && (form ? !document.getElementById("editProjectId").value : true)));
+      const ids = { list: ["admListHead", "admStats", "admSecList", "admListFoot"], form: ["projectForm"], tags: ["admViewTags"], storage: ["admViewStorage"] };
+      Object.entries(ids).forEach(([v, els]) => els.forEach(id => document.getElementById(id)?.classList.toggle("hidden", v !== view)));
+      const editing = view === "form" && !!document.getElementById("editProjectId").value;
+      document.querySelectorAll("[data-view]").forEach(b => b.classList.toggle("is-active", b.dataset.view === view && !editing));
+      admCloseMenu();
       document.getElementById("adminScroll").scrollTop = 0;
       lucide.createIcons();
     }
-    function admNewProject() { resetForm(); admShow("form"); }
-    function admBackToList() { resetForm(); admShow("list"); }
+    function admLeaveForm() {
+      return !admDirty || confirm("Ada perubahan yang belum disimpan. Tinggalkan halaman ini?");
+    }
+    function admNewProject() { if (!document.getElementById("projectForm").classList.contains("hidden") && !admLeaveForm()) return; resetForm(); admSetDirty(false); admShow("form"); }
+    function admBackToList(force) { if (!force && !document.getElementById("projectForm").classList.contains("hidden") && !admLeaveForm()) return; resetForm(); admSetDirty(false); admShow("list"); renderAdminList(); }
+    function admOpen(view) { if (!document.getElementById("projectForm").classList.contains("hidden") && !admLeaveForm()) return; resetForm(); admSetDirty(false); admShow(view); view === "tags" ? renderAdminTags() : renderAdminStorage(); }
+
+    // Status perubahan form: "Belum disimpan" saat ada isian berubah, "Tersimpan" setelah simpan.
+    let admDirty = false;
+    function admSetDirty(on, saved) {
+      admDirty = !!on;
+      const el = document.getElementById("formDirty");
+      if (!el) return;
+      el.classList.toggle("hidden", !on && !saved);
+      el.className = "ad-dirty ml-auto" + (on ? " on" : saved ? " ok" : " hidden");
+      el.textContent = on ? "● Belum disimpan" : saved ? "✓ Tersimpan" : "";
+    }
+    document.addEventListener("input", e => { if (e.target.closest && e.target.closest("#projectForm")) admSetDirty(true); });
+    document.addEventListener("change", e => { if (e.target.closest && e.target.closest("#projectForm")) admSetDirty(true); });
 
     // Tanggal publish = urutan tampil. Tanggal tidak diubah -> timestamp lama dipertahankan;
     // diubah -> tanggal itu + jam sekarang (pilih hari ini = paling atas).
@@ -6085,8 +6535,10 @@
         modal.classList.remove("invisible", "opacity-0");
         modal.classList.add("opacity-100");
         checkBrokenImages();
-        admBackToList();
+        admBackToList(true);
       } else {
+        if (!document.getElementById("projectForm").classList.contains("hidden") && !admLeaveForm()) return;
+        admSetDirty(false);
         modal.classList.add("opacity-0");
         modal.classList.add("invisible");
         resetForm();
