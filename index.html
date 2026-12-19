@@ -1515,10 +1515,8 @@
       <div class="flex-1 min-h-0 flex">
         <!-- Sidebar navigasi (desktop) -->
         <aside class="hidden lg:flex w-60 shrink-0 flex-col gap-1 bg-white border-r border-appleBorder p-4">
-          <button type="button" onclick="admGo('admSecInfo', this)" class="adm-nav is-active"><i data-lucide="file-text" class="w-4 h-4"></i><span>Informasi Umum</span></button>
-          <button type="button" onclick="admGo('admSecLoc', this)" class="adm-nav"><i data-lucide="map-pin" class="w-4 h-4"></i><span>Lokasi & Kategori</span></button>
-          <button type="button" onclick="admGo('admSecMedia', this)" class="adm-nav"><i data-lucide="image" class="w-4 h-4"></i><span>Media (Foto & Video)</span></button>
-          <button type="button" onclick="admGo('admSecList', this)" class="adm-nav"><i data-lucide="layout-grid" class="w-4 h-4"></i><span>Daftar Portofolio</span></button>
+          <button type="button" onclick="admBackToList()" data-view="list" class="adm-nav is-active"><i data-lucide="layout-grid" class="w-4 h-4"></i><span>Daftar Portofolio</span></button>
+          <button type="button" onclick="admNewProject()" data-view="form" class="adm-nav"><i data-lucide="plus-circle" class="w-4 h-4"></i><span>Tambah Portofolio</span></button>
           <div class="mt-auto pt-4 border-t border-appleBorder space-y-1">
             <button onclick="restoreFromDeviceCache()" class="w-full flex items-center gap-2 text-xs text-emerald-700 hover:bg-emerald-50 font-medium px-3 py-2 rounded-xl transition-colors cursor-pointer">
               <i data-lucide="cloud-upload" class="w-3.5 h-3.5"></i> Pulihkan dari Perangkat
@@ -1535,11 +1533,15 @@
             <!-- Notifikasi foto kosong yang perlu di-upload ulang (diisi oleh checkBrokenImages) -->
             <div id="brokenImagesAlert" class="hidden"></div>
 
-            <form id="projectForm" onsubmit="handleSaveProject(event)">
+            <form id="projectForm" onsubmit="handleSaveProject(event)" class="hidden">
               <input type="hidden" id="editProjectId" value="">
-              <div class="flex items-center gap-2 mb-4">
-                <i data-lucide="plus-circle" class="w-5 h-5 text-violet-600"></i>
-                <h4 id="formHeaderTitle" class="text-lg sm:text-xl font-bold tracking-tight text-appleDark">Tambah Portofolio Baru</h4>
+              <input type="hidden" id="editOrigTs" value="">
+              <div class="flex items-center gap-3 mb-4">
+                <button type="button" onclick="admBackToList()" title="Kembali ke daftar" class="w-9 h-9 rounded-xl border border-appleBorder bg-white hover:bg-neutral-50 flex items-center justify-center text-appleDark shrink-0 cursor-pointer"><i data-lucide="arrow-left" class="w-4 h-4"></i></button>
+                <div class="min-w-0">
+                  <p class="text-[11px] text-appleGray">Daftar Portofolio /</p>
+                  <h4 id="formHeaderTitle" class="text-lg sm:text-xl font-bold tracking-tight text-appleDark truncate">Tambah Portofolio Baru</h4>
+                </div>
               </div>
               <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
                 <div class="space-y-5 min-w-0">
@@ -1610,6 +1612,12 @@
                 placeholder="Contoh: Deluxe Ocean Suite Room"
                 class="w-full text-xs sm:text-sm bg-white border border-appleBorder rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-foriorBrand/20 focus:border-foriorBrand transition-all"
               />
+            </div>
+
+            <div>
+              <label for="inputPublishDate" class="block text-xs font-medium text-appleDark mb-1">Tanggal Publish</label>
+              <input type="date" id="inputPublishDate" required class="w-full text-xs sm:text-sm bg-white border border-appleBorder rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-foriorBrand/20 focus:border-foriorBrand transition-all" />
+              <p class="text-[10px] text-appleGray mt-1">Menentukan urutan di website (terbaru tampil paling atas). Menyimpan perubahan tidak mengubah urutan, kecuali tanggal ini diganti.</p>
             </div>
 
             <!-- DROPDOWN PILIHAN BRAND / TAMBAH BRAND BARU -->
@@ -1806,7 +1814,7 @@
             </div>
 
                 <div class="flex items-center justify-end gap-2">
-                  <button type="button" id="cancelEditBtn" onclick="resetForm()" class="hidden whitespace-nowrap text-xs font-semibold text-appleDark border border-appleBorder bg-white px-4 py-2.5 rounded-xl hover:bg-neutral-50 transition-colors cursor-pointer">Batal Edit</button>
+                  <button type="button" id="cancelEditBtn" onclick="admBackToList()" class="whitespace-nowrap text-xs font-semibold text-appleDark border border-appleBorder bg-white px-4 py-2.5 rounded-xl hover:bg-neutral-50 transition-colors cursor-pointer">Batal</button>
                   <button type="submit" id="submitBtn" class="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-violet-600 to-indigo-700 text-white text-sm font-semibold py-2.5 px-6 rounded-xl hover:opacity-90 transition-all shadow-md shadow-violet-600/25 cursor-pointer w-full sm:w-auto">
                     <i data-lucide="check" class="w-4 h-4"></i>
                     <span id="btnSubmitText">Simpan & Publikasikan</span>
@@ -1815,9 +1823,19 @@
               </div>
             </form>
 
+            <div id="admListHead" class="flex items-center justify-between gap-3 flex-wrap">
+              <div>
+                <h4 class="text-lg sm:text-xl font-bold tracking-tight text-appleDark">Daftar Portofolio</h4>
+                <p id="admListSummary" class="text-xs text-appleGray mt-0.5"></p>
+              </div>
+              <button type="button" onclick="admNewProject()" class="inline-flex items-center gap-2 bg-gradient-to-r from-violet-600 to-indigo-700 text-white text-sm font-semibold py-2.5 px-4 rounded-xl hover:opacity-90 shadow-md shadow-violet-600/25 cursor-pointer"><i data-lucide="plus" class="w-4 h-4"></i> Tambah Portofolio</button>
+            </div>
             <section id="admSecList" class="adm-card scroll-mt-4">
               <div class="flex items-center justify-between gap-3 flex-wrap mb-4">
-                <div class="adm-card-h !mb-0"><span class="adm-ic"><i data-lucide="layout-grid" class="w-4 h-4"></i></span><div><h4>Daftar Portofolio Aktif</h4><p>Klik edit untuk mengubah, atau hapus portofolio.</p></div></div>
+                <div class="relative flex-1 min-w-[180px] max-w-sm">
+                  <i data-lucide="search" class="w-3.5 h-3.5 text-appleGray absolute left-3 top-1/2 -translate-y-1/2"></i>
+                  <input type="search" id="adminSearch" oninput="renderAdminList()" placeholder="Cari judul, lokasi, brand..." aria-label="Cari portofolio" class="w-full text-xs bg-white border border-appleBorder rounded-xl pl-8 pr-3 py-2 focus:outline-none focus:ring-2 focus:ring-foriorBrand/20 focus:border-foriorBrand" />
+                </div>
             <div class="flex items-center gap-1 bg-neutral-100 p-0.5 rounded-lg border border-appleBorder flex-wrap">
               <button type="button" onclick="setAdminListFilter('all', this)" class="admin-tab-btn text-[10px] font-medium px-2 py-0.5 rounded-md bg-white shadow-xs text-appleDark">Semua</button>
               <button type="button" onclick="setAdminListFilter('foto', this)" class="admin-tab-btn text-[10px] font-medium px-2 py-0.5 rounded-md text-appleGray hover:text-appleDark">Foto</button>
@@ -1830,7 +1848,7 @@
               <div id="adminProjectList" class="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-2.5"></div>
             </section>
 
-            <div class="lg:hidden flex items-center justify-between text-xs text-appleGray gap-2 pb-2">
+            <div id="admListFoot" class="lg:hidden flex items-center justify-between text-xs text-appleGray gap-2 pb-2">
               <button onclick="restoreFromDeviceCache()" class="flex items-center gap-1 text-emerald-600 font-medium cursor-pointer"><i data-lucide="cloud-upload" class="w-3.5 h-3.5"></i> Pulihkan Proyek dari Perangkat</button>
               <button onclick="promptResetData()" class="underline cursor-pointer shrink-0">Reset Data Awal</button>
             </div>
@@ -5360,12 +5378,18 @@
       if (!sessionStorage.getItem("forior_admin_logged")) { container.innerHTML = ""; return; }
 
       const listProjects = Array.isArray(projects) ? projects : [];
-      const filtered = adminFilterType === "all" 
-        ? listProjects 
-        : listProjects.filter(p => (p.type || 'foto') === adminFilterType);
+      const q = (document.getElementById("adminSearch")?.value || "").trim().toLowerCase();
+      const summary = document.getElementById("admListSummary");
+      if (summary) {
+        const n = t => listProjects.filter(p => (p.type || 'foto') === t).length;
+        summary.textContent = `${listProjects.length} proyek · Foto ${n('foto')} · Video ${n('video')} · Sosmed ${n('reels')} · Drone ${n('drone')} · 360 ${n('v360')}`;
+      }
+      const filtered = listProjects
+        .filter(p => adminFilterType === "all" || (p.type || 'foto') === adminFilterType)
+        .filter(p => !q || [p.title, p.location, p.brand].some(v => String(v || "").toLowerCase().includes(q)));
 
       if (filtered.length === 0) {
-        container.innerHTML = `<p class="text-xs text-appleGray py-4 text-center">Belum ada portofolio tersimpan untuk tipe ini.</p>`;
+        container.innerHTML = `<p class="text-xs text-appleGray py-4 text-center">${q ? "Tidak ada portofolio yang cocok." : "Belum ada portofolio tersimpan untuk tipe ini."}</p>`;
         return;
       }
 
@@ -5381,10 +5405,11 @@
 
         return `
         <div class="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-white border border-appleBorder hover:border-neutral-300 transition-all">
-          <div class="flex items-center gap-3 min-w-0">
+          <div class="flex items-center gap-3 min-w-0 flex-1 cursor-pointer" onclick="editProject('${item.id}')" title="Edit">
             <img src="${optImg(item.image, 256)}" data-orig="${item.image}" loading="lazy" decoding="async" alt="${item.title}" class="w-12 h-12 rounded-lg object-cover bg-neutral-200 shrink-0" onerror="imgFallback(this, 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=200&auto=format&fit=crop')">
             <div class="min-w-0">
               <p class="text-xs font-semibold text-appleDark truncate">${item.title}</p>
+              <p class="text-[10px] text-appleGray">Publish ${item.timestamp ? new Date(item.timestamp).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" }) : "-"}</p>
               <div class="flex items-center gap-1.5 mt-0.5 flex-wrap">
                 <span class="text-[9px] px-1.5 py-0.5 rounded font-bold ${typeBadgeColor}">${typeLabel}</span>
                 ${brokenItemsFor(item.id).length ? `<span class="text-[9px] px-1.5 py-0.5 rounded font-bold bg-amber-100 text-amber-800">${brokenItemsFor(item.id).length} foto kosong</span>` : ''}
@@ -5503,14 +5528,14 @@
           output: metaVal("inputOutput"),
           services: metaVal("inputServices"),
           videoLink: type === 'drone' ? document.getElementById("inputVideoLink").value.trim() : "",
-          timestamp: Date.now()
+          timestamp: publishTimestamp(document.getElementById("inputPublishDate").value, Number(document.getElementById("editOrigTs").value) || 0)
         };
 
         if (isCloudConnected && dbInstance) {
           const docId = editId || (type + "-" + Date.now());
           await dbInstance.collection("showcase_projects").doc(docId).set(projectData, { merge: true });
           showToast(editId ? "Portofolio diperbarui di Cloud!" : "Portofolio tersimpan di Firebase Storage & Cloud!");
-          resetForm();
+          admBackToList();
           setTimeout(checkBrokenImages, 1500);
         } else {
           saveLocally(editId, projectData);
@@ -5532,11 +5557,12 @@
       } else {
         projects.unshift({ id: (projectData.type || 'foto') + "-" + Date.now(), ...projectData });
       }
+      projects.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
       cacheProjectsSafely(projects);
       populateBrandDropdown();
       applyRoute(currentRoute);
       renderAdminList();
-      resetForm();
+      admBackToList();
       showToast("Cloud offline — tersimpan LOKAL di perangkat.", "error");
     }
 
@@ -5560,6 +5586,8 @@
       }
 
       document.getElementById("inputTitle").value = item.title;
+      document.getElementById("editOrigTs").value = item.timestamp || "";
+      document.getElementById("inputPublishDate").value = dateInputValue(item.timestamp || Date.now());
 
       populateBrandDropdown(item.brand || "");
 
@@ -5592,9 +5620,7 @@
 
       document.getElementById("formHeaderTitle").textContent = "Edit Portofolio";
       document.getElementById("btnSubmitText").textContent = "Simpan Perubahan";
-      document.getElementById("cancelEditBtn").classList.remove("hidden");
-
-      document.getElementById("projectForm").scrollIntoView({ behavior: 'smooth' });
+      admShow("form");
       const emptyItems = brokenItemsFor(item.id);
       if (emptyItems.length) {
         showToast(`${emptyItems.length} foto kosong ditandai merah. Hapus & upload ulang.`, "error");
@@ -5604,6 +5630,8 @@
     function resetForm() {
       document.getElementById("projectForm").reset();
       document.getElementById("editProjectId").value = "";
+      document.getElementById("editOrigTs").value = "";
+      document.getElementById("inputPublishDate").value = dateInputValue(Date.now());
       const defaultTypeRadio = document.querySelector('input[name="projectType"][value="foto"]');
       if (defaultTypeRadio) defaultTypeRadio.checked = true;
       toggleFormTypeFields();
@@ -5622,7 +5650,6 @@
       renderFormGalleryPreview();
       document.getElementById("formHeaderTitle").textContent = "Tambah Portofolio Baru";
       document.getElementById("btnSubmitText").textContent = "Simpan & Publikasikan";
-      document.getElementById("cancelEditBtn").classList.add("hidden");
       document.getElementById("imagePreviewContainer").classList.add("hidden");
     }
 
@@ -6026,11 +6053,30 @@
       lucide.createIcons();
     }
 
-    // Sidebar admin: gulir ke bagian & tandai aktif
-    function admGo(id, btn) {
-      const el = document.getElementById(id);
-      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-      document.querySelectorAll(".adm-nav").forEach(b => b.classList.toggle("is-active", b === btn));
+    // Admin: dua halaman terpisah — daftar (default) dan form tambah/edit.
+    function admShow(view) {
+      const form = view === "form";
+      document.getElementById("projectForm").classList.toggle("hidden", !form);
+      ["admListHead", "admSecList", "admListFoot"].forEach(id => document.getElementById(id)?.classList.toggle("hidden", form));
+      document.querySelectorAll(".adm-nav[data-view]").forEach(b => b.classList.toggle("is-active", b.dataset.view === view && (form ? !document.getElementById("editProjectId").value : true)));
+      document.getElementById("adminScroll").scrollTop = 0;
+      lucide.createIcons();
+    }
+    function admNewProject() { resetForm(); admShow("form"); }
+    function admBackToList() { resetForm(); admShow("list"); }
+
+    // Tanggal publish = urutan tampil. Tanggal tidak diubah -> timestamp lama dipertahankan;
+    // diubah -> tanggal itu + jam sekarang (pilih hari ini = paling atas).
+    function dateInputValue(ts) {
+      const d = new Date(ts);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+    function publishTimestamp(dateStr, origTs) {
+      if (origTs && dateStr === dateInputValue(origTs)) return origTs;
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr || "")) return origTs || Date.now();
+      const now = new Date(), d = new Date(dateStr + "T00:00:00");
+      d.setHours(now.getHours(), now.getMinutes(), now.getSeconds(), now.getMilliseconds());
+      return d.getTime();
     }
 
     function toggleAdminPanel(show) {
@@ -6039,6 +6085,7 @@
         modal.classList.remove("invisible", "opacity-0");
         modal.classList.add("opacity-100");
         checkBrokenImages();
+        admBackToList();
       } else {
         modal.classList.add("opacity-0");
         modal.classList.add("invisible");
