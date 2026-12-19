@@ -1,0 +1,19 @@
+rules_version = '2';
+// Tempel di Firebase Console › Firestore Database › Rules › Publish.
+// Publik hanya boleh membaca. Menulis hanya admin whitelist yang login (Firebase Authentication)
+// atau FORIOR Workspace (service account, tidak terkena aturan ini).
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null && request.auth.token.email_verified == true
+        && request.auth.token.email in ["foriorid@gmail.com", "foriorproject@gmail.com", "foriormedia@gmail.com"];
+    }
+    match /showcase_projects/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

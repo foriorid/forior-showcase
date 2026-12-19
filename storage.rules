@@ -1,0 +1,15 @@
+rules_version = '2';
+// Tempel di Firebase Console › Storage › Rules › Publish.
+// Foto tetap bisa dilihat publik lewat link-nya; upload/hapus hanya admin whitelist yang login.
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isAdmin() {
+      return request.auth != null && request.auth.token.email_verified == true
+        && request.auth.token.email in ["foriorid@gmail.com", "foriorproject@gmail.com", "foriormedia@gmail.com"];
+    }
+    match /{allPaths=**} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+  }
+}
