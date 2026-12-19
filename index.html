@@ -211,6 +211,7 @@
     .pc-hero .pc-eyebrow { color: #cfc4ff; }
     .pc-hero h2 { font-size: 30px; } .pc-hero h2 em { font-style: normal; color: #c9b8ff; }
     .pc-hero .pc-sub { color: rgba(255,255,255,.85); }
+    .pc-hero h2.pc-h2s { font-size: clamp(22px, 6.6vw, 30px); }
     .pc-hero .pc-feat + .pc-feat { border-left: 1px solid rgba(255,255,255,.15); }
     .pc-hero .pc-btn { background: linear-gradient(90deg, #3ee07f, #7ef0a6); color: #0b3a1f; margin: 0 auto; box-shadow: 0 10px 30px rgba(62,224,127,.25); }
     .pc-note { text-align: center; font-size: 12.5px; color: rgba(255,255,255,.7); margin-top: 14px; }
@@ -223,7 +224,7 @@
     .pc-min .pc-feats { gap: 10px; margin-bottom: 0; }
     .pc-min .pc-feat { background: #fff; border-radius: 16px; padding: 16px 6px; color: #3a3a3c; } .pc-min .pc-feat svg { color: #6b3fd4; }
     @media (min-width: 768px) {
-      .pc-hero, .pc-min { padding: 48px 48px 40px; } .pc-hero h2, .pc-min h2 { font-size: 40px; max-width: 40rem; }
+      .pc-hero, .pc-min { padding: 48px 48px 40px; } .pc-hero h2, .pc-hero h2.pc-h2s, .pc-min h2 { font-size: 40px; max-width: 40rem; }
       .pc-sub { font-size: 15px; } .pc-feats { max-width: 36rem; }
       .pc-hero .pc-feats { margin-left: 0; }
     }
@@ -4082,7 +4083,8 @@
           </span>
         `).join("");
 
-        const isVideo = item.link && (item.link.includes('youtube') || item.link.includes('youtu.be') || item.link.endsWith('.mp4'));
+        // Ikon play bila project punya video (link sendiri, Link Video Drone, atau item Video berjudul sama).
+        const isVideo = !!droneVideoLink(item);
         const totalPhotos = 1 + (item.gallery && Array.isArray(item.gallery) ? item.gallery.length : 0);
 
         const itemWidthClass = isSubpage 
@@ -4122,16 +4124,17 @@
                   <i data-lucide="play" class="w-5 h-5 fill-current"></i>
                 </div>
               </div>
-            ` : `
+            ` : ""}
+            ${isDroneVideo(item) ? "" : `
               <div class="absolute bottom-3.5 left-3.5">
                 <span class="badge-counter inline-flex items-center justify-center gap-1 rounded-full text-[10px] font-medium bg-black/70 text-white border border-white/20">
                   <i data-lucide="layers" class="w-3 h-3 shrink-0"></i>
                   <span>${totalPhotos} Foto</span>
                 </span>
               </div>
-              <div class="absolute bottom-3.5 right-3.5 w-8 h-8 rounded-full bg-black/40 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              ${isVideo ? "" : `<div class="absolute bottom-3.5 right-3.5 w-8 h-8 rounded-full bg-black/40 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                 <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
-              </div>
+              </div>`}
             `}
           </div>
 
@@ -4402,7 +4405,7 @@
       el.innerHTML = hero
         ? `<section class="pc pc-hero" aria-label="Booking foto">
             <div class="pc-eyebrow">${project.type === "drone" ? "Drone &amp; Aerial Photography" : "Property Photography"}</div>
-            <h2>${villa ? "Villa Tampil ala <em>Hotel Bintang 5</em>, Tamu Langsung Ingin Booking &amp; Menginap" : `Punya ${cap} yang Ingin Tampil Seperti <em>Hotel Bintang 5?</em>`}</h2>
+            <h2${villa ? ' class="pc-h2s"' : ""}>${villa ? "Villa ala <em>Bintang 5</em>,<br>Tamu Langsung Booking" : `Punya ${cap} yang Ingin Tampil Seperti <em>Hotel Bintang 5?</em>`}</h2>
             <p class="pc-sub">${villa ? "Foto interior &amp; arsitektur yang bikin listing Airbnb, Booking.com, dan Instagram villa Anda lebih memikat, sehingga calon tamu cepat yakin untuk booking." : `Foto interior &amp; arsitektur profesional untuk listing Airbnb, Booking.com, atau promosi ${label} Anda.`}</p>
             <div class="pc-act">${feats([["camera", "Foto Estetik<br>&amp; Realistis"], villa ? ["calendar-heart", "Lebih Banyak<br>Booking"] : ["trending-up", "Tingkatkan<br>Daya Tarik"], ["calendar-check", "Siap untuk<br>Listing"]])}
             ${btn("Booking Foto via WhatsApp")}
