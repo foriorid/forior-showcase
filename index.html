@@ -505,6 +505,21 @@
     .trust-lbl { font-size:11px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#7C3AED; }
     .trust-t { margin-top:6px; font-size:16px; line-height:1.5; color:#6E6E73; }
     .trust-t b { color:#14102e; font-weight:800; }
+    .pf-group + .pf-group { margin-top:44px; }
+    .pf-head { display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin-bottom:16px; padding-bottom:12px; border-bottom:1px solid #ECEAF3; }
+    .pf-head h3 { font-size:20px; font-weight:700; letter-spacing:-.01em; color:#1d1d1f; }
+    .pf-head h3 span { margin-left:10px; font-size:12px; font-weight:500; color:#86868b; letter-spacing:0; }
+    .pf-more { display:inline-flex; align-items:center; gap:4px; font-size:12px; font-weight:600; color:#5b3fd6; white-space:nowrap; cursor:pointer; }
+    .pf-more:hover { text-decoration:underline; }
+    .pf-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; }
+    @media (max-width:1023px){ .pf-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media (max-width:639px){
+      .pf-group + .pf-group { margin-top:32px; }
+      .pf-head h3 { font-size:17px; }
+      .pf-grid { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding-left:16px; gap:12px; margin:0 -16px; padding:0 16px 4px; scrollbar-width:none; }
+      .pf-grid::-webkit-scrollbar { display:none; }
+      .pf-grid > * { flex:0 0 80%; scroll-snap-align:start; }
+    }
     .trust-stats { display:flex; }
     .trust-stats div { padding:0 26px; border-left:1px solid #F0ECFB; }
     .trust-stats div:first-child { border-left:0; padding-left:0; }
@@ -908,6 +923,7 @@
     </div>
 
     <!-- Grid Foto Proyek -->
+    <div id="photoGroups" class="hidden"></div>
     <div id="photoPortfolioGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 md:gap-8"></div>
 
     <!-- Load More Tombol Foto -->
@@ -2250,15 +2266,19 @@
 
     // Kelompok tampilan publik; kategori detail (Vila, Rumah, ...) tetap dipakai di admin & badge kartu.
     const PROPERTY_GROUPS = [
-      ["Villa & Rumah", ["Vila", "Rumah"]],
+      ["Villa", ["Vila"]],
       ["Apartemen", ["Apartemen"]],
-      ["Hotel & Kost", ["Hotel", "Kost", "Co-Living"]],
+      ["Rumah", ["Rumah"]],
+      ["Hotel, Co-Living & Kost", ["Hotel", "Co-Living", "Kost"]],
       ["Komersial", ["Office", "Store", "Resto", "Gym Studio", "Klinik"]]
     ];
+    // Grup gabungan untuk pill Karya Pilihan.
+    const GROUP_ALIASES = { "Villa & Rumah": ["Vila", "Rumah"], "Hotel & Kost": ["Hotel", "Kost", "Co-Living"] };
     const GROUPED = new Set(PROPERTY_GROUPS.flatMap(([, c]) => c.map(x => x.toLowerCase())));
     function groupCats(name) {
       const g = PROPERTY_GROUPS.find(([n]) => n === name);
-      return g ? g[1].map(c => c.toLowerCase()) : null;
+      const list = g ? g[1] : GROUP_ALIASES[name];
+      return list ? list.map(c => c.toLowerCase()) : null;
     }
     function projectMatchesCategory(p, catFilter) {
       if (!catFilter || catFilter.trim() === "" || catFilter.toLowerCase() === "semua") return true;
@@ -3515,7 +3535,7 @@
         return `
           <button 
             type="button" 
-            onclick="setCategoryFilter('${cat}')" 
+            onclick="setCategoryFilter(this.dataset.cat)" data-cat="${cat}" 
             class="${baseClass} ${activeClass}">
             ${cat}${cat === "Semua" ? "" : `<span class="pill-n">${counts[cat]}</span>`}
           </button>
@@ -3845,32 +3865,7 @@
       }
     }
 
-    function renderPhotoSection() {
-      const grid = document.getElementById("photoPortfolioGrid");
-      const emptyState = document.getElementById("emptyPhotoState");
-      const loadMoreContainer = document.getElementById("photoLoadMoreContainer");
-      const loadMoreText = document.getElementById("photoLoadMoreText");
-      
-      if (!isDataLoaded) return;
-
-      renderCategoryFilters();
-
-      const photoProjects = projects.filter(p => inSection(p, 'foto'));
-      const filtered = photoProjects.filter(p => projectMatchesCategory(p, activeCategory));
-
-      document.getElementById("photoProjectCount").textContent = filtered.length;
-
-      if (filtered.length === 0) {
-        grid.innerHTML = "";
-        emptyState.classList.remove("hidden");
-        loadMoreContainer.classList.add("hidden");
-        return;
-      }
-
-      emptyState.classList.add("hidden");
-      const visibleItems = filtered.slice(0, photoDisplayLimit);
-
-      renderKeyedCards(grid, visibleItems, item => {
+    function photoCardHtml(item) {
         const totalPhotos = 1 + (item.gallery && Array.isArray(item.gallery) ? item.gallery.length : 0);
         const cats = getProjectCategories(item);
         const badgesHtml = cats.map(c => `
@@ -3935,7 +3930,66 @@
           </div>
         </a>
       `;
+    }
+
+    // "Semua": tampilkan per grup properti (tiap proyek masuk grup pertama yang cocok).
+    function renderPhotoGroups(photoProjects) {
+      const wrap = document.getElementById("photoGroups");
+      const full = photoDisplayLimit >= 999;
+      const per = full ? Infinity : (isPhone ? 6 : 3);
+      const groups = [...PROPERTY_GROUPS.map(([n]) => [n, []]), ["Lainnya", []]];
+      photoProjects.forEach(p => {
+        const g = groups.find(([n]) => projectMatchesCategory(p, n));
+        if (g) g[1].push(p);
       });
+      wrap.innerHTML = "";
+      groups.filter(([, items]) => items.length).forEach(([name, items]) => {
+        const sec = document.createElement("div");
+        sec.className = "pf-group";
+        const more = items.length > per;
+        sec.innerHTML = `<div class="pf-head"><h3>${name}<span>${items.length} proyek</span></h3>${more ? `<button type="button" class="pf-more" data-cat="${name}" onclick="setCategoryFilter(this.dataset.cat)">Lihat semua <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></button>` : ""}</div><div class="pf-grid"></div>`;
+        wrap.appendChild(sec);
+        renderKeyedCards(sec.lastElementChild, items.slice(0, per), photoCardHtml);
+      });
+    }
+
+    function renderPhotoSection() {
+      const grid = document.getElementById("photoPortfolioGrid");
+      const emptyState = document.getElementById("emptyPhotoState");
+      const loadMoreContainer = document.getElementById("photoLoadMoreContainer");
+      const loadMoreText = document.getElementById("photoLoadMoreText");
+      
+      if (!isDataLoaded) return;
+
+      renderCategoryFilters();
+
+      const photoProjects = projects.filter(p => inSection(p, 'foto'));
+      const filtered = photoProjects.filter(p => projectMatchesCategory(p, activeCategory));
+
+      document.getElementById("photoProjectCount").textContent = filtered.length;
+
+      const groupsEl = document.getElementById("photoGroups");
+      const grouped = activeCategory === "Semua" && filtered.length > 0;
+      groupsEl.classList.toggle("hidden", !grouped);
+      grid.classList.toggle("hidden", grouped);
+      if (grouped) {
+        emptyState.classList.add("hidden");
+        loadMoreContainer.classList.add("hidden");
+        renderPhotoGroups(filtered);
+        return;
+      }
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        loadMoreContainer.classList.add("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+      const visibleItems = filtered.slice(0, photoDisplayLimit);
+
+      renderKeyedCards(grid, visibleItems, photoCardHtml);
 
       if (filtered.length > photoDisplayLimit) {
         const remaining = filtered.length - photoDisplayLimit;
