@@ -499,17 +499,25 @@
     body:not(.is-admin) [data-admin-only] { display:none !important; }
     /* HP: tombol WA melayang muncul setelah hero lewat (hero sudah punya CTA) */
     @media (max-width:767px){ #waFloat { transition:opacity .2s, transform .2s; } body:not(.wa-on) #waFloat { opacity:0; transform:translateY(12px); pointer-events:none; } }
-    .trust { margin-top:22px; display:flex; flex-direction:column; gap:16px; }
-    .trust-stats { display:flex; gap:28px; }
-    .trust-stats div b { display:block; font-size:24px; font-weight:800; color:#14102e; line-height:1.1; }
-    .trust-stats div span { font-size:12px; color:#6E6E73; }
-    .trust-brands { display:flex; align-items:center; gap:12px; flex-wrap:wrap; min-width:0; }
-    .trust-lbl { font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#7C3AED; }
-    .trust-row { display:flex; flex-wrap:wrap; gap:8px; flex:1; min-width:0; }
-    .trust-row > * { font-size:13px; font-weight:700; color:#3F3A5A; background:#fff; border:1px solid #ECE7FB; padding:7px 14px; border-radius:999px; white-space:nowrap; }
-    .trust-row button { color:#7C3AED; cursor:pointer; }
-    .trust-row button:hover { border-color:#7C3AED; }
-    @media (max-width:767px){ .trust { flex-direction:column; flex-wrap:nowrap; align-items:stretch; } .trust-stats { justify-content:space-between; gap:12px; } .trust-stats div b { font-size:20px; } .trust-brands { flex-direction:column; align-items:stretch; gap:10px; } .trust-row { flex-wrap:nowrap; overflow-x:auto; max-width:100%; scrollbar-width:none; }  }
+    .trust { margin-top:28px; background:#fff; border:1px solid #ECE7FB; border-radius:24px; padding:24px 0 20px; box-shadow:0 18px 40px -30px rgba(40,23,117,.35); overflow:hidden; }
+    .trust-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px 32px; padding:0 28px 20px; border-bottom:1px solid #F0ECFB; }
+    .trust-lbl { font-size:11px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#7C3AED; }
+    .trust-t { margin-top:4px; font-size:15px; font-weight:700; color:#14102e; }
+    .trust-stats { display:flex; }
+    .trust-stats div { padding:0 22px; border-left:1px solid #F0ECFB; text-align:center; }
+    .trust-stats div:first-child { border-left:0; }
+    .trust-stats b { display:block; font-size:24px; font-weight:800; color:#14102e; line-height:1.1; }
+    .trust-stats span { font-size:12px; color:#6E6E73; }
+    .lg-wall { padding-top:20px; display:grid; gap:18px; -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); }
+    .lg-row { overflow:hidden; }
+    .lg-track { display:flex; align-items:center; gap:56px; width:max-content; padding-left:56px; animation:lg-scroll 60s linear infinite; }
+    .lg-rev .lg-track { animation-direction:reverse; }
+    .lg-wall:hover .lg-track { animation-play-state:paused; }
+    .lg-track img { flex-shrink:0; object-fit:contain; mix-blend-mode:multiply; filter:grayscale(1); opacity:.7; transition:filter .2s, opacity .2s; }
+    .lg-track img:hover { filter:none; opacity:1; }
+    @keyframes lg-scroll { to { transform:translateX(-50%); } }
+    @media (prefers-reduced-motion: reduce) { .lg-track { animation:none; flex-wrap:wrap; justify-content:center; width:auto; padding:0 20px; } .lg-track img[aria-hidden] { display:none; } }
+    @media (max-width:767px){ .trust { padding:18px 0 16px; border-radius:20px; } .trust-head { padding:0 16px 16px; } .trust-t { font-size:14px; } .trust-stats { width:100%; justify-content:space-between; } .trust-stats div { padding:0 6px; flex:1; } .trust-stats b { font-size:19px; } .trust-stats span { font-size:11px; } .lg-track { zoom:.7; animation-duration:45s; } }
     .cta-box { display:grid; gap:32px; padding:32px 24px; border-radius:28px; background:linear-gradient(135deg,#1B1146 0%,#3B1FA8 100%); box-shadow:0 24px 60px -30px rgba(40,23,117,.6); }
     @media (min-width:1024px){ .cta-box { grid-template-columns:1.2fr 1fr; align-items:center; padding:56px; } }
     .cta-steps { display:grid; gap:12px; }
@@ -708,8 +716,14 @@
         <a href="/virtual-360" onclick="handleNavRoute(event, '/virtual-360')" class="svc"><span class="svc-ic"><i data-lucide="rotate-3d"></i></span><span><b>Virtual 360</b><small>Property Tour</small></span></a>
       </div>
       <div class="trust">
-        <div id="trustStats" class="trust-stats"></div>
-        <div class="trust-brands"><span class="trust-lbl">Dipercaya oleh</span><div id="trustBrands" class="trust-row"></div></div>
+        <div class="trust-head">
+          <div><div class="trust-lbl">Dipercaya oleh</div><p class="trust-t">Developer, hotel, villa &amp; brand di seluruh Indonesia</p></div>
+          <div class="trust-stats"><div><b>210+</b><span>Klien</span></div><div><b>320+</b><span>Apartemen</span></div><div><b>126+</b><span>Residensial</span></div><div><b>46+</b><span>Villa</span></div></div>
+        </div>
+        <div class="lg-wall" aria-label="Klien FORIOR">
+          <div class="lg-row"><div class="lg-track"><img src="/clients/stivale-graffam.webp" alt="Stivale Graffam Home" width="90" height="47" decoding="async"><img src="/clients/st-regis.webp" alt="The Residences St. Regis Jakarta" width="58" height="54" decoding="async"><img src="/clients/airbnb.webp" alt="Airbnb" width="115" height="36" decoding="async"><img src="/clients/bri.webp" alt="BRI" width="104" height="40" decoding="async"><img src="/clients/jendela360.webp" alt="Jendela360" width="97" height="43" decoding="async"><img src="/clients/casa-domaine.webp" alt="Casa Domaine" width="128" height="33" decoding="async"><img src="/clients/hayyu.webp" alt="Hayyu Skin Clinic" width="80" height="52" decoding="async"><img src="/clients/arumaya.webp" alt="Arumaya" width="64" height="54" decoding="async"><img src="/clients/ryuzu.webp" alt="Ryuzu" width="68" height="54" decoding="async"><img src="/clients/wkc.webp" alt="WKC" width="78" height="54" decoding="async"><img src="/clients/sq-res.webp" alt="SQ Rés" width="89" height="47" decoding="async"><img src="/clients/verde-two.webp" alt="Verde Two" width="51" height="54" decoding="async"><img src="/clients/izzara.webp" alt="Izzara" width="124" height="34" decoding="async"><img src="/clients/binus.webp" alt="BINUS University" width="84" height="50" decoding="async"><img src="/clients/upper-west.webp" alt="Upper West" width="64" height="54" decoding="async"><img src="/clients/performa.webp" alt="Performa Interior Design" width="64" height="54" decoding="async"><img src="/clients/pondok-indah-residences.webp" alt="Pondok Indah Residences" width="121" height="35" decoding="async"><img src="/clients/casa-grande.webp" alt="Casa Grande Residence" width="144" height="29" decoding="async"><img src="/clients/stivale-graffam.webp" alt="" width="90" height="47" decoding="async" aria-hidden="true"><img src="/clients/st-regis.webp" alt="" width="58" height="54" decoding="async" aria-hidden="true"><img src="/clients/airbnb.webp" alt="" width="115" height="36" decoding="async" aria-hidden="true"><img src="/clients/bri.webp" alt="" width="104" height="40" decoding="async" aria-hidden="true"><img src="/clients/jendela360.webp" alt="" width="97" height="43" decoding="async" aria-hidden="true"><img src="/clients/casa-domaine.webp" alt="" width="128" height="33" decoding="async" aria-hidden="true"><img src="/clients/hayyu.webp" alt="" width="80" height="52" decoding="async" aria-hidden="true"><img src="/clients/arumaya.webp" alt="" width="64" height="54" decoding="async" aria-hidden="true"><img src="/clients/ryuzu.webp" alt="" width="68" height="54" decoding="async" aria-hidden="true"><img src="/clients/wkc.webp" alt="" width="78" height="54" decoding="async" aria-hidden="true"><img src="/clients/sq-res.webp" alt="" width="89" height="47" decoding="async" aria-hidden="true"><img src="/clients/verde-two.webp" alt="" width="51" height="54" decoding="async" aria-hidden="true"><img src="/clients/izzara.webp" alt="" width="124" height="34" decoding="async" aria-hidden="true"><img src="/clients/binus.webp" alt="" width="84" height="50" decoding="async" aria-hidden="true"><img src="/clients/upper-west.webp" alt="" width="64" height="54" decoding="async" aria-hidden="true"><img src="/clients/performa.webp" alt="" width="64" height="54" decoding="async" aria-hidden="true"><img src="/clients/pondok-indah-residences.webp" alt="" width="121" height="35" decoding="async" aria-hidden="true"><img src="/clients/casa-grande.webp" alt="" width="144" height="29" decoding="async" aria-hidden="true"></div></div>
+          <div class="lg-row lg-rev"><div class="lg-track"><img src="/clients/branz-bsd.webp" alt="Branz BSD" width="99" height="42" decoding="async"><img src="/clients/serpong-natura-city.webp" alt="Serpong Natura City" width="107" height="39" decoding="async"><img src="/clients/aetrio.webp" alt="Aetrio" width="78" height="54" decoding="async"><img src="/clients/amanara.webp" alt="Amanara Pangandaran" width="92" height="46" decoding="async"><img src="/clients/seluna.webp" alt="Seluna Villa Bandung" width="55" height="54" decoding="async"><img src="/clients/royal-hotel.webp" alt="Royal Hotel" width="88" height="48" decoding="async"><img src="/clients/setiabudi-skygarden.webp" alt="Setiabudi SkyGarden" width="55" height="54" decoding="async"><img src="/clients/essence-darmawangsa.webp" alt="Essence Darmawangsa" width="73" height="54" decoding="async"><img src="/clients/antasari-place.webp" alt="Antasari Place" width="33" height="54" decoding="async"><img src="/clients/serpong-jaya.webp" alt="Serpong Jaya" width="115" height="37" decoding="async"><img src="/clients/taman-anggrek.webp" alt="Taman Anggrek Residences" width="150" height="27" decoding="async"><img src="/clients/office-15.webp" alt="Office 15" width="129" height="33" decoding="async"><img src="/clients/foodex.webp" alt="Foodex" width="100" height="42" decoding="async"><img src="/clients/royal-padjadjaran.webp" alt="Royal Padjadjaran Hotel" width="56" height="54" decoding="async"><img src="/clients/isoras.webp" alt="Isoras Cikarang" width="109" height="38" decoding="async"><img src="/clients/indolab.webp" alt="PT. Indolab Utama" width="74" height="54" decoding="async"><img src="/clients/howdy-grillhouse.webp" alt="Howdy Grillhouse" width="67" height="54" decoding="async"><img src="/clients/branz-bsd.webp" alt="" width="99" height="42" decoding="async" aria-hidden="true"><img src="/clients/serpong-natura-city.webp" alt="" width="107" height="39" decoding="async" aria-hidden="true"><img src="/clients/aetrio.webp" alt="" width="78" height="54" decoding="async" aria-hidden="true"><img src="/clients/amanara.webp" alt="" width="92" height="46" decoding="async" aria-hidden="true"><img src="/clients/seluna.webp" alt="" width="55" height="54" decoding="async" aria-hidden="true"><img src="/clients/royal-hotel.webp" alt="" width="88" height="48" decoding="async" aria-hidden="true"><img src="/clients/setiabudi-skygarden.webp" alt="" width="55" height="54" decoding="async" aria-hidden="true"><img src="/clients/essence-darmawangsa.webp" alt="" width="73" height="54" decoding="async" aria-hidden="true"><img src="/clients/antasari-place.webp" alt="" width="33" height="54" decoding="async" aria-hidden="true"><img src="/clients/serpong-jaya.webp" alt="" width="115" height="37" decoding="async" aria-hidden="true"><img src="/clients/taman-anggrek.webp" alt="" width="150" height="27" decoding="async" aria-hidden="true"><img src="/clients/office-15.webp" alt="" width="129" height="33" decoding="async" aria-hidden="true"><img src="/clients/foodex.webp" alt="" width="100" height="42" decoding="async" aria-hidden="true"><img src="/clients/royal-padjadjaran.webp" alt="" width="56" height="54" decoding="async" aria-hidden="true"><img src="/clients/isoras.webp" alt="" width="109" height="38" decoding="async" aria-hidden="true"><img src="/clients/indolab.webp" alt="" width="74" height="54" decoding="async" aria-hidden="true"><img src="/clients/howdy-grillhouse.webp" alt="" width="67" height="54" decoding="async" aria-hidden="true"></div></div>
+        </div>
       </div>
     </div>
 
@@ -3689,27 +3703,7 @@
       if (window.lucide) lucide.createIcons();
     }
 
-    // Angka & daftar klien dari Profile & Portfolio FORIOR 2025 (diberikan pemilik). Perbarui di sini saat ada versi baru.
-    const TRUST_STATS = [["210+", "Klien"], ["320+", "Apartemen"], ["126+", "Residensial"], ["46+", "Villa"]];
-    const CLIENTS_2025 = ["The Residences St. Regis Jakarta", "BRI", "BINUS University", "Airbnb", "Jendela360", "Stivale Graffam Home",
-      "Casa Domaine", "Verde Two", "Izzara", "Essence Darmawangsa", "Pondok Indah Residences", "Taman Anggrek Residences",
-      "Hayyu Skin Clinic", "Arumaya", "Ryuzu", "WKC", "SQ Rés", "Upper West", "Performa Interior Design", "Casa Grande Residence",
-      "Branz BSD", "Serpong Natura City", "Aetrio", "Amanara Pangandaran", "Seluna Villa Bandung", "Royal Hotel",
-      "Setiabudi SkyGarden", "Antasari Place", "Serpong Jaya", "Office 15", "Foodex", "Royal Padjadjaran Hotel",
-      "Isoras Cikarang", "PT. Indolab Utama", "Howdy Grillhouse"];
-    const CLIENTS_SHOWN = 12;
-    function renderTrust(all) {
-      const st = document.getElementById("trustStats"), br = document.getElementById("trustBrands");
-      if (!st) return;
-      st.innerHTML = TRUST_STATS.map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join("");
-      all = all || isPhone; // HP: satu baris geser, tampilkan semua
-      const list = all ? CLIENTS_2025 : CLIENTS_2025.slice(0, CLIENTS_SHOWN);
-      br.innerHTML = list.map(n => `<span>${escHtml(n)}</span>`).join("")
-        + (all ? "" : `<button type="button" onclick="renderTrust(true)">+${CLIENTS_2025.length - CLIENTS_SHOWN} lainnya</button>`);
-    }
-
     function renderAllSections() {
-      renderTrust();
       renderKaryaPilihan();
       renderV360Section();
       renderPhotoSection();
