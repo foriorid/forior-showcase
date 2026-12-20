@@ -499,16 +499,17 @@
     body:not(.is-admin) [data-admin-only] { display:none !important; }
     /* HP: tombol WA melayang muncul setelah hero lewat (hero sudah punya CTA) */
     @media (max-width:767px){ #waFloat { transition:opacity .2s, transform .2s; } body:not(.wa-on) #waFloat { opacity:0; transform:translateY(12px); pointer-events:none; } }
-    .trust { margin-top:22px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px 28px; }
+    .trust { margin-top:22px; display:flex; flex-direction:column; gap:16px; }
     .trust-stats { display:flex; gap:28px; }
     .trust-stats div b { display:block; font-size:24px; font-weight:800; color:#14102e; line-height:1.1; }
     .trust-stats div span { font-size:12px; color:#6E6E73; }
     .trust-brands { display:flex; align-items:center; gap:12px; flex-wrap:wrap; min-width:0; }
     .trust-lbl { font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#7C3AED; }
-    .trust-row { display:flex; flex-wrap:wrap; gap:8px; }
-    .trust-row a { font-size:13px; font-weight:700; color:#3F3A5A; background:#fff; border:1px solid #ECE7FB; padding:7px 14px; border-radius:999px; transition:border-color .15s, color .15s; }
-    .trust-row a:hover { border-color:#7C3AED; color:#7C3AED; }
-    @media (max-width:767px){ .trust { flex-direction:column; flex-wrap:nowrap; align-items:stretch; } .trust-stats { justify-content:space-between; gap:12px; } .trust-stats div b { font-size:20px; } .trust-brands { flex-direction:column; align-items:stretch; gap:10px; } .trust-row { flex-wrap:nowrap; overflow-x:auto; max-width:100%; scrollbar-width:none; } .trust-row a { white-space:nowrap; } }
+    .trust-row { display:flex; flex-wrap:wrap; gap:8px; flex:1; min-width:0; }
+    .trust-row > * { font-size:13px; font-weight:700; color:#3F3A5A; background:#fff; border:1px solid #ECE7FB; padding:7px 14px; border-radius:999px; white-space:nowrap; }
+    .trust-row button { color:#7C3AED; cursor:pointer; }
+    .trust-row button:hover { border-color:#7C3AED; }
+    @media (max-width:767px){ .trust { flex-direction:column; flex-wrap:nowrap; align-items:stretch; } .trust-stats { justify-content:space-between; gap:12px; } .trust-stats div b { font-size:20px; } .trust-brands { flex-direction:column; align-items:stretch; gap:10px; } .trust-row { flex-wrap:nowrap; overflow-x:auto; max-width:100%; scrollbar-width:none; }  }
     .cta-box { display:grid; gap:32px; padding:32px 24px; border-radius:28px; background:linear-gradient(135deg,#1B1146 0%,#3B1FA8 100%); box-shadow:0 24px 60px -30px rgba(40,23,117,.6); }
     @media (min-width:1024px){ .cta-box { grid-template-columns:1.2fr 1fr; align-items:center; padding:56px; } }
     .cta-steps { display:grid; gap:12px; }
@@ -3688,22 +3689,23 @@
       if (window.lucide) lucide.createIcons();
     }
 
-    // Angka & brand dihitung dari data portofolio yang tayang, jadi selalu sesuai isi situs.
-    function renderTrust() {
+    // Angka & daftar klien dari Profile & Portfolio FORIOR 2025 (diberikan pemilik). Perbarui di sini saat ada versi baru.
+    const TRUST_STATS = [["210+", "Klien"], ["320+", "Apartemen"], ["126+", "Residensial"], ["46+", "Villa"]];
+    const CLIENTS_2025 = ["The Residences St. Regis Jakarta", "BRI", "BINUS University", "Airbnb", "Jendela360", "Stivale Graffam Home",
+      "Casa Domaine", "Verde Two", "Izzara", "Essence Darmawangsa", "Pondok Indah Residences", "Taman Anggrek Residences",
+      "Hayyu Skin Clinic", "Arumaya", "Ryuzu", "WKC", "SQ Rés", "Upper West", "Performa Interior Design", "Casa Grande Residence",
+      "Branz BSD", "Serpong Natura City", "Aetrio", "Amanara Pangandaran", "Seluna Villa Bandung", "Royal Hotel",
+      "Setiabudi SkyGarden", "Antasari Place", "Serpong Jaya", "Office 15", "Foodex", "Royal Padjadjaran Hotel",
+      "Isoras Cikarang", "PT. Indolab Utama", "Howdy Grillhouse"];
+    const CLIENTS_SHOWN = 12;
+    function renderTrust(all) {
       const st = document.getElementById("trustStats"), br = document.getElementById("trustBrands");
-      if (!st || !isDataLoaded) return;
-      const live = projects.filter(isLive);
-      const props = live.filter(p => p.type !== "reels").length;
-      const photos = live.reduce((n, p) => n + ((p.gallery && p.gallery.length) || 0), 0);
-      const videos = live.filter(p => p.type === "video" || p.type === "reels" || videoUrlOf(p)).length;
-      const round = n => n >= 100 ? Math.floor(n / 50) * 50 + "+" : String(n);
-      st.innerHTML = [[round(props), "Proyek properti"], [round(photos), "Foto portofolio"], [round(videos), "Video & reels"]]
-        .filter(([n]) => n !== "0").map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join("");
-      // Hanya brand yang benar-benar tertulis di data proyek; nama ganda (slug lama/baru) digabung.
-      const named = new Set(live.map(p => (p.brand || "").trim()).filter(Boolean));
-      const brands = [...new Map(getAllBrands().filter(b => named.has(b.name) && getProjectsForBrand(b).length > 0).map(b => [b.name, b])).values()];
-      br.innerHTML = brands.map(b => `<a href="/client/${b.slug}" onclick="handleNavRoute(event, '/client/${b.slug}')">${escHtml(b.name)}</a>`).join("");
-      br.parentElement.style.display = brands.length ? "" : "none";
+      if (!st) return;
+      st.innerHTML = TRUST_STATS.map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join("");
+      all = all || isPhone; // HP: satu baris geser, tampilkan semua
+      const list = all ? CLIENTS_2025 : CLIENTS_2025.slice(0, CLIENTS_SHOWN);
+      br.innerHTML = list.map(n => `<span>${escHtml(n)}</span>`).join("")
+        + (all ? "" : `<button type="button" onclick="renderTrust(true)">+${CLIENTS_2025.length - CLIENTS_SHOWN} lainnya</button>`);
     }
 
     function renderAllSections() {
