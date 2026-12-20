@@ -495,13 +495,17 @@
     .hn::after { content:""; position:absolute; left:-8px; right:-8px; bottom:12px; height:2px; border-radius:2px; background:#7C3AED; transform:scaleX(0); transition:transform .2s; }
     .hn.is-active::after { transform:scaleX(1); }
     /* ===== Beranda: strip layanan & karya pilihan ===== */
+    /* Alat internal (screenshot) hanya untuk admin */
+    body:not(.is-admin) [data-admin-only] { display:none !important; }
+    /* HP: tombol WA melayang muncul setelah hero lewat (hero sudah punya CTA) */
+    @media (max-width:767px){ #waFloat { transition:opacity .2s, transform .2s; } body:not(.wa-on) #waFloat { opacity:0; transform:translateY(12px); pointer-events:none; } }
     .svc-strip { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px; padding:10px; border-radius:22px; background:rgba(246,243,255,.96); backdrop-filter:blur(10px); border:1px solid #ECE7FB; box-shadow:0 18px 40px -20px rgba(40,23,117,.35); }
     @media (min-width:768px){ .svc-strip { grid-template-columns:repeat(5,minmax(0,1fr)); padding:14px 10px; } .svc + .svc { border-left:1px solid #E4DEF7; border-radius:0; } }
     .svc { display:flex; align-items:center; gap:14px; padding:10px 14px; border-radius:16px; transition:background .15s; }
     .svc:hover { background:#fff; }
     .svc-ic { width:52px; height:52px; border-radius:999px; background:#fff; color:#7C3AED; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; box-shadow:0 4px 12px -6px rgba(124,58,237,.45); }
     .svc-ic svg { width:24px; height:24px; }
-    @media (max-width:767px){ .svc { gap:10px; padding:8px; } .svc-ic { width:40px; height:40px; } .svc-ic svg { width:19px; height:19px; } .svc b { font-size:14px !important; } .svc small { font-size:11px !important; } }
+    @media (max-width:767px){ .svc-strip { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; } .svc-strip::-webkit-scrollbar { display:none; } .svc { flex:0 0 auto; scroll-snap-align:start; } .svc { gap:10px; padding:8px; } .svc-ic { width:40px; height:40px; } .svc-ic svg { width:19px; height:19px; } .svc b { font-size:14px !important; } .svc small { font-size:11px !important; } }
     .svc b { display:block; font-size:16px; font-weight:800; color:#14102e; line-height:1.2; }
     .svc small { display:block; font-size:12.5px; color:#6E6E73; margin-top:2px; }
     .kp-pill { font-size:13px; font-weight:600; padding:7px 16px; border-radius:999px; border:1px solid #E1DDEE; background:#fff; color:#14102e; cursor:pointer; transition:all .15s; }
@@ -565,6 +569,7 @@
         <button
           id="btnScreenshotFull"
           type="button"
+          data-admin-only
           onclick="takeFullPageScreenshot()"
           data-html2canvas-ignore="true"
           class="hidden sm:inline-flex items-center gap-1.5 bg-white border border-appleBorder text-appleDark text-xs font-medium px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full hover:bg-neutral-50 active:scale-95 transition-all shadow-2xs whitespace-nowrap shrink-0 cursor-pointer"
@@ -825,8 +830,8 @@
             <span>Share</span>
           </button>
 
-          <button 
-            type="button" 
+          <button data-admin-only
+            type="button"
             onclick="takeSectionScreenshot('section-foto', 'Portofolio-Fotografi')" 
             data-html2canvas-ignore="true" 
             title="Screenshot Section Foto"
@@ -905,8 +910,8 @@
             <span>Share</span>
           </button>
 
-          <button 
-            type="button" 
+          <button data-admin-only
+            type="button"
             onclick="takeSectionScreenshot('section-video', 'Portofolio-Video')" 
             data-html2canvas-ignore="true" 
             title="Screenshot Section Video"
@@ -976,8 +981,8 @@
             <span>Share</span>
           </button>
 
-          <button 
-            type="button" 
+          <button data-admin-only
+            type="button"
             onclick="takeSectionScreenshot('section-reels', 'Portofolio-Reels')" 
             data-html2canvas-ignore="true" 
             title="Screenshot Section Reels"
@@ -1092,8 +1097,8 @@
             <span>Share</span>
           </button>
 
-          <button 
-            type="button" 
+          <button data-admin-only
+            type="button"
             onclick="takeSectionScreenshot('section-drone', 'Portofolio-Drone')" 
             data-html2canvas-ignore="true" 
             title="Screenshot Section Drone"
@@ -2096,6 +2101,7 @@
     rel="noopener noreferrer"
     data-html2canvas-ignore="true"
     aria-label="Hubungi FORIOR via WhatsApp"
+    id="waFloat"
     class="group fixed bottom-24 right-5 md:bottom-6 md:right-6 z-30 inline-flex items-center gap-2.5 bg-foriorBrand hover:bg-[#1f125e] text-white font-semibold rounded-full shadow-lg shadow-foriorBrand/30 ring-1 ring-black/5 pl-3.5 pr-4 py-3 active:scale-95 transition-all duration-200">
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" class="w-6 h-6 fill-current shrink-0" aria-hidden="true">
       <path d="M16.004 3C9.383 3 4 8.383 4 15.004c0 2.117.555 4.183 1.609 6.004L4 29l8.164-1.57a12.03 12.03 0 0 0 3.84.629h.004C22.621 28.059 28 22.676 28 16.055 28 9.434 22.621 3 16.004 3Zm0 21.84h-.004a9.86 9.86 0 0 1-3.5-.645l-.25-.098-4.84.93.93-4.72-.164-.258a9.79 9.79 0 0 1-1.5-5.22c0-5.43 4.42-9.85 9.86-9.85 5.43 0 9.84 4.42 9.84 9.86 0 5.43-4.41 9.85-9.84 9.85Zm5.41-7.37c-.297-.149-1.758-.867-2.03-.965-.273-.098-.47-.148-.668.15-.196.296-.766.964-.94 1.16-.172.198-.347.223-.644.075-.297-.15-1.254-.462-2.39-1.475-.883-.788-1.48-1.76-1.653-2.057-.172-.297-.018-.457.13-.605.134-.133.297-.347.446-.52.148-.173.197-.297.297-.495.099-.198.05-.372-.025-.52-.075-.149-.668-1.611-.916-2.206-.24-.58-.486-.5-.668-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.478s1.065 2.875 1.213 3.073c.148.198 2.095 3.2 5.076 4.487.71.306 1.263.489 1.695.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.29.173-1.414-.074-.124-.272-.198-.57-.347Z"/>
@@ -2333,8 +2339,11 @@
     let storageInstance = null;
     let pendingDeleteId = null;
 
-    let photoDisplayLimit = 9;
-    let videoDisplayLimit = 6;
+    // Di HP beranda cukup cuplikan; sisanya lewat "Tampilkan lebih banyak" / "Lihat semua".
+    const isPhone = window.matchMedia("(max-width: 767px)").matches;
+    const PHOTO_LIMIT = isPhone ? 4 : 9, VIDEO_LIMIT = isPhone ? 4 : 6, KARYA_LIMIT = isPhone ? 4 : 6;
+    let photoDisplayLimit = PHOTO_LIMIT;
+    let videoDisplayLimit = VIDEO_LIMIT;
     let activeInstagramTab = "all"; // Tab default Sosial Media: "all"
     let activeBrandTab = "all";
     let currentBrandSlug = null;
@@ -2351,6 +2360,8 @@
     let currentRoute = "/";
 
     document.addEventListener("DOMContentLoaded", () => {
+      const waToggle = () => document.body.classList.toggle("wa-on", window.scrollY > window.innerHeight * 0.6);
+      window.addEventListener("scroll", waToggle, { passive: true }); waToggle();
       try {
         renderFormCategoryPills();
         populateBrandDropdown();
@@ -3449,7 +3460,7 @@
 
     function setCategoryFilter(category) {
       activeCategory = category;
-      photoDisplayLimit = 9;
+      photoDisplayLimit = PHOTO_LIMIT;
       renderCategoryFilters();
       renderPhotoSection();
       lucide.createIcons();
@@ -3619,7 +3630,7 @@
       document.querySelectorAll("#karyaPills .kp-pill").forEach(b => b.classList.toggle("is-active", b.dataset.kp === karyaFilter));
       const want = KARYA_GROUPS[karyaFilter];
       const list = projects.filter(p => isLive(p) && p.image && p.type !== "reels" && !deadImageUrls.has(p.image)
-        && (!want || getProjectCategories(p).some(c => want.includes(c)))).slice(0, 6);
+        && (!want || getProjectCategories(p).some(c => want.includes(c)))).slice(0, KARYA_LIMIT);
       grid.innerHTML = list.length ? list.map(p => `
         <button type="button" onclick="handleBrandItemClick('${p.id}')" class="kp-card group text-left">
           <div class="kp-img"><img src="${optImg(p.image, 828)}" srcset="${optSrcset(p.image)}" sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" alt="${escHtml(p.title)}" loading="lazy" decoding="async" onerror="imgFallback(this, '')"></div>
@@ -6412,6 +6423,7 @@
 
     function checkAuthStatus() {
       const loggedUser = sessionStorage.getItem("forior_admin_logged");
+      document.body.classList.toggle("is-admin", !!loggedUser);
       const navBtn = document.getElementById("navAdminBtn");
       const navLabel = document.getElementById("navAdminLabel");
       const navIcon = document.getElementById("navAdminIcon");
