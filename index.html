@@ -1659,7 +1659,7 @@
           <span id="loginSubmitText">Masuk ke Panel Pengelolaan</span>
         </button>
         <div class="flex items-center justify-between text-[11px] text-appleGray pt-1">
-          <span class="inline-flex items-center gap-1"><i data-lucide="lock" class="w-3 h-3"></i>Sesi berakhir otomatis setelah 8 jam</span>
+          <span class="inline-flex items-center gap-1"><i data-lucide="lock" class="w-3 h-3"></i>Sesi berakhir setelah 10 menit tanpa aktivitas</span>
           <button type="button" onclick="handleForgotPassword()" class="font-semibold text-foriorBrand hover:underline cursor-pointer">Lupa password?</button>
         </div>
       </form>
@@ -1698,14 +1698,7 @@
           <button type="button" onclick="admBackToList()" data-view="list" class="adm-nav is-active"><i data-lucide="folder" class="w-4 h-4"></i><span>Kelola Portofolio</span></button>
           <button type="button" onclick="admNewProject()" data-view="form" class="adm-nav"><i data-lucide="plus-circle" class="w-4 h-4"></i><span>Tambah Portofolio</span></button>
           <button type="button" onclick="admOpen('tags')" data-view="tags" class="adm-nav"><i data-lucide="tag" class="w-4 h-4"></i><span>Kategori &amp; Tag</span></button>
-          <button type="button" onclick="admOpen('storage')" data-view="storage" class="adm-nav"><i data-lucide="database" class="w-4 h-4"></i><span>Storage</span></button>
           <div class="mt-auto pt-4 border-t border-white/10 space-y-1">
-            <button onclick="restoreFromDeviceCache()" class="pm-sub w-full flex items-center gap-2 text-xs font-medium px-3 py-2 rounded-xl transition-colors cursor-pointer">
-              <i data-lucide="cloud-upload" class="w-3.5 h-3.5"></i> Pulihkan dari Perangkat
-            </button>
-            <button onclick="promptResetData()" class="pm-sub w-full flex items-center gap-2 text-xs px-3 py-2 rounded-xl transition-colors cursor-pointer">
-              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset Data Awal
-            </button>
             <button onclick="handleAdminLogout()" class="pm-sub w-full flex items-center gap-2 text-xs px-3 py-2 rounded-xl transition-colors cursor-pointer">
               <i data-lucide="log-out" class="w-3.5 h-3.5"></i> Keluar dari Admin
             </button>
@@ -1723,7 +1716,7 @@
               <button type="button" data-view="list" onclick="admBackToList()" class="is-active"><i data-lucide="folder" class="w-3.5 h-3.5"></i>Portofolio</button>
               <button type="button" data-view="form" onclick="admNewProject()"><i data-lucide="plus-circle" class="w-3.5 h-3.5"></i>Tambah</button>
               <button type="button" data-view="tags" onclick="admOpen('tags')"><i data-lucide="tag" class="w-3.5 h-3.5"></i>Kategori &amp; Tag</button>
-              <button type="button" data-view="storage" onclick="admOpen('storage')"><i data-lucide="database" class="w-3.5 h-3.5"></i>Storage</button>
+
             </div>
 
             <form id="projectForm" onsubmit="handleSaveProject(event)" class="hidden">
@@ -2112,11 +2105,7 @@
               <div id="pmStorageBody" class="space-y-4"></div>
             </section>
 
-            <div id="admListFoot" class="lg:hidden flex items-center justify-between text-xs text-appleGray gap-2 pb-2">
-              <button onclick="restoreFromDeviceCache()" class="flex items-center gap-1 text-emerald-600 font-medium cursor-pointer"><i data-lucide="cloud-upload" class="w-3.5 h-3.5"></i> Pulihkan Proyek dari Perangkat</button>
-              <button onclick="promptResetData()" class="underline cursor-pointer shrink-0">Reset Data Awal</button>
-            </div>
-            <div class="lg:hidden pt-2 pb-4 border-t border-appleBorder">
+            <div id="admListFoot" class="lg:hidden pt-2 pb-4 border-t border-appleBorder">
               <button onclick="handleAdminLogout()" class="w-full inline-flex items-center justify-center gap-2 text-xs font-semibold text-rose-600 border border-rose-200 bg-white px-3 py-2.5 rounded-xl cursor-pointer"><i data-lucide="log-out" class="w-3.5 h-3.5"></i>Keluar dari Admin</button>
             </div>
           </div>
@@ -2300,7 +2289,7 @@
     ];
     // shortcut: password lama hanya dipakai selama Firebase Authentication (Email/Password) belum aktif; hapus setelah aktif.
     const LEGACY_PW_HASH = "7b378f4fbce18581adeaf74a11c277ede8f2ecbc12d6b729f3bff7a69c3639be";
-    const ADMIN_SESSION_MS = 8 * 60 * 60 * 1000;
+    const ADMIN_SESSION_MS = 10 * 60 * 1000; // berakhir setelah 10 menit tanpa aktivitas
 
     const FIREBASE_CONFIG = {
       apiKey: "AIzaSyCJR4mH6VE3ci81zF3NzH9CtRtscZP_SqY",
@@ -6634,6 +6623,22 @@
       } catch (_) {}
       showToast("Jika email terdaftar, link atur ulang password sudah dikirim.");
     }
+
+    // Sesi admin: setiap aktivitas memperpanjang; 10 menit diam -> keluar otomatis.
+    let lastAdminTouch = 0;
+    ["pointerdown", "keydown", "wheel", "touchstart"].forEach(ev => document.addEventListener(ev, () => {
+      if (Date.now() - lastAdminTouch < 15000 || !sessionStorage.getItem("forior_admin_logged")) return;
+      lastAdminTouch = Date.now();
+      sessionStorage.setItem("forior_admin_at", String(lastAdminTouch));
+    }, { passive: true, capture: true }));
+    setInterval(() => {
+      if (sessionStorage.getItem("forior_admin_logged") && Date.now() - Number(sessionStorage.getItem("forior_admin_at") || 0) > ADMIN_SESSION_MS) {
+        checkAuthStatus();
+        toggleAdminPanel(false);
+        try { if (window.firebase && firebase.auth) firebase.auth().signOut(); } catch (_) {}
+        showToast("Sesi admin berakhir karena 10 menit tidak aktif. Silakan login lagi.", "error");
+      }
+    }, 30000);
 
     function checkAuthStatus() {
       if (sessionStorage.getItem("forior_admin_logged") && Date.now() - Number(sessionStorage.getItem("forior_admin_at") || 0) > ADMIN_SESSION_MS) {
