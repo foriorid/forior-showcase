@@ -831,10 +831,16 @@
         <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
         <span id="projectBackLabel">Semua Foto</span>
       </a>
+      <div class="flex items-center gap-2">
+        <button type="button" data-admin-only onclick="editFromDetail('project')" class="inline-flex items-center gap-1.5 text-xs font-semibold text-white bg-foriorBrand px-4 py-2 rounded-full shadow-sm hover:opacity-90 active:scale-95 transition-all cursor-pointer">
+          <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+          <span>Edit Proyek</span>
+        </button>
       <button type="button" onclick="shareCurrentPage()" class="inline-flex items-center gap-1.5 text-xs font-medium text-appleDark bg-white border border-appleBorder px-4 py-2 rounded-full shadow-2xs hover:bg-neutral-50 active:scale-95 transition-all cursor-pointer">
         <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
         <span>Bagikan</span>
       </button>
+      </div>
     </div>
     <div class="max-w-3xl space-y-3 mb-8">
       <h2 id="projectPageTitle" class="text-3xl sm:text-5xl font-bold tracking-tight leading-tight text-appleDark"></h2>
@@ -853,6 +859,12 @@
 
   <!-- Halaman detail video (/video/<slug>) & konten sosmed (/sosmed/<slug>) -->
   <section id="section-media" class="hidden max-w-7xl mx-auto px-4 sm:px-8 pt-24 md:pt-28 pb-28 md:pb-36">
+    <div data-admin-only class="flex justify-end mb-4">
+        <button type="button" data-admin-only onclick="editFromDetail('media')" class="inline-flex items-center gap-1.5 text-xs font-semibold text-white bg-foriorBrand px-4 py-2 rounded-full shadow-sm hover:opacity-90 active:scale-95 transition-all cursor-pointer">
+          <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+          <span>Edit Proyek</span>
+        </button>
+    </div>
     <div id="mediaPage" class="mv"></div>
   </section>
 
@@ -4667,7 +4679,17 @@
       }
     }
 
+    function editFromDetail(kind) {
+      const id = kind === "media" ? document.getElementById("mediaPage").dataset.id : document.getElementById("section-project").dataset.id;
+      checkAuthStatus();
+      if (!sessionStorage.getItem("forior_admin_logged")) { toggleLoginModal(true); return; }
+      if (!id || !projects.some(p => p.id === id)) { showToast("Proyek belum termuat, coba lagi sebentar.", "error"); return; }
+      toggleAdminPanel(true);
+      editProject(id);
+    }
+
     function renderProjectPage(project) {
+      document.getElementById("section-project").dataset.id = project ? project.id : "";
       const grid = document.getElementById("projectPhotoGrid");
       const empty = document.getElementById("projectPageEmpty");
       empty.classList.toggle("hidden", !!project || !isDataLoaded);
