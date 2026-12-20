@@ -1773,6 +1773,10 @@
                   <option value="archived">Arsip — disembunyikan</option>
                 </select>
               </div>
+              <label class="sm:col-span-2 flex items-start gap-2.5 bg-amber-50 border border-amber-200 rounded-xl px-3.5 py-2.5 cursor-pointer">
+                <input type="checkbox" id="inputFeatured" class="mt-0.5 w-4 h-4 accent-amber-500 cursor-pointer">
+                <span class="text-xs text-appleDark"><b>★ Unggulan di Beranda</b><span class="block text-[11px] text-appleGray mt-0.5">Tampil paling depan di Karya Terbaru dan di section-nya pada halaman depan.</span></span>
+              </label>
               <p class="sm:col-span-2 text-[10px] text-appleGray -mt-1">Tanggal publish menentukan urutan (terbaru paling atas). Menyimpan perubahan tidak mengubah urutan, kecuali tanggalnya diganti.</p>
             </div>
             <!-- INPUT CAPTION INSTAGRAM (KHUSUS SOSMED FEED) -->
@@ -2093,7 +2097,7 @@
               </div>
               <div id="pmFMore" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-2">
                 <select id="pmFStatus" class="pm-in" aria-label="Filter status" onchange="admSet('status', this.value)">
-                  <option value="all">Semua status</option><option value="published">Published</option><option value="draft">Draft</option><option value="archived">Arsip</option>
+                  <option value="all">Semua status</option><option value="published">Published</option><option value="draft">Draft</option><option value="archived">Arsip</option><option value="featured">★ Unggulan di Beranda</option>
                 </select>
                 <select id="pmFCat" class="pm-in" aria-label="Filter kategori" onchange="admSet('cat', this.value)"></select>
                 <select id="pmFBrand" class="pm-in" aria-label="Filter brand" onchange="admSet('brand', this.value)"></select>
@@ -2280,6 +2284,8 @@
       const list = g ? g[1] : GROUP_ALIASES[name];
       return list ? list.map(c => c.toLowerCase()) : null;
     }
+    // Portofolio bertanda unggulan (diatur admin) selalu tampil lebih dulu; sisanya tetap urut terbaru.
+    const featuredFirst = list => [...list.filter(p => p.featured), ...list.filter(p => !p.featured)];
     function projectMatchesCategory(p, catFilter) {
       if (!catFilter || catFilter.trim() === "" || catFilter.toLowerCase() === "semua") return true;
       const cats = getProjectCategories(p).map(c => String(c).toLowerCase());
@@ -3712,8 +3718,8 @@
       const grid = document.getElementById("karyaGrid");
       if (!grid || !isDataLoaded) return;
       document.querySelectorAll("#karyaPills .kp-pill").forEach(b => b.classList.toggle("is-active", b.dataset.kp === karyaFilter));
-      const list = projects.filter(p => isLive(p) && p.image && p.type !== "reels" && !deadImageUrls.has(p.image)
-        && projectMatchesCategory(p, karyaFilter)).slice(0, KARYA_LIMIT);
+      const list = featuredFirst(projects.filter(p => isLive(p) && p.image && p.type !== "reels" && !deadImageUrls.has(p.image)
+        && projectMatchesCategory(p, karyaFilter))).slice(0, KARYA_LIMIT);
       grid.innerHTML = list.length ? list.map(p => `
         <button type="button" onclick="handleBrandItemClick('${p.id}')" class="kp-card group text-left">
           <div class="kp-img"><img src="${optImg(p.image, 828)}" srcset="${optSrcset(p.image)}" sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" alt="${escHtml(p.title)}" loading="lazy" decoding="async" onerror="imgFallback(this, '')"></div>
@@ -3963,7 +3969,7 @@
 
       renderCategoryFilters();
 
-      const photoProjects = projects.filter(p => inSection(p, 'foto'));
+      const photoProjects = featuredFirst(projects.filter(p => inSection(p, 'foto')));
       const filtered = photoProjects.filter(p => projectMatchesCategory(p, activeCategory));
 
       document.getElementById("photoProjectCount").textContent = filtered.length;
@@ -4014,7 +4020,7 @@
 
       if (!isDataLoaded) return;
 
-      const videoProjects = projects.filter(p => inSection(p, 'video') && videoUrlOf(p));
+      const videoProjects = featuredFirst(projects.filter(p => inSection(p, 'video') && videoUrlOf(p)));
       document.getElementById("videoProjectCount").textContent = videoProjects.length;
 
       if (videoProjects.length === 0) {
@@ -4416,7 +4422,7 @@
 
       if (!isDataLoaded) return;
 
-      const droneProjects = projects.filter(p => inSection(p, 'drone'));
+      const droneProjects = featuredFirst(projects.filter(p => inSection(p, 'drone')));
       document.getElementById("droneProjectCount").textContent = droneProjects.length;
 
       if (droneProjects.length === 0) {
@@ -5742,7 +5748,7 @@
       const out = list.filter(p =>
         (adm.type === "all" || typeOf(p) === adm.type || (Array.isArray(p.alsoIn) && p.alsoIn.includes(adm.type))) &&
         (adm.loc === "all" || regionOf(p) === adm.loc) &&
-        (adm.status === "all" || statusOf(p) === adm.status) &&
+        (adm.status === "all" || (adm.status === "featured" ? !!p.featured : statusOf(p) === adm.status)) &&
         (adm.cat === "all" || getProjectCategories(p).includes(adm.cat)) &&
         (adm.brand === "all" || (p.brand || "") === adm.brand) &&
         (!q || [p.title, p.location, p.brand, ...getProjectCategories(p)].some(v => String(v || "").toLowerCase().includes(q))));
@@ -5833,7 +5839,7 @@
       const also = (Array.isArray(p.alsoIn) ? p.alsoIn : []).filter(x => ADM_TYPES[x]).map(x => `<span class="pm-badge" style="background:${ADM_TYPES[x][1]};color:${ADM_TYPES[x][2]}" title="Tampil juga di section ${ADM_TYPES[x][0]}">+${ADM_TYPES[x][0]}</span>`).join("");
       const cats = getProjectCategories(p).slice(0, 2).map(c => `<span class="pm-tag">${escHtml(c)}</span>`).join("");
       const broken = brokenItemsFor(p.id).length;
-      return `<span class="pm-badge" style="background:${bg};color:${fg}">${t === "reels" && p.subtype === "feed" ? "Feed" : label}</span>${also}${cats}${broken ? `<span class="pm-badge" style="background:#FEF3C7;color:#92400E">${broken} foto kosong</span>` : ""}`;
+      return `${p.featured ? `<span class="pm-badge" style="background:#FEF3C7;color:#B45309" title="Unggulan di Beranda">★ Beranda</span>` : ""}<span class="pm-badge" style="background:${bg};color:${fg}">${t === "reels" && p.subtype === "feed" ? "Feed" : label}</span>${also}${cats}${broken ? `<span class="pm-badge" style="background:#FEF3C7;color:#92400E">${broken} foto kosong</span>` : ""}`;
     }
     function admAssets(p) {
       const a = assetsOf(p);
@@ -5894,6 +5900,8 @@
       if (!n) { el.innerHTML = ""; return; }
       const cats = CATEGORIES.filter(c => c !== "Semua" && c !== "Komersial");
       el.innerHTML = `<b>${n} dipilih</b>
+        <button type="button" class="pm-ghost" onclick="admSetFeatured([...adm.sel], true)"><i data-lucide="star" class="w-3.5 h-3.5"></i>Unggulkan</button>
+        <button type="button" class="pm-ghost" onclick="admSetFeatured([...adm.sel], false)"><i data-lucide="star-off" class="w-3.5 h-3.5"></i>Lepas Unggulan</button>
         <button type="button" class="pm-ghost" onclick="admBulkStatus('published')"><i data-lucide="eye" class="w-3.5 h-3.5"></i>Publikasikan</button>
         <button type="button" class="pm-ghost" onclick="admBulkStatus('draft')"><i data-lucide="file-pen-line" class="w-3.5 h-3.5"></i>Jadikan Draft</button>
         <button type="button" class="pm-ghost" onclick="admBulkStatus('archived')"><i data-lucide="archive" class="w-3.5 h-3.5"></i>Arsipkan</button>
@@ -5963,6 +5971,7 @@
       if (!p || !menu) return;
       const st = statusOf(p);
       menu.innerHTML = `
+        <button type="button" role="menuitem" onclick="admSetFeatured(['${id}'], ${!p.featured})"><i data-lucide="star" class="w-4 h-4"></i>${p.featured ? "Lepas dari Unggulan" : "Jadikan Unggulan di Beranda"}</button>
         <button type="button" role="menuitem" onclick="admDuplicate('${id}')"><i data-lucide="copy" class="w-4 h-4"></i>Duplikat</button>
         ${st !== "published" ? `<button type="button" role="menuitem" onclick="admSetStatus('${id}','published')"><i data-lucide="eye" class="w-4 h-4"></i>Publikasikan</button>` : ""}
         ${st !== "draft" ? `<button type="button" role="menuitem" onclick="admSetStatus('${id}','draft')"><i data-lucide="file-pen-line" class="w-4 h-4"></i>Jadikan Draft</button>` : ""}
@@ -5979,6 +5988,11 @@
     document.addEventListener("keydown", e => { if (e.key === "Escape") admCloseMenu(); });
     document.addEventListener("scroll", admCloseMenu, true);
 
+    async function admSetFeatured(ids, on) {
+      admCloseMenu();
+      await admCommit(ids.map(id => ({ id, data: { featured: on } })), on ? `${ids.length} proyek dijadikan unggulan di beranda` : `${ids.length} proyek dilepas dari unggulan`);
+      adm.sel.clear(); renderAdminList();
+    }
     async function admSetStatus(id, status) {
       admCloseMenu();
       await admCommit([{ id, data: { status } }], `Proyek ${admLabelStatus(status)}`);
@@ -6145,6 +6159,7 @@
           services: metaVal("inputServices"),
           videoLink: type === 'drone' ? document.getElementById("inputVideoLink").value.trim() : "",
           status: document.getElementById("inputStatus").value || "published",
+          featured: document.getElementById("inputFeatured").checked,
           alsoIn: [...document.querySelectorAll('input[name="alsoIn"]:checked')].map(c => c.value).filter(t => t !== type),
           timestamp: publishTimestamp(document.getElementById("inputPublishDate").value, Number(document.getElementById("editOrigTs").value) || 0)
         };
@@ -6174,7 +6189,7 @@
       pfClearDraft(editId);
       if (editId) {
         const idx = projects.findIndex(p => p.id === editId);
-        if (idx !== -1) projects[idx] = { id: editId, ...projectData };
+        if (idx !== -1) projects[idx] = { ...projects[idx], id: editId, ...projectData };
       } else {
         projects.unshift({ id: (projectData.type || 'foto') + "-" + Date.now(), ...projectData });
       }
@@ -6211,6 +6226,7 @@
       document.getElementById("editOrigTs").value = item.timestamp || "";
       document.getElementById("inputPublishDate").value = dateInputValue(item.timestamp || Date.now());
       document.getElementById("inputStatus").value = statusOf(item);
+      document.getElementById("inputFeatured").checked = !!item.featured;
       document.querySelectorAll('input[name="alsoIn"]').forEach(c => { c.checked = Array.isArray(item.alsoIn) && item.alsoIn.includes(c.value); });
 
       populateBrandDropdown(item.brand || "");
@@ -6260,6 +6276,7 @@
       document.getElementById("editOrigTs").value = "";
       document.getElementById("inputPublishDate").value = dateInputValue(Date.now());
       document.getElementById("inputStatus").value = "published";
+      document.getElementById("inputFeatured").checked = false;
       const defaultTypeRadio = document.querySelector('input[name="projectType"][value="foto"]');
       if (defaultTypeRadio) defaultTypeRadio.checked = true;
       toggleFormTypeFields();
