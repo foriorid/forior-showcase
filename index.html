@@ -416,7 +416,7 @@
     .pm-stat b { display:block; font-size:22px; line-height:1.1; font-weight:700; color:#1D1D1F; }
     .pm-stat span.l { font-size:12.5px; color:#6E6E73; }
     .pm-filters { display:grid; grid-template-columns:1fr; gap:8px; }
-    @media (min-width:768px){ .pm-filters { grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr)) auto; } }
+    @media (min-width:768px){ .pm-filters { grid-template-columns:minmax(0,2fr) repeat(4,minmax(0,1fr)) auto; } }
     .pm-in { width:100%; font-size:13px; background:#fff; border:1px solid #E9E7F2; border-radius:12px; padding:9px 12px; color:#1D1D1F; }
     .pm-in:focus { outline:none; border-color:#8B5CF6; box-shadow:0 0 0 3px rgba(139,92,246,.15); }
     .pm-table { width:100%; border-collapse:separate; border-spacing:0; font-size:13px; }
@@ -1613,32 +1613,18 @@
         </button>
       </div>
 
-      <div class="mt-4 p-3 rounded-2xl bg-neutral-50 border border-appleBorder">
-        <span class="text-[10px] font-semibold text-appleGray uppercase tracking-wider block mb-2">Pilih Akun Email Terdaftar:</span>
-        <div class="flex flex-col gap-1.5">
-          <button type="button" onclick="selectQuickEmail('foriorid@gmail.com')" class="text-left px-2.5 py-1.5 rounded-lg bg-white border border-appleBorder text-xs text-appleDark font-medium hover:border-foriorBrand transition-all flex items-center justify-between cursor-pointer">
-            <span>foriorid@gmail.com</span>
-            <i data-lucide="chevron-right" class="w-3 text-neutral-400"></i>
-          </button>
-          <button type="button" onclick="selectQuickEmail('foriorproject@gmail.com')" class="text-left px-2.5 py-1.5 rounded-lg bg-white border border-appleBorder text-xs text-appleDark font-medium hover:border-foriorBrand transition-all flex items-center justify-between cursor-pointer">
-            <span>foriorproject@gmail.com</span>
-            <i data-lucide="chevron-right" class="w-3 text-neutral-400"></i>
-          </button>
-          <button type="button" onclick="selectQuickEmail('foriormedia@gmail.com')" class="text-left px-2.5 py-1.5 rounded-lg bg-white border border-appleBorder text-xs text-appleDark font-medium hover:border-foriorBrand transition-all flex items-center justify-between cursor-pointer">
-            <span>foriormedia@gmail.com</span>
-            <i data-lucide="chevron-right" class="w-3 text-neutral-400"></i>
-          </button>
-        </div>
-      </div>
-
-      <form onsubmit="handleAdminLogin(event)" class="space-y-3.5 mt-4">
+      <form id="loginForm" onsubmit="handleAdminLogin(event)" class="space-y-3.5 mt-4" autocomplete="on">
         <div>
           <label class="block text-xs font-medium text-appleDark mb-1">Email Akun</label>
           <input 
             type="email" 
             id="loginEmail" 
+            name="username"
             required 
-            placeholder="nama@gmail.com"
+            autocomplete="username"
+            autocapitalize="none"
+            spellcheck="false"
+            placeholder="Email admin"
             class="w-full text-xs bg-white border border-appleBorder rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-foriorBrand/20 focus:border-foriorBrand transition-all"
           />
         </div>
@@ -1649,11 +1635,13 @@
             <input 
               type="password" 
               id="loginPassword" 
+              name="password"
               required 
-              placeholder="Masukkan password..."
+              autocomplete="current-password"
+              placeholder="Password"
               class="w-full text-xs bg-white border border-appleBorder rounded-xl px-3 py-2.5 pr-9 focus:outline-none focus:ring-2 focus:ring-foriorBrand/20 focus:border-foriorBrand transition-all"
             />
-            <button type="button" onclick="togglePasswordVisibility()" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-appleGray hover:text-appleDark">
+            <button type="button" onclick="togglePasswordVisibility()" aria-label="Tampilkan/sembunyikan password" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-appleGray hover:text-appleDark">
               <i data-lucide="eye" id="passwordEyeIcon" class="w-4 h-4"></i>
             </button>
           </div>
@@ -1665,11 +1653,15 @@
         </div>
 
         <button 
-          type="submit" 
-          class="w-full bg-foriorBrand text-white text-xs font-semibold py-2.5 px-4 rounded-xl hover:opacity-90 active:scale-95 transition-all shadow-sm flex items-center justify-center gap-2 mt-2 cursor-pointer">
+          type="submit" id="loginSubmitBtn"
+          class="w-full bg-foriorBrand text-white text-xs font-semibold py-2.5 px-4 rounded-xl hover:opacity-90 active:scale-95 transition-all shadow-sm flex items-center justify-center gap-2 mt-2 cursor-pointer disabled:opacity-60 disabled:cursor-wait">
           <i data-lucide="log-in" class="w-3.5 h-3.5"></i>
-          <span>Masuk ke Panel Pengelolaan</span>
+          <span id="loginSubmitText">Masuk ke Panel Pengelolaan</span>
         </button>
+        <div class="flex items-center justify-between text-[11px] text-appleGray pt-1">
+          <span class="inline-flex items-center gap-1"><i data-lucide="lock" class="w-3 h-3"></i>Sesi berakhir otomatis setelah 8 jam</span>
+          <button type="button" onclick="handleForgotPassword()" class="font-semibold text-foriorBrand hover:underline cursor-pointer">Lupa password?</button>
+        </div>
       </form>
     </div>
   </div>
@@ -1694,7 +1686,6 @@
           </div>
         </div>
         <div class="flex items-center gap-2 shrink-0">
-          <button onclick="handleAdminLogout()" title="Logout" class="text-xs font-semibold text-rose-600 hover:bg-rose-50 px-3 py-2 rounded-xl transition-colors cursor-pointer">Keluar</button>
           <button onclick="toggleAdminPanel(false)" class="inline-flex items-center gap-1.5 text-xs font-semibold text-appleDark border border-appleBorder bg-white hover:bg-neutral-50 px-3 py-2 rounded-xl transition-colors cursor-pointer">
             <span class="hidden sm:inline">Tutup</span><i data-lucide="x" class="w-4 h-4"></i>
           </button>
@@ -1714,6 +1705,9 @@
             </button>
             <button onclick="promptResetData()" class="pm-sub w-full flex items-center gap-2 text-xs px-3 py-2 rounded-xl transition-colors cursor-pointer">
               <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset Data Awal
+            </button>
+            <button onclick="handleAdminLogout()" class="pm-sub w-full flex items-center gap-2 text-xs px-3 py-2 rounded-xl transition-colors cursor-pointer">
+              <i data-lucide="log-out" class="w-3.5 h-3.5"></i> Keluar dari Admin
             </button>
           </div>
         </aside>
@@ -2089,6 +2083,7 @@
                 <select id="pmFType" class="pm-in" aria-label="Filter tipe" onchange="admSet('type', this.value)">
                   <option value="all">Semua Tipe</option><option value="foto">Foto</option><option value="video">Video</option><option value="reels">Sosmed</option><option value="drone">Drone</option><option value="v360">Tour 360</option>
                 </select>
+                <select id="pmFProp" class="pm-in" aria-label="Filter jenis properti" onchange="admSet('prop', this.value)"></select>
                 <select id="pmFLoc" class="pm-in" aria-label="Filter lokasi" onchange="admSet('loc', this.value)"></select>
                 <select id="pmFSort" class="pm-in" aria-label="Urutkan" onchange="admSet('sort', this.value)">
                   <option value="new">Terbaru</option><option value="old">Terlama</option><option value="az">Judul A–Z</option>
@@ -2120,6 +2115,9 @@
             <div id="admListFoot" class="lg:hidden flex items-center justify-between text-xs text-appleGray gap-2 pb-2">
               <button onclick="restoreFromDeviceCache()" class="flex items-center gap-1 text-emerald-600 font-medium cursor-pointer"><i data-lucide="cloud-upload" class="w-3.5 h-3.5"></i> Pulihkan Proyek dari Perangkat</button>
               <button onclick="promptResetData()" class="underline cursor-pointer shrink-0">Reset Data Awal</button>
+            </div>
+            <div class="lg:hidden pt-2 pb-4 border-t border-appleBorder">
+              <button onclick="handleAdminLogout()" class="w-full inline-flex items-center justify-center gap-2 text-xs font-semibold text-rose-600 border border-rose-200 bg-white px-3 py-2.5 rounded-xl cursor-pointer"><i data-lucide="log-out" class="w-3.5 h-3.5"></i>Keluar dari Admin</button>
             </div>
           </div>
         </div>
@@ -2294,12 +2292,15 @@
       return cats.some(c => want.includes(c));
     }
 
-    const WHITELIST_EMAILS = [
-      "foriorid@gmail.com",
-      "foriorproject@gmail.com",
-      "foriormedia@gmail.com"
+    // Email admin & password tidak lagi ditulis polos di kode: hanya sidik SHA-256 / PBKDF2.
+    const ADMIN_EMAIL_HASHES = [
+      "fc57fef1db6220ee633934a868762c3aad2b735598144187f1520c525b0ced2d",
+      "ba5a1d2229ba3001dfc65b698a0d75d1db131cb323ba858de26dbf41a8b06a0d",
+      "4fa8ad089cbef179f72d0da3df73364200b6dc40ad2c26f770d51032ff01486d"
     ];
-    const ADMIN_PASSWORD_DEFAULT = "forior2026";
+    // shortcut: password lama hanya dipakai selama Firebase Authentication (Email/Password) belum aktif; hapus setelah aktif.
+    const LEGACY_PW_HASH = "7b378f4fbce18581adeaf74a11c277ede8f2ecbc12d6b729f3bff7a69c3639be";
+    const ADMIN_SESSION_MS = 8 * 60 * 60 * 1000;
 
     const FIREBASE_CONFIG = {
       apiKey: "AIzaSyCJR4mH6VE3ci81zF3NzH9CtRtscZP_SqY",
@@ -5707,7 +5708,7 @@
     }
 
     // ===== Dashboard admin: daftar portofolio (tabel/grid, filter, pagination, aksi massal) =====
-    const adm = { q: "", type: "all", loc: "all", sort: "new", status: "all", cat: "all", brand: "all", page: 1, per: 10, layout: "list", sel: new Set() };
+    const adm = { q: "", type: "all", loc: "all", sort: "new", status: "all", cat: "all", brand: "all", prop: "all", page: 1, per: 10, layout: "list", sel: new Set() };
     try { const sv = JSON.parse(localStorage.getItem("forior_adm_prefs") || "{}"); if ([10, 25, 50].includes(sv.per)) adm.per = sv.per; if (sv.layout === "grid") adm.layout = "grid"; } catch (_) {}
     const admSavePrefs = () => { try { localStorage.setItem("forior_adm_prefs", JSON.stringify({ per: adm.per, layout: adm.layout })); } catch (_) {} };
     const ADM_TYPES = { foto: ["Foto", "#EFF6FF", "#2563EB", "image"], video: ["Video", "#FFF1F2", "#E11D48", "circle-play"], reels: ["Sosmed", "#FAF5FF", "#9333EA", "smartphone"], drone: ["Drone", "#ECFDF5", "#059669", "plane"], v360: ["Tour 360", "#F5F3FF", "#7C3AED", "rotate-3d"] };
@@ -5750,6 +5751,7 @@
         (adm.loc === "all" || regionOf(p) === adm.loc) &&
         (adm.status === "all" || (adm.status === "featured" ? !!p.featured : statusOf(p) === adm.status)) &&
         (adm.cat === "all" || getProjectCategories(p).includes(adm.cat)) &&
+        (adm.prop === "all" || projectMatchesCategory(p, adm.prop)) &&
         (adm.brand === "all" || (p.brand || "") === adm.brand) &&
         (!q || [p.title, p.location, p.brand, ...getProjectCategories(p)].some(v => String(v || "").toLowerCase().includes(q))));
       const ts = p => p.timestamp || 0;
@@ -5778,6 +5780,7 @@
       document.getElementById("admStats").innerHTML = stat("all", all.length, "Total Proyek", "#F5F3FF", "#7C3AED", "folder") +
         ["foto", "video", "drone", "v360"].map(t => stat(t, cnt(t), ADM_TYPES[t][0], ADM_TYPES[t][1], ADM_TYPES[t][2], ADM_TYPES[t][3])).join("");
 
+      admFillSelect("pmFProp", "Semua Jenis Properti", [...PROPERTY_GROUPS.map(([n]) => n), "Lainnya"].filter(n => all.some(p => projectMatchesCategory(p, n))), adm.prop);
       admFillSelect("pmFLoc", "Semua Lokasi", [...new Set(all.map(regionOf))].sort((a, b) => a.localeCompare(b, "id")), adm.loc);
       admFillSelect("pmFCat", "Semua kategori", [...new Set(all.flatMap(getProjectCategories))].sort(), adm.cat);
       admFillSelect("pmFBrand", "Semua brand", [...new Set(all.map(p => p.brand).filter(Boolean))].sort(), adm.brand);
@@ -6021,7 +6024,7 @@
       lucide.createIcons();
     }
     function admFilterFromTags(key, val) {
-      Object.assign(adm, { q: "", type: "all", loc: "all", status: "all", cat: "all", brand: "all", page: 1 });
+      Object.assign(adm, { q: "", type: "all", loc: "all", status: "all", cat: "all", brand: "all", prop: "all", page: 1 });
       adm[key] = val;
       document.getElementById("adminSearch").value = "";
       document.getElementById("pmFType").value = "all";
@@ -6343,6 +6346,24 @@
       event.target.value = "";
     }
 
+    function setCoverFromGallery(id) {
+      const item = pendingGalleryItems.find(g => g.id === id);
+      if (!item) return;
+      const nameEl = document.getElementById("coverFileNameDisplay");
+      if (item.type === "file" && item.file) {
+        pendingCoverFile = item.file;
+        document.getElementById("inputImageUrl").value = "";
+        nameEl.textContent = "Dari galeri: " + item.file.name;
+      } else {
+        pendingCoverFile = null;
+        document.getElementById("inputImageUrl").value = item.url;
+        nameEl.textContent = "";
+      }
+      previewImageUrl(item.preview || item.url);
+      renderFormGalleryPreview();
+      showToast("Cover diganti. Klik Simpan untuk menerapkan.");
+    }
+
     function removeFormGalleryPhoto(id) {
       pendingGalleryItems = pendingGalleryItems.filter(item => item.id !== id);
       renderFormGalleryPreview();
@@ -6358,8 +6379,10 @@
         return;
       }
 
+      const coverUrl = document.getElementById("inputImageUrl").value.trim();
       container.innerHTML = pendingGalleryItems.map(item => {
         const isEmpty = item.url && brokenImageUrls.has(item.url);
+        const isCover = (item.url && item.url === coverUrl) || (item.file && item.file === pendingCoverFile);
         return `
         <div class="relative group aspect-square rounded-lg overflow-hidden ${isEmpty ? 'border-2 border-rose-500' : 'border border-appleBorder'} bg-neutral-100">
           <img src="${item.preview}" alt="Preview" class="w-full h-full object-cover">
@@ -6371,6 +6394,9 @@
             class="absolute top-1 right-1 w-5 h-5 rounded-full bg-rose-600 text-white flex items-center justify-center opacity-90 hover:opacity-100 transition-opacity shadow-sm cursor-pointer">
             <i data-lucide="x" class="w-3.5 h-3.5"></i>
           </button>
+          ${isCover
+            ? '<span class="absolute bottom-1 left-1 inline-flex items-center gap-1 rounded-full bg-amber-400 text-[#3b2a00] text-[10px] font-bold px-2 py-0.5 shadow-sm"><i data-lucide="star" class="w-3 h-3"></i>Cover</span>'
+            : `<button type="button" onclick="setCoverFromGallery('${item.id}')" title="Jadikan cover" class="absolute bottom-1 left-1 inline-flex items-center gap-1 rounded-full bg-black/65 hover:bg-black/85 text-white text-[10px] font-semibold px-2 py-0.5 cursor-pointer"><i data-lucide="image" class="w-3 h-3"></i>Jadikan cover</button>`}
         </div>
       `;
       }).join("");
@@ -6509,10 +6535,6 @@
       lucide.createIcons();
     }
 
-    function selectQuickEmail(email) {
-      document.getElementById("loginEmail").value = email;
-      document.getElementById("loginPassword").focus();
-    }
 
     function togglePasswordVisibility() {
       const input = document.getElementById("loginPassword");
@@ -6527,26 +6549,75 @@
       lucide.createIcons();
     }
 
-    function handleAdminLogin(event) {
+    const hexOf = buf => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+    async function sha256Hex(text) { return hexOf(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text))); }
+    async function legacyPwOk(pw) {
+      const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveBits"]);
+      const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", salt: new TextEncoder().encode("forior-showcase-admin-v1"), iterations: 150000, hash: "SHA-256" }, key, 256);
+      return hexOf(bits) === LEGACY_PW_HASH;
+    }
+    async function ensureFirebaseAuth() {
+      await loadScript(FB + "firebase-app-compat.js");
+      await loadScript(FB + "firebase-auth-compat.js");
+      if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+      return firebase.auth();
+    }
+    // Batasi tebakan: 5 kali salah -> kunci 5 menit (per perangkat).
+    const LOGIN_LOCK_KEY = "forior_login_lock";
+    function loginLock() { try { return JSON.parse(localStorage.getItem(LOGIN_LOCK_KEY)) || { n: 0, until: 0 }; } catch (_) { return { n: 0, until: 0 }; } }
+    function setLoginLock(v) { try { localStorage.setItem(LOGIN_LOCK_KEY, JSON.stringify(v)); } catch (_) {} }
+    function showLoginError(msg) {
+      document.getElementById("loginErrorMsg").textContent = msg;
+      document.getElementById("loginError").classList.remove("hidden");
+    }
+
+    async function handleAdminLogin(event) {
       event.preventDefault();
       const email = document.getElementById("loginEmail").value.trim().toLowerCase();
-      const password = document.getElementById("loginPassword").value;
-      const errorDiv = document.getElementById("loginError");
-      const errorMsg = document.getElementById("loginErrorMsg");
+      const pwInput = document.getElementById("loginPassword");
+      const password = pwInput.value;
+      const btn = document.getElementById("loginSubmitBtn"), btnText = document.getElementById("loginSubmitText");
+      document.getElementById("loginError").classList.add("hidden");
 
-      if (!WHITELIST_EMAILS.includes(email)) {
-        errorMsg.textContent = "Akses ditolak: Email belum terdaftar di whitelist FORIOR.";
-        errorDiv.classList.remove("hidden");
+      const lock = loginLock();
+      if (Date.now() < lock.until) {
+        showLoginError(`Terlalu banyak percobaan. Coba lagi dalam ${Math.ceil((lock.until - Date.now()) / 60000)} menit.`);
         return;
       }
 
-      if (password !== ADMIN_PASSWORD_DEFAULT) {
-        errorMsg.textContent = "Password yang dimasukkan salah.";
-        errorDiv.classList.remove("hidden");
+      btn.disabled = true; btnText.textContent = "Memeriksa...";
+      let ok = false;
+      try {
+        const allowed = ADMIN_EMAIL_HASHES.includes(await sha256Hex(email));
+        if (allowed) {
+          try {
+            const auth = await ensureFirebaseAuth();
+            await auth.setPersistence(firebase.auth.Auth.Persistence.SESSION);
+            await auth.signInWithEmailAndPassword(email, password);
+            ok = true;
+          } catch (err) {
+            const disabled = err && (err.code === "auth/operation-not-allowed" || /PASSWORD_LOGIN_DISABLED|OPERATION_NOT_ALLOWED/.test(String(err.message)));
+            if (disabled) ok = await legacyPwOk(password);
+            else if (err && err.code === "auth/network-request-failed") { showLoginError("Koneksi bermasalah. Periksa internet lalu coba lagi."); return; }
+          }
+        }
+      } finally {
+        btn.disabled = false; btnText.textContent = "Masuk ke Panel Pengelolaan";
+      }
+
+      if (!ok) {
+        const n = lock.n + 1;
+        setLoginLock(n >= 5 ? { n: 0, until: Date.now() + 5 * 60 * 1000 } : { n, until: 0 });
+        pwInput.value = "";
+        // Pesan sama untuk email salah maupun password salah, agar email admin tidak bisa ditebak.
+        showLoginError(n >= 5 ? "Terlalu banyak percobaan. Coba lagi dalam 5 menit." : "Email atau password salah.");
         return;
       }
 
+      setLoginLock({ n: 0, until: 0 });
+      pwInput.value = "";
       sessionStorage.setItem("forior_admin_logged", email);
+      sessionStorage.setItem("forior_admin_at", String(Date.now()));
       ensureFirebase();
       renderAdminList();
       checkAuthStatus();
@@ -6555,7 +6626,20 @@
       showToast(`Selamat datang, ${email}`);
     }
 
+    async function handleForgotPassword() {
+      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+      if (!email) { showLoginError("Isi email admin dulu, lalu klik Lupa password."); return; }
+      try {
+        if (ADMIN_EMAIL_HASHES.includes(await sha256Hex(email))) await (await ensureFirebaseAuth()).sendPasswordResetEmail(email);
+      } catch (_) {}
+      showToast("Jika email terdaftar, link atur ulang password sudah dikirim.");
+    }
+
     function checkAuthStatus() {
+      if (sessionStorage.getItem("forior_admin_logged") && Date.now() - Number(sessionStorage.getItem("forior_admin_at") || 0) > ADMIN_SESSION_MS) {
+        sessionStorage.removeItem("forior_admin_logged");
+        sessionStorage.removeItem("forior_admin_at");
+      }
       const loggedUser = sessionStorage.getItem("forior_admin_logged");
       document.body.classList.toggle("is-admin", !!loggedUser);
       const navBtn = document.getElementById("navAdminBtn");
@@ -6636,7 +6720,10 @@
     window.addEventListener("resize", checkAuthStatus);
 
     function handleAdminLogout() {
+      if (!confirm("Keluar dari panel admin?")) return;
       sessionStorage.removeItem("forior_admin_logged");
+      sessionStorage.removeItem("forior_admin_at");
+      try { if (window.firebase && firebase.auth) firebase.auth().signOut(); } catch (_) {}
       checkAuthStatus();
       toggleAdminPanel(false);
       showToast("Keluar dari panel admin.");
