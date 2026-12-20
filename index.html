@@ -499,6 +499,23 @@
     body:not(.is-admin) [data-admin-only] { display:none !important; }
     /* HP: tombol WA melayang muncul setelah hero lewat (hero sudah punya CTA) */
     @media (max-width:767px){ #waFloat { transition:opacity .2s, transform .2s; } body:not(.wa-on) #waFloat { opacity:0; transform:translateY(12px); pointer-events:none; } }
+    .trust { margin-top:22px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px 28px; }
+    .trust-stats { display:flex; gap:28px; }
+    .trust-stats div b { display:block; font-size:24px; font-weight:800; color:#14102e; line-height:1.1; }
+    .trust-stats div span { font-size:12px; color:#6E6E73; }
+    .trust-brands { display:flex; align-items:center; gap:12px; flex-wrap:wrap; min-width:0; }
+    .trust-lbl { font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#7C3AED; }
+    .trust-row { display:flex; flex-wrap:wrap; gap:8px; }
+    .trust-row a { font-size:13px; font-weight:700; color:#3F3A5A; background:#fff; border:1px solid #ECE7FB; padding:7px 14px; border-radius:999px; transition:border-color .15s, color .15s; }
+    .trust-row a:hover { border-color:#7C3AED; color:#7C3AED; }
+    @media (max-width:767px){ .trust { flex-direction:column; flex-wrap:nowrap; align-items:stretch; } .trust-stats { justify-content:space-between; gap:12px; } .trust-stats div b { font-size:20px; } .trust-brands { flex-direction:column; align-items:stretch; gap:10px; } .trust-row { flex-wrap:nowrap; overflow-x:auto; max-width:100%; scrollbar-width:none; } .trust-row a { white-space:nowrap; } }
+    .cta-box { display:grid; gap:32px; padding:32px 24px; border-radius:28px; background:linear-gradient(135deg,#1B1146 0%,#3B1FA8 100%); box-shadow:0 24px 60px -30px rgba(40,23,117,.6); }
+    @media (min-width:1024px){ .cta-box { grid-template-columns:1.2fr 1fr; align-items:center; padding:56px; } }
+    .cta-steps { display:grid; gap:12px; }
+    .cta-steps li { display:flex; gap:14px; align-items:flex-start; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.1); border-radius:18px; padding:14px 16px; }
+    .cta-steps li > span { flex-shrink:0; width:30px; height:30px; border-radius:999px; background:#fff; color:#3B1FA8; font-weight:800; font-size:14px; display:inline-flex; align-items:center; justify-content:center; }
+    .cta-steps b { display:block; color:#fff; font-size:15px; }
+    .cta-steps small { display:block; color:rgba(255,255,255,.7); font-size:13px; margin-top:2px; }
     .svc-strip { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px; padding:10px; border-radius:22px; background:rgba(246,243,255,.96); backdrop-filter:blur(10px); border:1px solid #ECE7FB; box-shadow:0 18px 40px -20px rgba(40,23,117,.35); }
     @media (min-width:768px){ .svc-strip { grid-template-columns:repeat(5,minmax(0,1fr)); padding:14px 10px; } .svc + .svc { border-left:1px solid #E4DEF7; border-radius:0; } }
     .svc { display:flex; align-items:center; gap:14px; padding:10px 14px; border-radius:16px; transition:background .15s; }
@@ -688,6 +705,10 @@
         <a href="/drone" onclick="handleNavRoute(event, '/drone')" class="svc"><span class="svc-ic"><i data-lucide="plane"></i></span><span><b>Drone</b><small>Aerial</small></span></a>
         <a href="/sosmed" onclick="handleNavRoute(event, '/sosmed')" class="svc"><span class="svc-ic"><i data-lucide="clapperboard"></i></span><span><b>Reels &amp; Feed</b><small>Social Media</small></span></a>
         <a href="/virtual-360" onclick="handleNavRoute(event, '/virtual-360')" class="svc"><span class="svc-ic"><i data-lucide="rotate-3d"></i></span><span><b>Virtual 360</b><small>Property Tour</small></span></a>
+      </div>
+      <div class="trust">
+        <div id="trustStats" class="trust-stats"></div>
+        <div class="trust-brands"><span class="trust-lbl">Dipercaya oleh</span><div id="trustBrands" class="trust-row"></div></div>
       </div>
     </div>
 
@@ -994,12 +1015,12 @@
         <p class="text-xs sm:text-sm text-appleGray mt-1">Eksplorasi format vertikal 9:16 sinematik dan feed carousel 3:4 yang dioptimalkan untuk Instagram, TikTok, dan Shorts.</p>
       </div>
 
-      <div class="flex items-center gap-2 self-start sm:self-auto shrink-0 flex-nowrap">
+      <div class="flex items-center gap-2 self-start sm:self-auto shrink-0 flex-wrap">
         <a 
           id="btnLihatSemuaReels"
           href="#/sosmed" 
           onclick="handleNavRoute(event, '/sosmed')" 
-          class="project-count-badge inline-flex items-center justify-center gap-1.5 text-xs font-semibold bg-purple-600 text-white hover:bg-purple-700 rounded-full shadow-sm active:scale-95 transition-all">
+          class="project-count-badge inline-flex items-center justify-center gap-1.5 text-xs font-semibold bg-purple-600 text-white hover:bg-purple-700 rounded-full shadow-sm whitespace-nowrap active:scale-95 transition-all">
           <span>Lihat Semua Konten</span>
           <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
         </a>
@@ -1160,6 +1181,26 @@
       </div>
       <h3 class="text-base font-semibold text-appleDark">Belum Ada Portofolio Drone</h3>
       <p class="text-xs text-appleGray mt-1 max-w-sm mx-auto">Tambahkan karya foto atau video drone melalui panel admin.</p>
+    </div>
+  </section>
+
+  <!-- ================= SECTION: CTA PENUTUP (beranda) ================= -->
+  <section id="section-cta" class="max-w-7xl mx-auto px-4 sm:px-8 pb-20 md:pb-28">
+    <div class="cta-box">
+      <div class="cta-copy">
+        <div class="text-xs sm:text-sm font-bold tracking-[0.14em] text-[#B79CFF] uppercase mb-3">Mulai Proyek</div>
+        <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white">Punya properti yang ingin ditampilkan?</h2>
+        <p class="mt-3 text-sm sm:text-base text-white/75 max-w-lg">Ceritakan properti Anda, kami bantu tentukan kebutuhan foto, video, drone, atau tur 360 yang paling pas.</p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="https://wa.me/6281542048268?text=Halo%20FORIOR%2C%20saya%20tertarik%20dengan%20jasa%20fotografi%20properti.%20Boleh%20info%20lebih%20lanjut%3F" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-white text-[#14102e] text-sm font-semibold px-6 py-3 rounded-full hover:opacity-90 active:scale-95 transition-all"><i data-lucide="message-circle" class="w-4 h-4"></i><span>Konsultasi via WhatsApp</span></a>
+          <a href="/foto" onclick="handleNavRoute(event, '/foto')" class="inline-flex items-center gap-2 border border-white/60 text-white text-sm font-semibold px-6 py-3 rounded-full hover:bg-white/10 active:scale-95 transition-all"><span>Lihat Portofolio</span><i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+        </div>
+      </div>
+      <ol class="cta-steps">
+        <li><span>1</span><div><b>Brief &amp; jadwal</b><small>Diskusi kebutuhan, lokasi, dan tanggal produksi.</small></div></li>
+        <li><span>2</span><div><b>Produksi di lokasi</b><small>Foto, video, drone, atau 360 sesuai paket.</small></div></li>
+        <li><span>3</span><div><b>Hasil siap pakai</b><small>File akhir untuk website, OTA, dan media sosial.</small></div></li>
+      </ol>
     </div>
   </section>
 
@@ -2591,6 +2632,7 @@
       const desc = document.getElementById("subpageDesc") || _noSink;
 
       const secClients = document.getElementById("section-clients");
+      const secCta = document.getElementById("section-cta");
       const secBrandDetail = document.getElementById("section-brand-detail");
       const secFoto = document.getElementById("section-foto");
       const secVideo = document.getElementById("section-video");
@@ -2624,7 +2666,7 @@
         
         hero.classList.add("hidden");
         banner.classList.add("hidden");
-        secClients.classList.add("hidden");
+        secClients.classList.add("hidden"); secCta.classList.add("hidden");
         secFoto.classList.add("hidden");
         secVideo.classList.add("hidden");
         secReels.classList.add("hidden");
@@ -2639,7 +2681,7 @@
         banner.classList.add("hidden");
         secBrandDetail.classList.add("hidden");
 
-        secClients.classList.remove("hidden");
+        secClients.classList.remove("hidden"); secCta.classList.remove("hidden");
         secFoto.classList.remove("hidden");
         secVideo.classList.remove("hidden");
         secReels.classList.remove("hidden");
@@ -2660,7 +2702,7 @@
         hero.classList.add("hidden");
         banner.classList.remove("hidden");
         secBrandDetail.classList.add("hidden");
-        secClients.classList.add("hidden");
+        secClients.classList.add("hidden"); secCta.classList.add("hidden");
 
         secFoto.classList.add("hidden");
         secVideo.classList.add("hidden");
@@ -3646,7 +3688,26 @@
       if (window.lucide) lucide.createIcons();
     }
 
+    // Angka & brand dihitung dari data portofolio yang tayang, jadi selalu sesuai isi situs.
+    function renderTrust() {
+      const st = document.getElementById("trustStats"), br = document.getElementById("trustBrands");
+      if (!st || !isDataLoaded) return;
+      const live = projects.filter(isLive);
+      const props = live.filter(p => p.type !== "reels").length;
+      const photos = live.reduce((n, p) => n + ((p.gallery && p.gallery.length) || 0), 0);
+      const videos = live.filter(p => p.type === "video" || p.type === "reels" || videoUrlOf(p)).length;
+      const round = n => n >= 100 ? Math.floor(n / 50) * 50 + "+" : String(n);
+      st.innerHTML = [[round(props), "Proyek properti"], [round(photos), "Foto portofolio"], [round(videos), "Video & reels"]]
+        .filter(([n]) => n !== "0").map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join("");
+      // Hanya brand yang benar-benar tertulis di data proyek; nama ganda (slug lama/baru) digabung.
+      const named = new Set(live.map(p => (p.brand || "").trim()).filter(Boolean));
+      const brands = [...new Map(getAllBrands().filter(b => named.has(b.name) && getProjectsForBrand(b).length > 0).map(b => [b.name, b])).values()];
+      br.innerHTML = brands.map(b => `<a href="/client/${b.slug}" onclick="handleNavRoute(event, '/client/${b.slug}')">${escHtml(b.name)}</a>`).join("");
+      br.parentElement.style.display = brands.length ? "" : "none";
+    }
+
     function renderAllSections() {
+      renderTrust();
       renderKaryaPilihan();
       renderV360Section();
       renderPhotoSection();
