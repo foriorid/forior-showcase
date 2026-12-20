@@ -3,9 +3,12 @@
   "private": true,
   "version": "1.0.0",
   "scripts": {
-    "build:css": "tailwindcss -i input.css -o styles.css --minify"
+    "build:css": "tailwindcss -i input.css -o styles.css --minify",
+    "build:icons": "node scripts/build-icons.mjs"
   },
   "devDependencies": {
-    "tailwindcss": "^3.4.17"
+    "tailwindcss": "^3.4.17",
+    "lucide": "0.454.0",
+    "esbuild": "0.24.0"
   }
 }
