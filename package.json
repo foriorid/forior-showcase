@@ -4,7 +4,8 @@
   "version": "1.0.0",
   "scripts": {
     "build:css": "tailwindcss -i input.css -o styles.css --minify",
-    "build:icons": "node scripts/build-icons.mjs"
+    "build:icons": "node scripts/build-icons.mjs",
+    "wp:inventory": "node scripts/wp-inventory.mjs"
   },
   "devDependencies": {
     "tailwindcss": "^3.4.17",
