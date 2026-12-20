@@ -505,16 +505,12 @@
     .trust-lbl { font-size:11px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#7C3AED; }
     .trust-t { margin-top:6px; font-size:16px; line-height:1.5; color:#6E6E73; }
     .trust-t b { color:#14102e; font-weight:800; }
-    .trust-mix { flex:0 1 380px; }
-    .mix-bar { display:flex; height:8px; border-radius:999px; overflow:hidden; gap:3px; }
-    .mix-bar span:nth-child(1), .trust-mix li:nth-child(1) i { background:#5B3FD6; }
-    .mix-bar span:nth-child(2), .trust-mix li:nth-child(2) i { background:#A78BFA; }
-    .mix-bar span:nth-child(3), .trust-mix li:nth-child(3) i { background:#DDD6FE; }
-    .trust-mix ul { display:flex; flex-wrap:wrap; gap:6px 18px; margin-top:10px; }
-    .trust-mix li { display:flex; align-items:center; gap:6px; font-size:12.5px; color:#6E6E73; }
-    .trust-mix li i { width:8px; height:8px; border-radius:999px; }
-    .trust-mix li b { color:#14102e; font-weight:700; }
-    @media (max-width:767px){ .trust { padding:20px 0 16px; border-radius:20px; } .trust-head { padding:0 18px 20px; } .trust-t { font-size:14px; } .trust-mix { flex-basis:100%; } .lg-track { zoom:.7; animation-duration:45s; } }
+    .trust-stats { display:flex; }
+    .trust-stats div { padding:0 26px; border-left:1px solid #F0ECFB; }
+    .trust-stats div:first-child { border-left:0; padding-left:0; }
+    .trust-stats b { display:block; font-size:28px; font-weight:800; color:#14102e; line-height:1.1; letter-spacing:-.01em; }
+    .trust-stats span { font-size:12.5px; color:#6E6E73; }
+    @media (max-width:767px){ .trust { padding:20px 0 16px; border-radius:20px; } .trust-head { padding:0 18px 20px; } .trust-t { font-size:14px; } .trust-stats { width:100%; } .trust-stats div { flex:1; padding:0 10px; } .trust-stats b { font-size:22px; } .trust-stats span { font-size:11.5px; } .lg-track { zoom:.7; animation-duration:45s; } }
     .lg-wall { padding-top:4px; display:grid; gap:18px; -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); }
     .lg-row { overflow:hidden; }
     .lg-track { display:flex; align-items:center; gap:56px; width:max-content; padding-left:56px; animation:lg-scroll 60s linear infinite; }
@@ -531,6 +527,7 @@
     .cta-steps li > span { flex-shrink:0; width:30px; height:30px; border-radius:999px; background:#fff; color:#3B1FA8; font-weight:800; font-size:14px; display:inline-flex; align-items:center; justify-content:center; }
     .cta-steps b { display:block; color:#fff; font-size:15px; }
     .cta-steps small { display:block; color:rgba(255,255,255,.7); font-size:13px; margin-top:2px; }
+    .pill-n { margin-left:6px; font-size:10.5px; font-weight:700; opacity:.55; }
     .svc-strip { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px; padding:10px; border-radius:22px; background:rgba(246,243,255,.96); backdrop-filter:blur(10px); border:1px solid #ECE7FB; box-shadow:0 18px 40px -20px rgba(40,23,117,.35); }
     @media (min-width:768px){ .svc-strip { grid-template-columns:repeat(5,minmax(0,1fr)); padding:14px 10px; } .svc + .svc { border-left:1px solid #E4DEF7; border-radius:0; } }
     .svc { display:flex; align-items:center; gap:14px; padding:10px 14px; border-radius:16px; transition:background .15s; }
@@ -725,12 +722,9 @@
         <div class="trust-head">
           <div class="trust-main">
             <div class="trust-lbl">Dipercaya oleh</div>
-            <p class="trust-t"><b>310+ klien</b> — developer, kontraktor, arsitek, desainer interior, pemilik properti, hotel &amp; villa.</p>
+            <p class="trust-t">Developer, kontraktor, arsitek, desainer interior, pemilik properti, hotel &amp; villa, hingga brand komersial di seluruh Indonesia.</p>
           </div>
-          <div class="trust-mix" aria-label="Komposisi proyek">
-            <div class="mix-bar"><span style="width:65%"></span><span style="width:25%"></span><span style="width:10%"></span></div>
-            <ul><li><i></i>Villa &amp; Rumah <b>65%</b></li><li><i></i>Apartemen <b>25%</b></li><li><i></i>Office &amp; Komersial <b>10%</b></li></ul>
-          </div>
+          <div class="trust-stats"><div><b>310+</b><span>Klien</span></div><div><b>237+</b><span>Villa &amp; Rumah</span></div><div><b>345+</b><span>Apartemen</span></div></div>
         </div>
         <div class="lg-wall" aria-label="Klien FORIOR">
           <div class="lg-row"><div class="lg-track"><img src="/clients/stivale-graffam.webp" alt="Stivale Graffam Home" width="90" height="47" decoding="async"><img src="/clients/st-regis.webp" alt="The Residences St. Regis Jakarta" width="58" height="54" decoding="async"><img src="/clients/airbnb.webp" alt="Airbnb" width="115" height="36" decoding="async"><img src="/clients/bri.webp" alt="BRI" width="104" height="40" decoding="async"><img src="/clients/jendela360.webp" alt="Jendela360" width="97" height="43" decoding="async"><img src="/clients/casa-domaine.webp" alt="Casa Domaine" width="128" height="33" decoding="async"><img src="/clients/hayyu.webp" alt="Hayyu Skin Clinic" width="80" height="52" decoding="async"><img src="/clients/arumaya.webp" alt="Arumaya" width="64" height="54" decoding="async"><img src="/clients/ryuzu.webp" alt="Ryuzu" width="68" height="54" decoding="async"><img src="/clients/wkc.webp" alt="WKC" width="78" height="54" decoding="async"><img src="/clients/sq-res.webp" alt="SQ Rés" width="89" height="47" decoding="async"><img src="/clients/verde-two.webp" alt="Verde Two" width="51" height="54" decoding="async"><img src="/clients/izzara.webp" alt="Izzara" width="124" height="34" decoding="async"><img src="/clients/binus.webp" alt="BINUS University" width="84" height="50" decoding="async"><img src="/clients/upper-west.webp" alt="Upper West" width="64" height="54" decoding="async"><img src="/clients/performa.webp" alt="Performa Interior Design" width="64" height="54" decoding="async"><img src="/clients/pondok-indah-residences.webp" alt="Pondok Indah Residences" width="121" height="35" decoding="async"><img src="/clients/casa-grande.webp" alt="Casa Grande Residence" width="144" height="29" decoding="async"><img src="/clients/stivale-graffam.webp" alt="" width="90" height="47" decoding="async" aria-hidden="true"><img src="/clients/st-regis.webp" alt="" width="58" height="54" decoding="async" aria-hidden="true"><img src="/clients/airbnb.webp" alt="" width="115" height="36" decoding="async" aria-hidden="true"><img src="/clients/bri.webp" alt="" width="104" height="40" decoding="async" aria-hidden="true"><img src="/clients/jendela360.webp" alt="" width="97" height="43" decoding="async" aria-hidden="true"><img src="/clients/casa-domaine.webp" alt="" width="128" height="33" decoding="async" aria-hidden="true"><img src="/clients/hayyu.webp" alt="" width="80" height="52" decoding="async" aria-hidden="true"><img src="/clients/arumaya.webp" alt="" width="64" height="54" decoding="async" aria-hidden="true"><img src="/clients/ryuzu.webp" alt="" width="68" height="54" decoding="async" aria-hidden="true"><img src="/clients/wkc.webp" alt="" width="78" height="54" decoding="async" aria-hidden="true"><img src="/clients/sq-res.webp" alt="" width="89" height="47" decoding="async" aria-hidden="true"><img src="/clients/verde-two.webp" alt="" width="51" height="54" decoding="async" aria-hidden="true"><img src="/clients/izzara.webp" alt="" width="124" height="34" decoding="async" aria-hidden="true"><img src="/clients/binus.webp" alt="" width="84" height="50" decoding="async" aria-hidden="true"><img src="/clients/upper-west.webp" alt="" width="64" height="54" decoding="async" aria-hidden="true"><img src="/clients/performa.webp" alt="" width="64" height="54" decoding="async" aria-hidden="true"><img src="/clients/pondok-indah-residences.webp" alt="" width="121" height="35" decoding="async" aria-hidden="true"><img src="/clients/casa-grande.webp" alt="" width="144" height="29" decoding="async" aria-hidden="true"></div></div>
@@ -747,11 +741,10 @@
         </div>
         <div class="flex flex-wrap gap-2" id="karyaPills">
           <button type="button" data-kp="Semua" onclick="setKaryaFilter('Semua')" class="kp-pill is-active">Semua</button>
-          <button type="button" data-kp="Villa" onclick="setKaryaFilter('Villa')" class="kp-pill">Villa</button>
-          <button type="button" data-kp="Hotel" onclick="setKaryaFilter('Hotel')" class="kp-pill">Hotel</button>
-          <button type="button" data-kp="Residensial" onclick="setKaryaFilter('Residensial')" class="kp-pill">Residensial</button>
+          <button type="button" data-kp="Villa & Rumah" onclick="setKaryaFilter('Villa & Rumah')" class="kp-pill">Villa &amp; Rumah</button>
+          <button type="button" data-kp="Apartemen" onclick="setKaryaFilter('Apartemen')" class="kp-pill">Apartemen</button>
+          <button type="button" data-kp="Hotel & Kost" onclick="setKaryaFilter('Hotel & Kost')" class="kp-pill">Hotel &amp; Kost</button>
           <button type="button" data-kp="Komersial" onclick="setKaryaFilter('Komersial')" class="kp-pill">Komersial</button>
-          <button type="button" data-kp="Lainnya" onclick="setKaryaFilter('Lainnya')" class="kp-pill">Lainnya</button>
         </div>
       </div>
       <div id="karyaGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"></div>
@@ -2255,10 +2248,24 @@
       return cleanList.length > 0 ? cleanList : ["Lainnya"];
     }
 
+    // Kelompok tampilan publik; kategori detail (Vila, Rumah, ...) tetap dipakai di admin & badge kartu.
+    const PROPERTY_GROUPS = [
+      ["Villa & Rumah", ["Vila", "Rumah"]],
+      ["Apartemen", ["Apartemen"]],
+      ["Hotel & Kost", ["Hotel", "Kost", "Co-Living"]],
+      ["Komersial", ["Office", "Store", "Resto", "Gym Studio", "Klinik"]]
+    ];
+    const GROUPED = new Set(PROPERTY_GROUPS.flatMap(([, c]) => c.map(x => x.toLowerCase())));
+    function groupCats(name) {
+      const g = PROPERTY_GROUPS.find(([n]) => n === name);
+      return g ? g[1].map(c => c.toLowerCase()) : null;
+    }
     function projectMatchesCategory(p, catFilter) {
       if (!catFilter || catFilter.trim() === "" || catFilter.toLowerCase() === "semua") return true;
       const cats = getProjectCategories(p).map(c => String(c).toLowerCase());
-      return cats.includes(catFilter.toLowerCase());
+      if (catFilter === "Lainnya") return !cats.some(c => GROUPED.has(c));
+      const want = groupCats(catFilter) || [catFilter.toLowerCase()];
+      return cats.some(c => want.includes(c));
     }
 
     const WHITELIST_EMAILS = [
@@ -3489,20 +3496,9 @@
 
       const photoProjects = projects.filter(p => inSection(p, 'foto'));
 
-      const categoryCounts = {};
-      photoProjects.forEach(p => {
-        const cats = getProjectCategories(p);
-        cats.forEach(c => {
-          const catName = c.trim();
-          if (catName.toLowerCase() === "komersial") return;
-          categoryCounts[catName] = (categoryCounts[catName] || 0) + 1;
-        });
-      });
-
-      const activeFilledCategories = Object.keys(categoryCounts)
-        .filter(cat => categoryCounts[cat] > 0)
-        .sort((a, b) => categoryCounts[b] - categoryCounts[a]);
-
+      const counts = {};
+      [...PROPERTY_GROUPS.map(([n]) => n), "Lainnya"].forEach(n => counts[n] = photoProjects.filter(p => projectMatchesCategory(p, n)).length);
+      const activeFilledCategories = Object.keys(counts).filter(n => counts[n] > 0);
       const displayCategories = ["Semua", ...activeFilledCategories];
 
       if (!displayCategories.map(c => c.toLowerCase()).includes(activeCategory.toLowerCase())) {
@@ -3521,7 +3517,7 @@
             type="button" 
             onclick="setCategoryFilter('${cat}')" 
             class="${baseClass} ${activeClass}">
-            ${cat}
+            ${cat}${cat === "Semua" ? "" : `<span class="pill-n">${counts[cat]}</span>`}
           </button>
         `;
       }).join("");
@@ -3690,16 +3686,14 @@
 
     // ===== Beranda: Karya Pilihan =====
     let karyaFilter = "Semua";
-    const KARYA_GROUPS = { Villa: ["Vila"], Hotel: ["Hotel"], Residensial: ["Rumah", "Apartemen", "Kost", "Co-Living"],
-      Komersial: ["Office", "Store", "Resto", "Gym Studio", "Klinik"], Lainnya: ["Lainnya"] };
+
     function setKaryaFilter(k) { karyaFilter = k; renderKaryaPilihan(); }
     function renderKaryaPilihan() {
       const grid = document.getElementById("karyaGrid");
       if (!grid || !isDataLoaded) return;
       document.querySelectorAll("#karyaPills .kp-pill").forEach(b => b.classList.toggle("is-active", b.dataset.kp === karyaFilter));
-      const want = KARYA_GROUPS[karyaFilter];
       const list = projects.filter(p => isLive(p) && p.image && p.type !== "reels" && !deadImageUrls.has(p.image)
-        && (!want || getProjectCategories(p).some(c => want.includes(c)))).slice(0, KARYA_LIMIT);
+        && projectMatchesCategory(p, karyaFilter)).slice(0, KARYA_LIMIT);
       grid.innerHTML = list.length ? list.map(p => `
         <button type="button" onclick="handleBrandItemClick('${p.id}')" class="kp-card group text-left">
           <div class="kp-img"><img src="${optImg(p.image, 828)}" srcset="${optSrcset(p.image)}" sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" alt="${escHtml(p.title)}" loading="lazy" decoding="async" onerror="imgFallback(this, '')"></div>
